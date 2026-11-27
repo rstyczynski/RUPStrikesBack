@@ -2,7 +2,23 @@
 
 ## Bootstrap a project
 
-Initialise RUPStrikesBack following this procedure: [https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/feature/version-2.1-patch-bootstrap/RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md](https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/feature/version-2.1-patch-bootstrap/RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md)
+Open the target project directory in Codex or Claude Code and paste the master
+prompt below. Bootstrap installs the controlled method and generic portfolio;
+it waits for product intent and an explicit Sprint 0 request before running a
+sprint. Add any project constraints, including “keep this repository local;
+do not create a remote or push,” alongside the prompt.
+
+The `feature/version-2.1-patch-bootstrap` branch includes the complete [local adoption package](../RUPStrikesBack.patch/README.md),
+including hidden Codex skill adapters. The prompt obtains that package from the
+project's pinned method submodule, so a new project needs no other project's
+checkout. The same prompt is maintained in
+[BOOTSTRAP_PROMPT.md](../RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md).
+
+The bootstrap prompt is synchronized across `README.adoc`, `README.html`, and `README.md`.
+
+```text
+Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/feature/version-2.1-patch-bootstrap/RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md
+```
 
 # Overview
 
