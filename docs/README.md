@@ -14,6 +14,8 @@ project's pinned method submodule, so a new project needs no other project's
 checkout. The same prompt is maintained in
 [BOOTSTRAP_PROMPT.md](../RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md).
 
+The bootstrap prompt is synchronized across `README.adoc`, `README.html`, and `README.md`.
+
 ```text
 Work on this directory as the project’s main goal. Establish RUP Strikes Back as a controlled local development method.
 
