@@ -14,8 +14,6 @@ project's pinned method submodule, so a new project needs no other project's
 checkout. The same prompt is maintained in
 [BOOTSTRAP_PROMPT.md](../RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md).
 
-The bootstrap prompt is synchronized across `README.adoc`, `README.html`, and `README.md`.
-
 ```text
 Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/feature/version-2.1-patch-bootstrap/RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md
 ```
