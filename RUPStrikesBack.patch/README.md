@@ -7,7 +7,7 @@ method; this package supplies the local policy and bootstrap materials.
 ## Bootstrap the method
 
 For a new project without this wrapper, use the master bootstrap prompt in
-the method repository's root README on branch `2.1`. It installs the submodule
+the method repository's root README on branch `feature/version-2.1-patch-bootstrap`. It installs the submodule
 and copies this bundled wrapper from the same pinned method revision.
 
 When this wrapper is already installed, ask Codex from the project root to
@@ -26,7 +26,7 @@ The bootstrap flow:
 1. Confirms that the project is a Git repository and preserves an existing
    `origin` remote.
 2. Adds (or inspects) the `RUPStrikesBack` submodule on
-   `2.1`, without updating its
+   `feature/version-2.1-patch-bootstrap`, without updating its
    pinned revision.
 3. Copies the bundled wrapper from the pinned submodule if absent, then
    overlays the contents of `RUPStrikesBack.patch/bootstrap/` onto the
