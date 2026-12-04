@@ -7,8 +7,9 @@ method; this package supplies the local policy and bootstrap materials.
 ## Bootstrap the method
 
 For a new project without this wrapper, use the master bootstrap prompt in
-the method repository's root README on branch `feature/version-2.1-patch-bootstrap`. It installs the submodule
-and copies this bundled wrapper from the same pinned method revision.
+the method repository's root README on branch `release/2.2.0`. It pins the
+submodule to the `2.2.0` release tag and copies this bundled wrapper from
+that revision. For an existing installation, use the [upgrade guide](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.2.0/UPGRADE.md).
 
 When this wrapper is already installed, ask Codex from the project root to
 read and execute `RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md`.
@@ -25,9 +26,8 @@ The bootstrap flow:
 
 1. Confirms that the project is a Git repository and preserves an existing
    `origin` remote.
-2. Adds (or inspects) the `RUPStrikesBack` submodule on
-   `feature/version-2.1-patch-bootstrap`, without updating its
-   pinned revision.
+2. Adds the `RUPStrikesBack` submodule at the `2.2.0` release or inspects
+   the existing submodule without advancing its pin.
 3. Copies the bundled wrapper from the pinned submodule if absent, then
    overlays the contents of `RUPStrikesBack.patch/bootstrap/` onto the
    project root, including `.agents/`, while retaining this local patch
@@ -44,69 +44,19 @@ an explicit Product Owner request.
 
 ## Propose a local improvement upstream
 
-If a local patch would help other projects, use [the upstream contribution
-guide](https://github.com/rstyczynski/RUPStrikesBack/blob/feature/version-2.1-patch-bootstrap/CONTRIBUTING.md)
-to register it for analysis and release selection. In Codex, ask
-`rup-strikes-back` to prepare an upstream proposal and identify the patch
-files or local section you want to share.
-
-### Existing project proposal intake prompt
-
-Run this in Codex from the root of the downstream project that uses
-RUPStrikesBack. The prompt refreshes that project's installed `rup-strikes-back`
-and `rup-backlog` skills under `.agents/skills/` and leaves its `BACKLOG.md`
-untouched. It registers the proposal in a separate local checkout of the
-RUPStrikesBack methodology repository. You can stop after local registration
-or submit a proposal-only PR from a fork. Replace the bracketed line with
-the proposed files, diff, or patch sections.
+Run this in Codex from the root of the downstream project after installing
+the 2.2.0 skills. The skill leaves the project's backlog and method pin
+unchanged. It registers the proposal in a separate method checkout.
+Submission through a proposal-only fork PR is optional.
 
 ```text
-Use the current directory as the root of the downstream project. Refresh its
-installed RUP Codex skills and prepare a local upstream proposal. Leave the
-downstream BACKLOG.md untouched. Keep release work behind RUPStrikesBack
-maintainer approval.
-
-Proposed inputs
-[List the patch files, diff, or local patch sections to submit.]
-
-1. Read the project's AGENTS.md and local RUP policy. Record the current
-   RUPStrikesBack submodule pin and inspect the installed skills. Read the
-   contribution guide and follow any successor branch named there.
-   https://github.com/rstyczynski/RUPStrikesBack/blob/feature/version-2.1-patch-bootstrap/CONTRIBUTING.md
-
-2. Verify the designated upstream branch and its exact tip. From its bootstrap
-   package, refresh the installed rup-strikes-back and rup-backlog skills under
-   the downstream project's .agents/skills/ and the contribution routing in
-   its AGENTS.md. Keep the existing submodule pin, sprint state, local policies,
-   and project edits. Flag any incompatibility with the pin or local
-   customizations that needs my decision.
-
-3. Use a separate local checkout of the upstream methodology branch. Collect
-   the proposed inputs and give the submission a stable ID. Register the
-   shareable files under proposals/<id>/files/ and record their source, the
-   originating method commit, intended behavior, and evidence in
-   proposals/<id>/README.md. Use a sanitized copy for private material.
-
-4. Verify the previous release tag and commit, and inspect any unreleased
-   changes already on the methodology branch. Give each selectable change an
-   ID, a MAJOR, MINOR, or PATCH classification with rationale, its dependencies,
-   and an acceptance criterion. Identify project-specific changes. Recommend a
-   selection and provisional version based on the full planned release diff.
-   If the baseline tag or commit is unclear, record what the maintainer needs
-   to confirm.
-
-5. Verify the refreshed skills and report the proposal path, classified
-   changes, recommended selection, baseline, proposed branch point and version.
-   Leave the proposal local and pending by default. If I explicitly request
-   submission, use a topic branch in my fork based on the designated
-   methodology branch. Commit and push only proposals/<id>/ there and open a
-   proposal-only PR against the designated methodology branch in
-   rstyczynski/RUPStrikesBack.
-
-6. Stop after local registration and analysis or after the optional PR is
-   opened. Leave selection, release branching, implementation, and tagging to
-   the maintainer workflow in CONTRIBUTING.md.
+Use $rup-register-patch to register the following RUP Strikes Back changes.
+[List the files, diff, or patch sections to submit.]
+Classify the proposal and keep it local for review.
 ```
+
+The [contribution guide](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.2.0/CONTRIBUTING.md)
+describes the optional submission and maintainer approval workflow.
 
 ## Start Sprint 0
 

@@ -10,8 +10,9 @@ The root `BACKLOG.md` is the Product Owner’s prioritized backlog. The root `PL
 
 For an explicit request to start, plan, inspect, or manage a RUP Strikes Back sprint in Codex, read and use `.agents/skills/rup-strikes-back/SKILL.md`. Do not load that workflow for ordinary product, documentation, or implementation requests.
 
-For a request to contribute a local method patch upstream, use the upstream
-contribution route in `.agents/skills/rup-strikes-back/SKILL.md`.
+For upstream patch registration, use `.agents/skills/rup-register-patch/SKILL.md`.
+For an explicit request to upgrade the project's method and installed adapters,
+use `.agents/skills/rup-upgrade/SKILL.md`.
 
 ## Mandatory RUP artifact routing
 
