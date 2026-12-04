@@ -1,5 +1,7 @@
 # Propose and release changes to RUP Strikes Back
 
+> Patch intake has moved to [release/2.4.1](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.4.1/CONTRIBUTING.md). Use that guide for new submissions and retargeting existing proposals.
+
 ## Register a patch from your project
 
 Run this in Codex from the downstream project root after installing the 2.4.0
