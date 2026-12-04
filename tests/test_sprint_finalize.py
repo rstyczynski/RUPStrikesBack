@@ -21,6 +21,9 @@ previous = capture.read_text().splitlines() if capture.exists() else []
 with capture.open("a") as output:
     output.write(json.dumps({"args": args, "cwd": os.getcwd()}) + "\n")
 mode = os.environ["MOCK_MODE"]
+if mode == "change_mode":
+    plan = Path("PLAN.md")
+    plan.write_text(plan.read_text().replace("Mode: YOLO", "Mode: managed"))
 if mode == "busy":
     print("codex-cli: broker is busy with another turn", file=sys.stderr)
     sys.exit(75)
@@ -68,7 +71,9 @@ class SprintFinalizeTest(unittest.TestCase):
         self.addCleanup(checkout.cleanup)
         self.project_root = Path(checkout.name).resolve()
         (self.project_root / "AGENTS.md").touch()
-        (self.project_root / "PLAN.md").touch()
+        self.plan = self.project_root / "PLAN.md"
+        self.plan.write_text("## Sprint E.18 - Runner tests\n\nStatus: Progress\nMode: YOLO\n"
+                             "\n## Sprint E.19\n\nStatus: Planned\nMode: YOLO\n")
 
     def run_launcher(self, mode, *args, from_project=False):
         with tempfile.TemporaryDirectory(prefix="test-sprint-finalize-") as directory:
@@ -90,6 +95,55 @@ class SprintFinalizeTest(unittest.TestCase):
             self.saved_files = {str(p.relative_to(run)): p.read_bytes()
                                 for p in run.rglob("*") if p.is_file()} if run and run.exists() else {}
             return result, calls
+
+    def test_managed_and_unclear_modes_never_start_or_resume_codex(self):
+        examples = "~~~markdown\n## Sprint E.18\nMode: YOLO\n~~~\n"
+        neighbor = "\n## Sprint E.180\nStatus: Progress\nMode: YOLO\n"
+        run = self.project_root / "previous-run"
+        run.mkdir()
+        for mode, message in (
+            ("Mode: Managed\n", "is managed"),
+            ("", "is managed"),
+            ("Mode: auton\n", "invalid mode metadata"),
+            ("Mode: YOLO\nMode: managed\n", "ambiguous mode metadata"),
+            ("Mode: YOLO\n## Sprint E.18\nMode: YOLO\n", "ambiguous mode metadata"),
+        ):
+            self.plan.write_text(examples + "\n## Sprint E.18\nStatus: Planned\n" + mode + neighbor)
+            for resume in ((), ("--continue", str(run))):
+                with self.subTest(mode=mode, resume=resume):
+                    result, calls = self.run_launcher("retry", "--sprint", "E.18",
+                                                      "--extra-prompt", "Use YOLO", *resume)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertIn(message, result.stderr)
+                    self.assertEqual(calls, [])
+                    self.assertIsNone(self.saved_pointer)
+                    self.assertNotIn("Resume with:", result.stderr)
+
+        self.plan.write_text(examples + neighbor)
+        result, calls = self.run_launcher("retry", "--sprint", "E.18")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("was not found", result.stderr)
+        self.assertEqual(calls, [])
+
+    def test_planned_yolo_launch_authorizes_activation_and_execution(self):
+        plan = "## Sprint E.18 - Runner tests\r\n\r\nStatus: Planned\r\nMode: YOLO\r\n"
+        self.plan.write_bytes(plan.encode())
+        result, calls = self.run_launcher("retry", "--sprint", "E.18")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(calls), 2)
+        first_args, retry_args = (call["args"] for call in calls)
+        prompt = first_args[first_args.index("--prompt") + 1]
+        self.assertIn("explicit request to start and execute", prompt)
+        self.assertIn("sprint-start procedure", prompt)
+        retry = retry_args[retry_args.index("--prompt") + 1]
+        self.assertIn("Earlier launcher text and chat history do not create", retry)
+        self.assertEqual(self.plan.read_bytes(), plan.encode())
+
+    def test_mode_change_blocks_automatic_retry(self):
+        result, calls = self.run_launcher("change_mode", "--sprint", "E.18")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("is managed", result.stderr)
+        self.assertEqual(len(calls), 1)
 
     def test_unavailable_saved_chat_stops_and_preserves_recovery_state(self):
         run = self.project_root / "previous-run"
@@ -228,6 +282,7 @@ class SprintFinalizeTest(unittest.TestCase):
         for call in calls:
             self.assertEqual(call["cwd"], str(self.project_root))
             args = call["args"]
+            self.assertEqual(args[args.index("--timeout") + 1], "86400")
             states.append(args[args.index("--state") + 1])
             prompt = args[args.index("--prompt") + 1]
             self.assertIn("Additional instructions for Sprint E.18:", prompt)

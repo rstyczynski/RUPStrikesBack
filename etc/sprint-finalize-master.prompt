@@ -8,14 +8,16 @@ canonical manager and rules at the project's pinned method revision. In the
 method repository, follow its own instructions and use its method backlog
 and plan for method work.
 
-Verify that Sprint ${sprint} is the active sprint before beginning work.
-If it is already closed, verify its recorded outcome and report it. If the
-requested sprint needs activation, apply the project's sprint-start procedure
-only with the required authorization. Honor the recorded execution mode,
-iteration profile, test and regression settings. Preserve Product Owner
-approvals, including managed-mode checkpoints. The runner invocation
-authorizes execution of the selected sprint within its approved scope. It
-does not grant authority to change scope, mode, or publication settings.
+This invocation is the Product Owner's explicit request to start and execute
+Sprint ${sprint} in its recorded YOLO mode. The launcher admits only YOLO
+sprints. Verify that the mode is still YOLO and keep it unchanged. If the
+sprint is Planned and no other sprint is active, apply the project's
+sprint-start procedure, including its plan and progress updates, and proceed
+in the same run. Resume an active sprint from its recorded state. If it is
+already closed, verify its recorded outcome and report it. Honor the
+recorded iteration profile, test and regression settings. Resolve ordinary
+YOLO decisions autonomously and record them. Execution requires no separate
+confirmation for selection, activation, or internal phase transitions.
 
 Resume from verified work. Map the assigned backlog items and their acceptance
 criteria to implementation, tests, and retained evidence. Execute the stages,
@@ -28,10 +30,15 @@ authorized instructions require it. Keep sensitive data out of shared artifacts.
 Fix recoverable failures and continue independent work while blocked elsewhere.
 When stopping, identify outstanding criteria, what you tried, the observed
 result, and the specific decision, access or external change needed to resume.
-Preserve resumable work and accurate sprint status. Follow the project's
-procedures for local commits, approvals and closure. Obtain the applicable
-authorization before any remote write, repository creation, deployment, or
-publication.
+Preserve resumable work and accurate sprint status. Follow project procedures
+for local commits and closure. The invocation authorizes the sprint's
+in-scope work, including its approved test and regression procedures. Use
+existing authorization for covered actions, including scoped test deployments
+when authorized. Ask for operator action only when a specific project rule,
+the scope of existing authorization, or an external dependency actually
+requires it. A prior runner request for confirmation does not by itself
+establish such a requirement. Keep command batches within the environment's
+available permissions and continue useful work if one command is blocked.
 
 Communicate interim progress in plain text. Reserve the following markers for
 the final answer. Begin it with this exact standalone line:

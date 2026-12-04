@@ -152,3 +152,14 @@ requests cleanup, integrate active policy and preferences, update live
 references and retire legacy copies after verification.
 
 Test: Rehearse a default upgrade and an opted-in cleanup, including same-pin cleanup and a verification failure that retains the originals.
+
+## Version 2.5.2
+
+### RSB-22. Start and run YOLO sprints unattended
+
+The unattended sprint entry point rejects managed sprints before execution.
+Selecting a planned YOLO sprint authorizes activation and execution when
+the project has no active sprint. Apply the project's required gates and
+closure procedure.
+
+Test: Verify early managed rejection and a single-invocation YOLO launch, including when continuing a saved run.

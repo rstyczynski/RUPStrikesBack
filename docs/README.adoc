@@ -6,11 +6,11 @@
 :toclevels: 3
 :imagesdir: images
 
-link:../proposals/releases/2.5.1.md[Release plan and notes for 2.5.1]
+link:../proposals/releases/2.5.2.md[Release plan and notes for 2.5.2]
 
 == Bootstrap a project
 
-For an existing installation, follow link:../UPGRADE.md[the 2.5.1 upgrade guide].
+For an existing installation, follow link:../UPGRADE.md[the 2.5.2 upgrade guide].
 
 Open the target project directory in Codex or Claude Code and paste the master
 prompt below. Bootstrap installs the controlled method and generic portfolio;
@@ -25,7 +25,7 @@ for local refinements and upstream proposals.
 
 [source,text]
 ----
-Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.5.1/bootstrap/BOOTSTRAP_PROMPT.md
+Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.5.2/bootstrap/BOOTSTRAP_PROMPT.md
 ----
 
 == Run a sprint with the custom Codex CLI
@@ -39,7 +39,7 @@ launcher from your pinned RUP Strikes Back submodule:
 bash RUPStrikesBack/bin/sprint-finalize.sh --sprint E.17
 ----
 
-Use an active sprint ID from your project plan. In the method checkout, use
+Use a planned or active YOLO sprint ID from your project plan. In the method checkout, use
 `bin/sprint-finalize.sh` as the script path. See the
 link:codex-sprint-runner.md[sprint runner guide] for retries, logs, and approvals.
 

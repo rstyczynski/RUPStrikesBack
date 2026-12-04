@@ -13,6 +13,11 @@ For upstream method work, read [CONTRIBUTING.md](CONTRIBUTING.md) to identify
 the active methodology branch and the intake and review procedure. Use
 `RSB_BACKLOG.md` and `RSB_PLAN.md` for the method's own work.
 
+Always fix shared-method bugs in the upstream `RUPStrikesBack` repository.
+Bump the method version and deliver the fix through the upstream release
+procedure. Leave client submodules and installed adapters pinned until the
+client Product Owner requests adoption through `rup-upgrade`.
+
 ## Quick Start
 
 To execute a complete development cycle automatically:

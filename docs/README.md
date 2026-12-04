@@ -1,10 +1,10 @@
 # RUP Strikes Back
 
-[Release plan and notes for 2.5.1](../proposals/releases/2.5.1.md)
+[Release plan and notes for 2.5.2](../proposals/releases/2.5.2.md)
 
 # Bootstrap a project
 
-For an existing installation, follow [the 2.5.1 upgrade
+For an existing installation, follow [the 2.5.2 upgrade
 guide](../UPGRADE.md).
 
 Open the target project directory in Codex or Claude Code and paste the
@@ -21,7 +21,7 @@ patches](../RUPStrikesBack.patch/README.md) for local refinements and
 upstream proposals.
 
 ``` text
-Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.5.1/bootstrap/BOOTSTRAP_PROMPT.md
+Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.5.2/bootstrap/BOOTSTRAP_PROMPT.md
 ```
 
 # Run a sprint with the custom Codex CLI
@@ -34,9 +34,10 @@ run the launcher from your pinned RUP Strikes Back submodule:
 bash RUPStrikesBack/bin/sprint-finalize.sh --sprint E.17
 ```
 
-Use an active sprint ID from your project plan. In the method checkout,
-use `bin/sprint-finalize.sh` as the script path. See the [sprint runner
-guide](codex-sprint-runner.md) for retries, logs, and approvals.
+Use a planned or active YOLO sprint ID from your project plan. In the
+method checkout, use `bin/sprint-finalize.sh` as the script path. See
+the [sprint runner guide](codex-sprint-runner.md) for retries, logs, and
+approvals.
 
 # Overview
 

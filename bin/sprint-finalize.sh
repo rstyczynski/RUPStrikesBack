@@ -8,13 +8,15 @@ extra_prompt=""
 continue_dir=""
 continue_run=false
 interrupt_pending=false
+# The Codex broker rejects turn timeouts above 24 hours.
+readonly broker_timeout_seconds=86400
 
 usage() {
     cat <<'USAGE'
 Usage: sprint-finalize.sh --sprint ID [--project-dir DIR] [--continue [RUN_DIR]]
                          [--interrupt-pending] [--extra-prompt TEXT]
 
-  --sprint ID          Sprint to complete (required).
+  --sprint ID          YOLO sprint to start or complete (required).
   --project-dir DIR    Target project root (defaults to the current directory).
   --continue          Resume this sprint's last saved chat in this checkout.
                       An optional RUN_DIR selects a specific previous run.
@@ -24,6 +26,8 @@ Usage: sprint-finalize.sh --sprint ID [--project-dir DIR] [--continue [RUN_DIR]]
                       before the first attempt (explicit recovery after Ctrl-C).
   --extra-prompt TEXT  Additional instructions for this sprint; may be repeated.
   -h, --help          Show this help.
+
+Each Codex attempt can run for up to 24 hours (the broker maximum).
 USAGE
 }
 
@@ -99,6 +103,77 @@ if [ ! -f AGENTS.md ] || [ ! -f PLAN.md ]; then
     printf 'Expected AGENTS.md and PLAN.md at the project root: %s\n' "$project_root" >&2
     exit 2
 fi
+
+plan_file=PLAN.md
+if [ "$project_root" = "$launcher_root" ] && [ -f RSB_PLAN.md ]; then
+    plan_file=RSB_PLAN.md
+fi
+
+require_yolo() {
+    # Read the selected sprint's metadata, ignoring fenced examples and
+    # comparing its ID literally (phase-based IDs contain dots).
+    local mode
+    mode=$(awk -v sprint="$sprint" -v plan="$plan_file" '
+        { sub(/\r$/, "") }
+        /^[ ]?[ ]?[ ]?(```|~~~)/ {
+            line = $0
+            sub(/^ */, "", line)
+            char = substr(line, 1, 1)
+            count = 0
+            while (substr(line, count + 1, 1) == char) count++
+            if (!fence) {
+                fence = char
+                width = count
+            } else if (char == fence && count >= width &&
+                       substr(line, count + 1) ~ /^[[:space:]]*$/) {
+                fence = ""
+            }
+            next
+        }
+        fence { next }
+        /^##?[[:space:]]/ {
+            if (plan == "RSB_PLAN.md") {
+                selected = $1 == "##" && $2 == "RSB" && $3 == "Sprint" &&
+                           ("id:" $4) == ("id:" sprint)
+            } else {
+                selected = $1 == "##" && $2 == "Sprint" &&
+                           ("id:" $3) == ("id:" sprint)
+            }
+            if (selected) matches++
+            next
+        }
+        selected && /^[[:blank:]]*Mode[[:blank:]]*:/ {
+            modes++
+            sub(/^[^:]*:[[:blank:]]*/, "")
+            sub(/[[:blank:]]*$/, "")
+            mode = tolower($0)
+        }
+        END {
+            if (!matches) print "missing"
+            else if (matches != 1 || modes > 1) print "ambiguous"
+            else if (!modes || mode == "managed") print "managed"
+            else if (mode == "yolo") print "yolo"
+            else print "invalid"
+        }
+    ' "$plan_file") || return 2
+    case "$mode" in
+        yolo) return 0 ;;
+        managed)
+            printf 'Sprint %s is managed in %s. sprint-finalize only runs YOLO sprints. Use the managed workflow.\n' \
+                "$sprint" "$plan_file" >&2
+            ;;
+        missing)
+            printf 'Sprint %s was not found in %s.\n' "$sprint" "$plan_file" >&2
+            ;;
+        *)
+            printf 'Sprint %s has %s mode metadata in %s. sprint-finalize requires an explicit YOLO mode.\n' \
+                "$sprint" "$mode" "$plan_file" >&2
+            ;;
+    esac
+    return 2
+}
+
+require_yolo || exit $?
 
 # Only a run-directory pointer is stored here; chat state stays with its logs.
 resume_dir="$project_root/.codex-cli/sprint-finalize"
@@ -217,6 +292,9 @@ printf 'Logs: %s\n' "$log_dir" >&2
 print_resume
 
 for ((attempt = 1; attempt <= max_attempts; attempt++)); do
+    if [ "$attempt" -gt 1 ]; then
+        require_yolo || exit $?
+    fi
     output_file="$log_dir/attempt-$attempt.txt"
     diagnostic_file="$log_dir/attempt-$attempt-stderr.txt"
     diagnostic_pipe="$log_dir/attempt-$attempt-stderr.pipe"
@@ -250,7 +328,7 @@ for ((attempt = 1; attempt <= max_attempts; attempt++)); do
         --debug false \
         --interim true \
         --progress true \
-        --timeout 86400 \
+        --timeout "$broker_timeout_seconds" \
         --prompt "$next_prompt" 2> "$diagnostic_pipe" |
         tee "$output_file"
     then

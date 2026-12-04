@@ -22,6 +22,10 @@ Do not copy the submodule’s `AGENTS.md`, `HUMANS.md`, `RUP_patch.md`, or Claud
 
 Update the submodule only through an explicit Product Owner request. Before adopting an update, review the changed method rules, confirm that any local patch and the installed Codex adapters still apply, and commit the resulting submodule revision together with any required local changes. Do not update the method during an active sprint unless the Product Owner explicitly treats it as a process change.
 
+Fix shared-method bugs in the upstream `RUPStrikesBack` repository and deliver
+each fix through a versioned method release. Projects adopt the released
+fix through `rup-upgrade` at the Product Owner's request.
+
 ## P0.phase. Use stable phase-based sprint IDs
 
 Use the identifier convention adopted in the project's `PLAN.md` and local

@@ -99,6 +99,7 @@ Regression: unit
 Backlog Items:
 
 * RSB-19. Execute sprints with the custom Codex CLI
+* RSB-22. Start and run YOLO sprints unattended
 
 ## RSB Sprint 8 - Regression grouping
 
