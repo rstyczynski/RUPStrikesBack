@@ -15,6 +15,15 @@ Include this section in `sprint_N_design.md`:
 - **Regression:** [smoke, unit, integration — with rationale]
 - **Regression scope:** [component name or omit for full suite]
 
+#### Regression Group Audit (when using focused selection or partitioning)
+
+| Group and gate | Requirements and risks | Source and shared dependencies | Prerequisites and cost | Selection, overlap and repeat triggers |
+|----------------|------------------------|--------------------------------|------------------------|----------------------------------------|
+| [Group] | [Coverage] | [Affected inputs] | [Environment and measured or estimated cost] | [Include or exclude with rationale] |
+
+Record exact selections and their coverage when dividing checks between
+phases. See [the test procedures](test_procedures.md#optional-audit-and-partition-validation-groups).
+
 #### Unit Test Targets
 
 For each component modified or created:
@@ -72,7 +81,7 @@ Optional. Limits regression to a specific component's manifest:
 | `sli-metrics` | `tests/manifests/component_sli_metrics.manifest` |
 | `install` | `tests/manifests/component_install.manifest` |
 
-Omit `Regression scope:` to run full suite regression.
+Omit `Regression scope:` to use the full suite as the coverage scope.
 
 ## Example (Good)
 

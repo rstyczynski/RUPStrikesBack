@@ -99,3 +99,17 @@ Regression: unit
 Backlog Items:
 
 * RSB-19. Execute sprints with the custom Codex CLI
+
+## RSB Sprint 8 - Regression grouping
+
+Status: Planned
+Mode: managed
+Test: none
+Regression: none
+
+Review selection and upgrade evidence for the approved
+[2.5.0 release scope](proposals/releases/2.5.0.md).
+
+Backlog Items:
+
+* RSB-20. Group regression checks by approved coverage

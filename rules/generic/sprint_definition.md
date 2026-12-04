@@ -62,7 +62,11 @@ Limit regression to specific component:
 Regression scope: emit
 ```
 
-Available scopes map to `tests/manifests/component_<scope>.manifest`.
+Available scopes map to `tests/manifests/component_<scope>.manifest` for the
+shell runner convention. An accepted test specification may partition the
+required checks across new-code and regression gates within the chosen scope.
+The existing PLAN fields still describe the levels and scope. See
+[the test procedures](test_procedures.md#optional-audit-and-partition-validation-groups).
 
 ---
 

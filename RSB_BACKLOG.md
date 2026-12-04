@@ -134,3 +134,11 @@ Codex CLI. The runner uses the project's workflow and preserves the chat and
 attempt logs so operators can recover interrupted work.
 
 Test: Verify project selection, completion detection, same-chat recovery and approval checkpoints without starting a live sprint.
+
+### RSB-20. Group regression checks by approved coverage
+
+A sprint can audit affected regression groups and divide approved coverage
+between its new-code and regression gates. Disjoint selections avoid running
+the same checks twice while preserving required coverage and gate evidence.
+
+Test: Verify complete, disjoint selections against the accepted scope and confirm that existing full-suite and component selections still work.

@@ -1,4 +1,4 @@
-= RUP Strikes Back 2.4
+= RUP Strikes Back
 :author: Ryszard Styczynski
 :revdate: 2026-12-04
 :toc: left
@@ -6,11 +6,11 @@
 :toclevels: 3
 :imagesdir: images
 
-link:../proposals/releases/2.4.0.md[Release notes and approval record for 2.4.0]
+link:../proposals/releases/2.5.0.md[Release plan and notes for 2.5.0]
 
 == Bootstrap a project
 
-For an existing installation, follow link:../UPGRADE.md[the 2.4.0 upgrade guide].
+For an existing installation, follow link:../UPGRADE.md[the 2.5.0 upgrade guide].
 
 Open the target project directory in Codex or Claude Code and paste the master
 prompt below. Bootstrap installs the controlled method and generic portfolio;
@@ -25,7 +25,7 @@ for local refinements and upstream proposals.
 
 [source,text]
 ----
-Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.4.0/bootstrap/BOOTSTRAP_PROMPT.md
+Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.5.0/bootstrap/BOOTSTRAP_PROMPT.md
 ----
 
 == Run a sprint with the custom Codex CLI
@@ -260,6 +260,11 @@ flowchart LR
 ----
 
 === Quality Gates Phase
+
+A sprint can divide approved coverage between new-code and regression gates.
+The accepted test design records exact selections, keeps them disjoint,
+and accounts for the complete coverage scope. See the
+link:../rules/generic/test_procedures.md#optional-audit-and-partition-validation-groups[test procedures].
 
 The Quality Gates phase validates the implementation through automated testing. This phase executes two categories of tests based on Sprint configuration: **New-Code Gates (A1-A3)** run tests specified in the `Test:` parameter, and **Regression Gates (B1-B3)** run tests specified in the `Regression:` parameter. If tests fail, the Agent fixes the code and re-runs the failing gate - this fix-and-retry loop continues until all gates pass or retry limits are reached.
 

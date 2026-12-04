@@ -7,7 +7,7 @@ Combined procedures for Test Architect (Phase 2) and Test Executor (Phase 4).
 ## Part 1: Test Architect Procedure
 
 **When:** During Phase 2 (Design), after writing the design document.
-**Input:** Design document with `### Testing Strategy` section, `Test:` parameter from PLAN.md.
+**Input:** Design document with `### Testing Strategy` and the `Test:`, `Regression:`, and optional `Regression scope:` parameters from PLAN.md.
 **Output:** Test specifications embedded in design.md, test skeletons in `tests/`, `new_tests.manifest`.
 
 ### Step 1: Detect Test Scope
@@ -132,6 +132,36 @@ unit:test_emit.sh
 integration:test_sli.sh
 ```
 
+### Optional: Audit and partition validation groups
+
+During design, record each affected group's requirements and risks, source and
+shared-tool dependencies, environment prerequisites, measured or estimated
+cost, and overlap. Explain which groups are included or excluded. Justify
+the `Test:` and `Regression:` levels, component scope, focused development
+checks and final qualification. Use fast identity and trust checks before
+expensive setup when those risks apply. Reconcile any changes to the plan
+through the sprint procedure before construction. Confirm both selections
+through the normal managed or YOLO design approval path.
+
+When the approved selection would execute identical assertions in both
+phases, the test specification may assign them to one phase. For the shell
+runner convention, keep Phase A in `new_tests.manifest` and record the
+Phase B selection in `existing_tests.manifest` alongside it. Both use
+`suite:script[:function]`. Other toolchains may use equivalent exact
+selectors in the project test profile. Check the effective selections at
+the configured levels, expanding whole-script entries when necessary. The
+two selections must be disjoint, and their union must equal the approved
+set of checks in the applicable suite or component. List the exact selection for
+each required gate and confirm each has runnable checks. Resolve a gap or
+empty required gate through the sprint procedure before execution.
+
+Document repeat triggers for changes to source, shared tools, dependencies,
+policy, trust boundaries or relevant environments. Reuse inputs with verified
+pins and setup with verified ownership, isolation, reset and cleanup. Cite
+prior evidence with its tested revision and applicable inputs. Run fresh
+affected checks when those inputs change. Compare equivalent workloads,
+including setup and repeated checks, before claiming savings.
+
 ### Step 6: Verify Skeletons Run
 
 ```bash
@@ -161,7 +191,9 @@ Phase B: Regression Gates (per Regression: parameter, after Phase A passes)
     B1 Smoke → B2 Unit → B3 Integration
 ```
 
-Each gate must pass before proceeding to the next.
+Each gate must pass before proceeding to the next. If the accepted design
+partitions coverage, validate all effective selections before the first gate
+or any external fixture setup.
 
 ### Mandatory Log Artifacts
 
@@ -178,7 +210,9 @@ Gate names: `A1_smoke`, `A2_unit`, `A3_integration`, `B1_smoke`, `B2_unit`, `B3_
 
 ### Phase A: New-Code Gates
 
-Run only new tests from `new_tests.manifest`:
+Run the Phase A selection from `new_tests.manifest`. An accepted partition
+may include existing assertions that qualify the changed behavior in Phase A.
+Count these assertions once in the coverage union.
 
 **Gate A1 — Smoke** (if `Test:` includes `smoke`):
 ```bash
@@ -201,9 +235,18 @@ LOG="progress/sprint_N/test_run_A3_integration_${TS}.log"
 tests/run.sh --integration --new-only progress/sprint_N/new_tests.manifest 2>&1 | tee "$LOG"
 ```
 
-### Phase B: Regression Gates
+### Phase B: Regression Gates (per Regression: parameter, after Phase A passes)
 
-Run full suite (or scoped by `Regression scope:`):
+For an accepted partition, use the exact Phase B selector for each required
+gate and record it
+with the timestamped log. Use `--new-only <path-to-existing_tests.manifest>`
+only if the project runner documents that this option selects the supplied
+manifest exactly. Check that the selected checks still cover the accepted
+scope and that affected evidence is fresh.
+
+Without an accepted partition, run the full suite at the configured levels,
+or the component selected by `Regression scope:`. The commands below show
+that default path. Gate order and logging apply to both paths.
 
 **Gate B1 — Smoke Regression** (if `Regression:` includes `smoke`):
 ```bash

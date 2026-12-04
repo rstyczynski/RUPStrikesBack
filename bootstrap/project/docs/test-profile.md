@@ -16,6 +16,11 @@ The generic Sprint 2 proposal uses `Test: smoke, unit, integration` and
 `Regression: smoke, unit, integration`. Tailor those values when the accepted
 architecture or actual iteration scope justifies a different quality profile.
 
+For focused validation, document how the project runner selects test
+groups and how to inspect those selections before setup. If the accepted
+test design partitions checks across phases, record the exact selector for
+each required gate and how to verify the combined coverage.
+
 ## Commands to define in PBI-009
 
 ### Build

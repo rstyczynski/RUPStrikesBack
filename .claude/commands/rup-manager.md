@@ -121,7 +121,7 @@ The design document `progress/sprint_N/sprint_N_design.md` **MUST** include a `#
 2. Append a `## Test Specification` section to `sprint_N_design.md` (SM-N / UT-N / IT-N + traceability table)
 3. Append test skeletons to existing files in `tests/smoke/`, `tests/unit/`, `tests/integration/` (one file per component/domain, not per sprint)
 4. Register new tests in appropriate `tests/manifests/component_*.manifest`
-5. Write `progress/sprint_N/new_tests.manifest` (format: `suite:script[:function]`)
+5. Write `progress/sprint_N/new_tests.manifest` (format: `suite:script[:function]`). If the design partitions checks across phases, record and validate the [exact selections](../../rules/generic/test_procedures.md#optional-audit-and-partition-validation-groups) before construction.
 6. Verify skeletons run and produce expected failures: `tests/run.sh --unit`
 
 Update `PROGRESS_BOARD.md`: Backlog Items → `designed` → `test_specified`
@@ -170,7 +170,8 @@ Gate names: `A1_smoke`, `A2_unit`, `A3_integration`, `B1_smoke`, `B2_unit`, `B3_
 
 ### Phase A: New-Code Gates (per `Test:` parameter)
 
-Run only new tests from `new_tests.manifest`. Each must pass before the next:
+Run the Phase A selection from `new_tests.manifest`. Each gate must pass
+before the next:
 
 | Gate | Command | Condition |
 |------|---------|-----------|
@@ -182,7 +183,10 @@ A1 fail = skip A2/A3 (build is too broken).
 
 ### Phase B: Regression Gates (per `Regression:` parameter)
 
-Run after Phase A passes. Full suite unless `Regression scope:` is set:
+Run after Phase A passes. With an accepted partition, use the exact Phase B
+selectors in the test specification and record them in the gate report. See
+[the executor procedure](../../rules/generic/test_procedures.md#part-2-test-executor-procedure).
+Otherwise, use these full-suite or component commands:
 
 | Gate | Command | Condition |
 |------|---------|-----------|
