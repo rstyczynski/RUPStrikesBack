@@ -7,9 +7,9 @@ method; this package supplies the local policy and bootstrap materials.
 ## Bootstrap the method
 
 For a new project without this wrapper, use the master bootstrap prompt in
-the method repository's root README on branch `release/2.2.0`. It pins the
-submodule to the `2.2.0` release tag and copies this bundled wrapper from
-that revision. For an existing installation, use the [upgrade guide](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.2.0/UPGRADE.md).
+the method repository's root README on branch `release/2.3.0`. It pins the
+submodule to the `2.3.0` release tag and copies this bundled wrapper from
+that revision. For an existing installation, use the [upgrade guide](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.3.0/UPGRADE.md).
 
 When this wrapper is already installed, ask Codex from the project root to
 read and execute `RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md`.
@@ -26,7 +26,7 @@ The bootstrap flow:
 
 1. Confirms that the project is a Git repository and preserves an existing
    `origin` remote.
-2. Adds the `RUPStrikesBack` submodule at the `2.2.0` release or inspects
+2. Adds the `RUPStrikesBack` submodule at the `2.3.0` release or inspects
    the existing submodule without advancing its pin.
 3. Copies the bundled wrapper from the pinned submodule if absent, then
    overlays the contents of `RUPStrikesBack.patch/bootstrap/` onto the
@@ -45,7 +45,7 @@ an explicit Product Owner request.
 ## Propose a local improvement upstream
 
 Run this in Codex from the root of the downstream project after installing
-the 2.2.0 skills. The skill leaves the project's backlog and method pin
+the 2.3.0 skills. The skill leaves the project's backlog and method pin
 unchanged. It registers the proposal in a separate method checkout.
 Submission through a proposal-only fork PR is optional.
 
@@ -55,7 +55,7 @@ Use $rup-register-patch to register the following RUP Strikes Back changes.
 Classify the proposal and keep it local for review.
 ```
 
-The [contribution guide](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.2.0/CONTRIBUTING.md)
+The [contribution guide](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.3.0/CONTRIBUTING.md)
 describes the optional submission and maintainer approval workflow.
 
 ## Start Sprint 0
@@ -81,27 +81,23 @@ refine that work based on the supplied intent.
 
 ## Sprint handover and Product Owner presentation
 
-The mandatory procedure is [P9. Demonstrate each sprint increment at
-handover](RUP_patch.md#p9-demonstrate-each-sprint-increment-at-handover). It
-covers preparation, a live demonstration, documentation quality review,
-Product Owner feedback and the explicit decision preceding sprint closure.
-It runs through the `rup-strikes-back` workflow; it is not a separate skill.
+[P9](RUP_patch.md#p9-demonstrate-each-sprint-increment-at-handover) requires a
+live handover for each sprint unless the Product Owner explicitly waives it
+in the accepted sprint description in `PLAN.md`. Reference any waiver in
+wrap-up and continue with the applicable quality and closure procedures.
 
-Each sprint delivers one current pair in `progress/sprint_N/`:
-`sprint_N_increment_demo.pptx` and `sprint_N_increment_demo.md`. The Markdown
-is the step-by-step end-to-end walkthrough with real prerequisites, copyable
-commands or GUI actions, expected results and matching slide references. The
-PPTX starts with an agenda, goals and architecture, uses section dividers,
-shows the same journey, explains measurements and failures, enumerates
-completed/unfinished PBIs, and ends with conclusions and next decisions.
-The sprint user manual and handover record link to that pair. Logs and
-captures belong in the sprint's `tests/` directory as supporting evidence.
+For a required handover, review the actual increment together and keep the
+Markdown walkthrough and handover record in the sprint evidence directory
+resolved under [P0.3](RUP_patch.md#p03-place-project-artifacts-by-lifecycle-role).
+A document-only sprint can use the delivered document and walkthrough on
+their own. PowerPoint is optional for these sprints. For other required
+handovers, keep a matching PowerPoint deck with the walkthrough. When a deck
+is provided, align its slides with the walkthrough and verify it before the
+meeting.
 
-For example, ask: "Prepare the Sprint 2 Product Owner handover using P9.
-Verify the presentation pair and rehearse its complete user journey. Record
-remaining limitations and prepare it for my review." Preparation or passing
-tests does not record Product Owner acceptance; the live review and decision
-must be captured before the normal sprint-close procedure proceeds.
+The handover record captures observed results, limitations, feedback and, in
+managed mode, the Product Owner's explicit handover decision. A blocked live
+review leaves the required handover pending.
 
 ## User preferences
 

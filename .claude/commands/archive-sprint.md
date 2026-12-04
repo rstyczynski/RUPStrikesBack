@@ -8,8 +8,12 @@ Archive completed Product Backlog Items (PBIs) from the active BACKLOG.md to COM
 ### Step 1: Read Current State
 1. Read `BACKLOG.md` to identify all completed PBIs (marked as Done/Completed)
 2. Read `COMPLETED_BACKLOG.md` (create if doesn't exist)
-3. Read the latest sprint documentation in `progress/sprint_XX/sprint_XX_*.md`
-4. Determine current sprint number from PLAN.md or latest progress files
+3. Identify the sprint from `PLAN.md` and use its maintained ID and evidence
+   path. The stock path is `progress/sprint_XX/`. For wrapper projects use P0.3,
+   including any maintained mapping for historical evidence.
+4. Read the available completion evidence and resolve the archive links
+   against those files. Use the actual review or experiment record when it is
+   the applicable evidence.
 
 ### Step 2: Extract Completion Information
 For each completed PBI, gather:

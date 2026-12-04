@@ -16,10 +16,11 @@ Use this skill for every mutation of `PROGRESS_BOARD.md`.
 3. Read `PLAN.md`, the current board, and the active sprint evidence before
    changing a row.
 4. Preserve the canonical four-column board. A backlog-item row must name the
-   Sprint that assigns it in `PLAN.md`; never create an unscheduled or
-   standalone PBI row.
+   sprint that assigns it in `PLAN.md`. For a child authorized by P6, use
+   the parent's active assignment and cite the accepted design record.
+   Unscheduled backlog items have no standalone board row.
 5. Update only the affected sprint and assigned-PBI rows. Do not rewrite prior
    sprint history, alter `BACKLOG.md`, or change `PLAN.md` from this skill.
 
 Stop when the source procedure does not define a valid state transition or the
-PBI is not assigned to the Sprint.
+row has neither a direct sprint assignment nor an authorized P6 parent assignment.

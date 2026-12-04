@@ -91,6 +91,12 @@ Determine which Sprint to document:
 - Or identify from recent construction phase completion
 - Read current status from PROGRESS_BOARD.md
 
+For a project using the wrapper, select the sprint from `PLAN.md` and use the
+P0.3 evidence paths. Apply P1 to determine the applicable quality records.
+Before requesting documentation acceptance or closing the sprint, follow
+P9 and check for the handover record or the explicit waiver in the accepted
+sprint description. Record pending handover blockers in the wrap-up.
+
 ### Step 2: Review Documentation Requirements
 
 Read documentation rules from:
