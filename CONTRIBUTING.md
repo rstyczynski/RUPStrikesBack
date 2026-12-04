@@ -1,5 +1,8 @@
 # Propose and release changes to RUP Strikes Back
 
+If you are starting from an existing downstream project, use the [proposal
+intake prompt](RUPStrikesBack.patch/README.md#existing-project-proposal-intake-prompt).
+
 ## Choose the methodology branch
 
 Start upstream work from the latest designated methodology branch in the [RUPStrikesBack repository](https://github.com/rstyczynski/RUPStrikesBack). The current methodology branch is `feature/version-2.1-patch-bootstrap`. Verify the branch and its exact tip upstream. The methodology branch can carry unreleased work. The release tag identifies the published baseline, and the downstream pin identifies the revision the proposal came from.
@@ -12,9 +15,15 @@ A downstream project continues to run the method at its pinned submodule revisio
 
 Collect the proposed patch files or relevant diff. Assign a stable proposal ID and register them in `proposals/<id>/` in the upstream working copy. Preserve the submitted files under `files/` and use `README.md` in that directory for the proposal record. Record the source, originating method commit, intended behavior, and available evidence. Use a sanitized submission when the source is private, and include only material the contributor has approved for public sharing in the upstream record. Link the GitHub issue if one exists.
 
+### Optional submission from a fork
+
+After registration, a third-party contributor may keep the proposal local or submit a proposal-only PR. To submit, use a topic branch in your fork based on the designated upstream methodology branch. Commit only `proposals/<id>/` and open the PR from that fork branch against the designated methodology branch in `rstyczynski/RUPStrikesBack`. Review the PR diff for unrelated files and private material before opening it.
+
+A maintainer may accept the PR to register the proposal upstream. Release scope, branch creation, implementation, and tagging require the maintainer approvals below. The proposal PR carries the proposed files and analysis as records for review. Changes to shared rules, skills, commands, or templates belong in the release implementation after approval.
+
 ## 2. Verify the release baseline
 
-Verify the previous release tag and the exact commit it points to. Compare that commit with the proposed branch point and account for any unreleased changes already present. If an earlier release lacks a tag, have the release operator confirm its version and exact commit, then create the baseline tag before creating the version branch. If there was no prior release, record that decision and agree on the initial version with the operator. Preserve existing published tags.
+Verify the previous release tag and the exact commit it points to. Compare that commit with the proposed branch point and account for any unreleased changes already present. If an earlier release lacks a tag, have the maintainer confirm its version and exact commit. Create the baseline tag during approved release work, before creating the version branch. If there was no prior release, record that decision and agree on the initial version with the maintainer. Preserve existing published tags.
 
 ## 3. Analyze and classify the changes
 
@@ -28,9 +37,9 @@ Give each independently selectable change a stable ID in the proposal record. Re
 
 ## 4. Approve the scope and version
 
-Present the proposed selection, its dependencies, the baseline and branch-point commits, and the proposed version to the release operator. Record the operator's decision for each change (`approved`, `deferred`, or `rejected`), with the approver, date, and rationale. Link approved shared work from [RSB_BACKLOG.md](RSB_BACKLOG.md) and add it to [RSB_PLAN.md](RSB_PLAN.md) when assigned to an iteration.
+Present the proposed selection, dependencies, baseline and branch-point commits, and version to the RUPStrikesBack maintainer responsible for the release. Record the maintainer's decision for each change (`approved`, `deferred`, or `rejected`), with the approver, date, and rationale. Link approved shared work from [RSB_BACKLOG.md](RSB_BACKLOG.md) and add it to [RSB_PLAN.md](RSB_PLAN.md) when assigned to an iteration.
 
-After selection, compute the version bump from the highest-impact change in the full planned release diff, including unreleased changes between the baseline and the branch point. Confirm the final version and branch point with the operator before creating the version branch. Store the approved release plan in `proposals/releases/<version>.md` and link it to the relevant proposal records. If the selected scope or its compatibility impact changes, refresh the plan and obtain approval for the changed scope and version.
+After selection, compute the version bump from the highest-impact change in the full planned release diff, including unreleased changes between the baseline and the branch point. Obtain the maintainer's approval for the final version and branch point before creating the version branch. Store the approved release plan in `proposals/releases/<version>.md` and link it to the relevant proposal records. If the selected scope or its compatibility impact changes, refresh the plan and obtain approval for the changed scope and version.
 
 ## 5. Create the version branch and implement
 
@@ -38,6 +47,6 @@ Create `release/<version>` from the approved methodology commit. Apply the appro
 
 ## 6. Verify and tag the release
 
-Review the full release diff against the previous release tag, or the agreed starting point for the first release. Check the acceptance criteria and applicable regressions, including the upgrade path for projects with an equivalent local override. Record the results and any pending checks in the release plan. Obtain the operator's release approval for the exact final commit, then create the annotated version tag there using the repository's tag naming convention. Record the tag and commit in the release plan and link them from the proposal records. Publish branches, tags, issues, or pull requests only with authorization for those actions.
+Review the full release diff against the previous release tag, or the agreed starting point for the first release. Check the acceptance criteria and applicable regressions, including the upgrade path for projects with an equivalent local override. Record the results and any pending checks in the release plan. Obtain the maintainer's release approval for the exact final commit, then create the annotated version tag there using the repository's tag naming convention. Record the tag and commit in the release plan and link them from the proposal records. Publish branches, tags, issues, or pull requests only with authorization for those actions.
 
 When a downstream Product Owner requests adoption, review the release, update the project's submodule pin, and verify the workflow before removing superseded overrides. Review and refresh installed Codex skill adapters explicitly when they need changes. Updating the submodule does not refresh the copied adapters.

@@ -19,12 +19,16 @@ revision.
 Work in a separate method checkout or worktree. Follow the guide to register
 the proposed files under `proposals/<id>/`, verify the previous release tag,
 and record each change's compatibility impact and SemVer classification.
-Record the operator's selection and confirm the resulting version and branch
-point before creating a version branch or applying changes. Obtain release
-approval for the verified final commit before tagging it.
 
-A proposal request authorizes intake and analysis. Keep the downstream pin and
-sprint unchanged, and require authorization for any external publication.
+Local registration is sufficient. When the contributor authorizes submission,
+use a topic branch in their fork and open a proposal-only PR against the
+designated upstream methodology branch with only `proposals/<id>/` in the
+diff. Keep the downstream pin and sprint unchanged.
+
+Record the RUPStrikesBack maintainer's approval of the scope, version, and
+branch point before creating a release branch or applying any proposal.
+Obtain the maintainer's approval of the verified final commit before tagging
+it. Intake or submission alone leaves the release pending.
 
 ## Sources of truth
 

@@ -56,14 +56,15 @@ Run this in Codex from the root of the downstream project that uses
 RUPStrikesBack. The prompt refreshes that project's installed `rup-strikes-back`
 and `rup-backlog` skills under `.agents/skills/` and leaves its `BACKLOG.md`
 untouched. It registers the proposal in a separate local checkout of the
-RUPStrikesBack methodology repository. Replace the bracketed line with the
-proposed files, diff, or patch sections.
+RUPStrikesBack methodology repository. You can stop after local registration
+or submit a proposal-only PR from a fork. Replace the bracketed line with
+the proposed files, diff, or patch sections.
 
 ```text
 Use the current directory as the root of the downstream project. Refresh its
 installed RUP Codex skills and prepare a local upstream proposal. Leave the
-downstream BACKLOG.md untouched. Stop for my approval before creating a
-release branch.
+downstream BACKLOG.md untouched. Keep release work behind RUPStrikesBack
+maintainer approval.
 
 Proposed inputs
 [List the patch files, diff, or local patch sections to submit.]
@@ -91,14 +92,20 @@ Proposed inputs
    ID, a MAJOR, MINOR, or PATCH classification with rationale, its dependencies,
    and an acceptance criterion. Identify project-specific changes. Recommend a
    selection and provisional version based on the full planned release diff.
-   If the baseline tag or commit is unclear, record what I need to confirm.
+   If the baseline tag or commit is unclear, record what the maintainer needs
+   to confirm.
 
 5. Verify the refreshed skills and report the proposal path, classified
    changes, recommended selection, baseline, proposed branch point and version.
-   Ask me which changes to approve, defer, or reject, and ask me to confirm the
-   branch point and version for the selected scope. Leave the proposal local
-   and pending. Do not apply it, create a release branch or tag, commit, push,
-   or open a GitHub issue or pull request in this run.
+   Leave the proposal local and pending by default. If I explicitly request
+   submission, use a topic branch in my fork based on the designated
+   methodology branch. Commit and push only proposals/<id>/ there and open a
+   proposal-only PR against the designated methodology branch in
+   rstyczynski/RUPStrikesBack.
+
+6. Stop after local registration and analysis or after the optional PR is
+   opened. Leave selection, release branching, implementation, and tagging to
+   the maintainer workflow in CONTRIBUTING.md.
 ```
 
 ## Start Sprint 0

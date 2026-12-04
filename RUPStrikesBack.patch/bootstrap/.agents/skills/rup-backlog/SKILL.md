@@ -10,8 +10,9 @@ proposal, adding a PBI, reprioritizing items, and changing a PBI's status.
 
 For a proposal to change the shared method, use the [upstream contribution
 route](../rup-strikes-back/SKILL.md#upstream-method-contributions). Register it
-in the upstream proposal directory. Link approved shared work from the
-upstream `RSB_BACKLOG.md` after the operator's selection is recorded.
+under `proposals/<id>/`. A proposal-only PR from a fork is optional. Link
+approved shared work from the upstream `RSB_BACKLOG.md` after the maintainer's
+selection is recorded. Keep the downstream backlog unchanged during intake.
 
 ## Mandatory procedure
 
