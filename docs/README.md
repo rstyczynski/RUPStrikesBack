@@ -1,11 +1,10 @@
 # RUP Strikes Back
 
-[Release notes and approval record for
-2.4.1](../proposals/releases/2.4.1.md)
+[Release plan and notes for 2.5.0](../proposals/releases/2.5.0.md)
 
 # Bootstrap a project
 
-For an existing installation, follow [the 2.4.1 upgrade
+For an existing installation, follow [the 2.5.0 upgrade
 guide](../UPGRADE.md).
 
 Open the target project directory in Codex or Claude Code and paste the
@@ -22,8 +21,22 @@ patches](../RUPStrikesBack.patch/README.md) for local refinements and
 upstream proposals.
 
 ``` text
-Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.4.1/bootstrap/BOOTSTRAP_PROMPT.md
+Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.5.0/bootstrap/BOOTSTRAP_PROMPT.md
 ```
+
+# Run a sprint with the custom Codex CLI
+
+Install the custom [codex-cli](https://github.com/rstyczynski/codex-cli)
+broker launcher and make it available on `PATH`. From your project root,
+run the launcher from your pinned RUP Strikes Back submodule:
+
+``` bash
+bash RUPStrikesBack/bin/sprint-finalize.sh --sprint E.17
+```
+
+Use an active sprint ID from your project plan. In the method checkout,
+use `bin/sprint-finalize.sh` as the script path. See the [sprint runner
+guide](codex-sprint-runner.md) for retries, logs, and approvals.
 
 # Overview
 
@@ -399,6 +412,11 @@ flowchart LR
 ```
 
 ## Quality Gates Phase
+
+A sprint can divide approved coverage between new-code and regression
+gates. The accepted test design records exact selections, keeps them
+disjoint, and accounts for the complete coverage scope. See the [test
+procedures](../rules/generic/test_procedures.md#optional-audit-and-partition-validation-groups).
 
 The Quality Gates phase validates the implementation through automated
 testing. This phase executes two categories of tests based on Sprint

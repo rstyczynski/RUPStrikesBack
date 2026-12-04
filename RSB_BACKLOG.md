@@ -124,3 +124,21 @@ adoption knowledge with the method and keep existing projects' local
 policies, preferences and sprint records through upgrades.
 
 Test: Bootstrap a clean project and rehearse an upgrade with local customizations using a candidate whose patch directory contains only the README.
+
+## Version 2.5.0
+
+### RSB-19. Execute sprints with the custom Codex CLI
+
+Project operators can run and resume an approved sprint with the custom
+Codex CLI. The runner uses the project's workflow and preserves the chat and
+attempt logs so operators can recover interrupted work.
+
+Test: Verify project selection, completion detection, same-chat recovery and approval checkpoints without starting a live sprint.
+
+### RSB-20. Group regression checks by approved coverage
+
+A sprint can audit affected regression groups and divide approved coverage
+between its new-code and regression gates. Disjoint selections avoid running
+the same checks twice while preserving required coverage and gate evidence.
+
+Test: Verify complete, disjoint selections against the accepted scope and confirm that existing full-suite and component selections still work.

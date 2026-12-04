@@ -1,0 +1,55 @@
+2026-12-04T16:16:32Z
+GNU bash, version 3.2.57(1)-release (arm64-apple-darwin25)
+Usage: sprint-finalize.sh --sprint ID [--project-dir DIR] [--continue [RUN_DIR]]
+                         [--interrupt-pending] [--extra-prompt TEXT]
+
+  --sprint ID          Sprint to complete (required).
+  --project-dir DIR    Target project root (defaults to the current directory).
+  --continue          Resume this sprint's last saved chat in this checkout.
+                      An optional RUN_DIR selects a specific previous run.
+                      An active-turn error triggers one automatic recovery
+                      with --interrupt-pending in the same saved chat.
+  --interrupt-pending With --continue, interrupt the saved chat's active turn
+                      before the first attempt (explicit recovery after Ctrl-C).
+  --extra-prompt TEXT  Additional instructions for this sprint; may be repeated.
+  -h, --help          Show this help.
+test_active_turn_during_automatic_retry_recovers (__main__.SprintFinalizeTest.test_active_turn_during_automatic_retry_recovers) ... ok
+test_active_turn_recovers_automatically_in_same_chat (__main__.SprintFinalizeTest.test_active_turn_recovers_automatically_in_same_chat) ... ok
+test_active_turn_without_saved_state_never_creates_replacement (__main__.SprintFinalizeTest.test_active_turn_without_saved_state_never_creates_replacement) ... ok
+test_busy_broker_preserves_previous_resume_pointer (__main__.SprintFinalizeTest.test_busy_broker_preserves_previous_resume_pointer) ... ok
+test_checkout_mismatch_refuses_saved_state (__main__.SprintFinalizeTest.test_checkout_mismatch_refuses_saved_state) ... ok
+test_continue_after_interruption_preserves_thread_prompt_and_logs (__main__.SprintFinalizeTest.test_continue_after_interruption_preserves_thread_prompt_and_logs) ... ok
+test_explicit_interruption_is_once_only_and_not_repeated_automatically (__main__.SprintFinalizeTest.test_explicit_interruption_is_once_only_and_not_repeated_automatically) ... ok
+test_help_and_invalid_arguments_never_launch (__main__.SprintFinalizeTest.test_help_and_invalid_arguments_never_launch) ... ok
+test_incomplete_unmarked_and_failed_process_exhaust_retries (__main__.SprintFinalizeTest.test_incomplete_unmarked_and_failed_process_exhaust_retries) ... ok
+test_interruption_is_not_retried (__main__.SprintFinalizeTest.test_interruption_is_not_retried) ... ok
+test_operator_action_stops_without_retrying (__main__.SprintFinalizeTest.test_operator_action_stops_without_retrying) ... ok
+test_persistent_active_turn_stops_after_one_recovery (__main__.SprintFinalizeTest.test_persistent_active_turn_stops_after_one_recovery) ... ok
+test_retry_resumes_checkout_and_preserves_literal_instructions (__main__.SprintFinalizeTest.test_retry_resumes_checkout_and_preserves_literal_instructions) ... ok
+test_transient_failure_and_assistant_diagnostic_text_still_retry (__main__.SprintFinalizeTest.test_transient_failure_and_assistant_diagnostic_text_still_retry) ... ok
+test_unavailable_chat_during_automatic_retry_stops (__main__.SprintFinalizeTest.test_unavailable_chat_during_automatic_retry_stops) ... ok
+test_unavailable_saved_chat_stops_and_preserves_recovery_state (__main__.SprintFinalizeTest.test_unavailable_saved_chat_stops_and_preserves_recovery_state) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 23.534s
+
+OK
+codex-cli 1.2.1
+true
+2026-12-04T16:17:34Z
+docs/README.md
+docs/README.html
+docs/README.adoc
+Usage: sprint-finalize.sh --sprint ID [--project-dir DIR] [--continue [RUN_DIR]]
+                         [--interrupt-pending] [--extra-prompt TEXT]
+
+  --sprint ID          Sprint to complete (required).
+  --project-dir DIR    Target project root (defaults to the current directory).
+  --continue          Resume this sprint's last saved chat in this checkout.
+                      An optional RUN_DIR selects a specific previous run.
+                      An active-turn error triggers one automatic recovery
+                      with --interrupt-pending in the same saved chat.
+  --interrupt-pending With --continue, interrupt the saved chat's active turn
+                      before the first attempt (explicit recovery after Ctrl-C).
+  --extra-prompt TEXT  Additional instructions for this sprint; may be repeated.
+  -h, --help          Show this help.

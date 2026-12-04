@@ -189,6 +189,10 @@ Status: Proposed
 - **Regression:** [smoke, unit, integration — with rationale]
 - **Regression scope:** [component name or omit for full suite]
 
+When using focused selection or partitioning, include the regression group
+audit from the Testing Strategy template and reconcile the chosen levels
+and scope with the sprint plan before construction.
+
 #### Unit Test Targets
 
 For each component modified or created:

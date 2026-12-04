@@ -446,6 +446,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
 <li><a href="#_bootstrap_a_project">Bootstrap a project</a></li>
+<li><a href="#_run_a_sprint_with_the_custom_codex_cli">Run a sprint with the custom Codex CLI</a></li>
 <li><a href="#_overview">Overview</a>
 <ul class="sectlevel2">
 <li><a href="#_project_organization">Project Organization</a></li>
@@ -486,7 +487,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p><a href="../proposals/releases/2.4.1.md">Release notes and approval record for 2.4.1</a></p>
+<p><a href="../proposals/releases/2.5.0.md">Release plan and notes for 2.5.0</a></p>
 </div>
 </div>
 </div>
@@ -494,7 +495,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="_bootstrap_a_project">Bootstrap a project</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>For an existing installation, follow <a href="../UPGRADE.md">the 2.4.1 upgrade guide</a>.</p>
+<p>For an existing installation, follow <a href="../UPGRADE.md">the 2.5.0 upgrade guide</a>.</p>
 </div>
 <div class="paragraph">
 <p>Open the target project directory in Codex or Claude Code and paste the master
@@ -511,8 +512,28 @@ for local refinements and upstream proposals.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-text" data-lang="text">Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.4.1/bootstrap/BOOTSTRAP_PROMPT.md</code></pre>
+<pre class="highlight"><code class="language-text" data-lang="text">Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.5.0/bootstrap/BOOTSTRAP_PROMPT.md</code></pre>
 </div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_run_a_sprint_with_the_custom_codex_cli">Run a sprint with the custom Codex CLI</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Install the custom <a href="https://github.com/rstyczynski/codex-cli">codex-cli</a> broker
+launcher and make it available on <code>PATH</code>. From your project root, run the
+launcher from your pinned RUP Strikes Back submodule:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">bash RUPStrikesBack/bin/sprint-finalize.sh --sprint E.17</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Use an active sprint ID from your project plan. In the method checkout, use
+<code>bin/sprint-finalize.sh</code> as the script path. See the
+<a href="codex-sprint-runner.md">sprint runner guide</a> for retries, logs, and approvals.</p>
 </div>
 </div>
 </div>
@@ -755,6 +776,12 @@ for local refinements and upstream proposals.</p>
 <div class="sect2">
 <h3 id="_quality_gates_phase">Quality Gates Phase</h3>
 <div class="paragraph">
+<p>A sprint can divide approved coverage between new-code and regression gates.
+The accepted test design records exact selections, keeps them disjoint,
+and accounts for the complete coverage scope. See the
+<a href="../rules/generic/test_procedures.md#optional-audit-and-partition-validation-groups">test procedures</a>.</p>
+</div>
+<div class="paragraph">
 <p>The Quality Gates phase validates the implementation through automated testing. This phase executes two categories of tests based on Sprint configuration: <strong>New-Code Gates (A1-A3)</strong> run tests specified in the <code>Test:</code> parameter, and <strong>Regression Gates (B1-B3)</strong> run tests specified in the <code>Regression:</code> parameter. If tests fail, the Agent fixes the code and re-runs the failing gate - this fix-and-retry loop continues until all gates pass or retry limits are reached.</p>
 </div>
 <div class="imageblock">
@@ -905,7 +932,7 @@ The rigor once reserved for safety-critical systems now becomes necessary for ev
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-04 17:17:30 +0100
+Last updated 2026-12-04 17:34:35 +0100
 </div>
 </div>
 </body>

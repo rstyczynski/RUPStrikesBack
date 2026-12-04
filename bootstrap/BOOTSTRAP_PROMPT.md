@@ -12,10 +12,10 @@ its configured branch. For a version change, use the target release's
 UPGRADE.md with explicit Product Owner authorization. If a preserved pin
 predates 2.4.0, use that revision's bootstrap instructions for its layout.
 
-If the method submodule is absent, verify the published 2.4.1 tag in
+If the method submodule is absent, verify the published 2.5.0 tag in
 https://github.com/rstyczynski/RUPStrikesBack.git and resolve it to an exact
 commit. If the tag is unavailable, stop and report it. Add the RUPStrikesBack
-Git submodule tracking release/2.4.1 and pin it to that commit.
+Git submodule tracking release/2.5.0 and pin it to that commit.
 
 Read the pinned method's rules/generic/codex_adoption.md and inspect any
 existing project policy in the root RUP_patch.md or in RUPStrikesBack.patch/.

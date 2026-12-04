@@ -294,7 +294,7 @@ The RUP process follows a 5-phase workflow with test-first quality gates:
 
 1. Test Executor runs quality gates using `tests/run.sh`
 2. **Phase A (New-Code):** Run tests from `new_tests.manifest` (A1 smoke → A2 unit → A3 integration)
-3. **Phase B (Regression):** Run full suite at specified levels (B1 smoke → B2 unit → B3 integration)
+3. **Phase B (Regression):** Run the accepted regression selection at specified levels (B1 smoke → B2 unit → B3 integration). See [the test procedures](test_procedures.md#part-2-test-executor-procedure) for full-suite, component and partitioned selection.
 4. On failure: hand report to Constructor, fix, re-run (up to 10 retries)
 5. Updates PROGRESS_BOARD.md: `smoke_passed` → `unit_tested` → `integration_tested` → `tested`
 6. Commits test logs and results
