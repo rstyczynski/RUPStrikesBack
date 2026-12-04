@@ -81,7 +81,12 @@ fi
 
 # Convert to Markdown using pandoc
 echo "Converting README.adoc to Markdown..."
-pandoc -f asciidoc -t gfm -o README.md README.adoc
+{
+    # Pandoc's GitHub Markdown output omits the AsciiDoc document title.
+    sed -n '1s/^= /# /p' README.adoc
+    printf '\n'
+    pandoc -f asciidoc -t gfm README.adoc
+} > README.md
 
 # Check if MD build was successful
 if [ -f "README.md" ]; then
