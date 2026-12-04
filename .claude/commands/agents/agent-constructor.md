@@ -276,7 +276,7 @@ Status: [under_construction | implemented | tested | failed]
 
 ### Implementation Summary
 
-[What was implemented and how]
+[Follow the implementation documentation requirements in rules/generic/GENERAL_RULES.md. Name the technologies and implementing modules. Trace a representative input through their interfaces. For example, when a switch selects a backend, give the switch name and default, the module that reads it, and how the caller handles an unavailable backend.]
 
 ### Main Features
 
@@ -285,7 +285,7 @@ Status: [under_construction | implemented | tested | failed]
 
 ### Design Compliance
 
-[Confirmation that implementation follows approved design]
+[Map the accepted design to the delivered components. Explain any deviation and link its decision record.]
 
 ### Code Artifacts
 
@@ -392,7 +392,7 @@ Expected output:
 ### Step 7: Verify Documentation Checklists
 
 **Implementation Documentation Checklist:**
-- [x] Implementation details recorded for each Backlog Item
+- [ ] For each code-bearing item, check module paths, entry points and significant configuration against the source. Follow the described path across component boundaries and verify that the linked evidence supports the claimed outcome.
 - [x] Summary of implementation status and features
 - [x] Table of code artifacts with status
 - [x] User-facing documentation included

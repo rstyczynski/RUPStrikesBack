@@ -100,6 +100,8 @@ Backlog Items:
 
 * RSB-19. Execute sprints with the custom Codex CLI
 * RSB-22. Start and run YOLO sprints unattended
+* RSB-23. Configure the sprint finalizer timeout
+* RSB-24. Explain the delivered implementation
 
 ## RSB Sprint 8 - Regression grouping
 

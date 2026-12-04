@@ -9,12 +9,14 @@ continue_dir=""
 continue_run=false
 interrupt_pending=false
 # The Codex broker rejects turn timeouts above 24 hours.
-readonly broker_timeout_seconds=86400
+readonly broker_max_timeout_seconds=86400
+broker_timeout_seconds=$broker_max_timeout_seconds
 
 usage() {
     cat <<'USAGE'
 Usage: sprint-finalize.sh --sprint ID [--project-dir DIR] [--continue [RUN_DIR]]
-                         [--interrupt-pending] [--extra-prompt TEXT]
+                         [--interrupt-pending] [--timeout SECONDS]
+                         [--extra-prompt TEXT]
 
   --sprint ID          YOLO sprint to start or complete (required).
   --project-dir DIR    Target project root (defaults to the current directory).
@@ -24,10 +26,10 @@ Usage: sprint-finalize.sh --sprint ID [--project-dir DIR] [--continue [RUN_DIR]]
                       with --interrupt-pending in the same saved chat.
   --interrupt-pending With --continue, interrupt the saved chat's active turn
                       before the first attempt (explicit recovery after Ctrl-C).
+  --timeout SECONDS    Turn timeout per attempt (1–86400, default 86400).
   --extra-prompt TEXT  Additional instructions for this sprint; may be repeated.
   -h, --help          Show this help.
 
-Each Codex attempt can run for up to 24 hours (the broker maximum).
 USAGE
 }
 
@@ -45,7 +47,7 @@ while [ "$#" -gt 0 ]; do
                 shift
             fi
             ;;
-        --sprint|--project-dir|--extra-prompt)
+        --sprint|--project-dir|--timeout|--extra-prompt)
             if [ "$#" -lt 2 ] || [ -z "$2" ]; then
                 printf 'Option %s requires a nonempty value.\n' "$1" >&2
                 exit 2
@@ -53,6 +55,14 @@ while [ "$#" -gt 0 ]; do
             case "$1" in
                 --sprint) sprint="$2" ;;
                 --project-dir) project_dir="$2" ;;
+                --timeout)
+                    if [[ ! "$2" =~ ^[0-9]{1,5}$ ]] || (( 10#$2 < 1 || 10#$2 > broker_max_timeout_seconds )); then
+                        printf 'Option --timeout requires a whole number of seconds from 1 to %s.\n' \
+                            "$broker_max_timeout_seconds" >&2
+                        exit 2
+                    fi
+                    broker_timeout_seconds=$((10#$2))
+                    ;;
                 --extra-prompt)
                     if [ -n "$extra_prompt" ]; then
                         extra_prompt+=$'\n\n'
@@ -276,8 +286,14 @@ save_resume_pointer() {
 }
 
 print_resume() {
-    printf '\nResume with: bash %q --project-dir %q --sprint %q --continue %q\n' \
-        "$launcher_root/bin/sprint-finalize.sh" "$project_root" "$sprint" "$run_dir" >&2
+    {
+        printf '\nResume with: bash %q --project-dir %q --sprint %q --continue %q' \
+            "$launcher_root/bin/sprint-finalize.sh" "$project_root" "$sprint" "$run_dir"
+        if [ "$broker_timeout_seconds" -ne "$broker_max_timeout_seconds" ]; then
+            printf ' --timeout %s' "$broker_timeout_seconds"
+        fi
+        printf '\n'
+    } >&2
 }
 
 on_interrupt() {

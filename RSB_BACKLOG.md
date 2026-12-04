@@ -163,3 +163,18 @@ the project has no active sprint. Apply the project's required gates and
 closure procedure.
 
 Test: Verify early managed rejection and a single-invocation YOLO launch, including when continuing a saved run.
+
+## Version 2.6.0
+
+### RSB-23. Configure the sprint finalizer timeout
+
+Operators can choose the number of seconds allowed for each Codex attempt
+when starting or resuming a sprint. The default remains 86,400 seconds.
+
+Test: Verify that the default and an explicit timeout reach the broker client on each attempt and that invalid values are rejected before launch.
+
+### RSB-24. Explain the delivered implementation
+
+Maintainers need to trace a code-bearing item from its accepted design through the actual modules and interfaces to the observed result. The implementation record should explain significant configuration and failure behavior at a level appropriate to the change.
+
+Test: Follow the Constructor instructions for a configurable component and verify that the implementation summary identifies its entry point, configuration contract, failure path and supporting evidence.
