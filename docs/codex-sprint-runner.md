@@ -1,0 +1,54 @@
+# Run a sprint with the custom Codex CLI
+
+Install [codex-cli](https://github.com/rstyczynski/codex-cli) and put the
+`codex-cli` executable on `PATH`. Use Bash and run from the project root,
+which must contain `AGENTS.md` and `PLAN.md`. The project must pin a method
+revision that contains the launcher.
+
+```bash
+bash RUPStrikesBack/bin/sprint-finalize.sh --help
+bash RUPStrikesBack/bin/sprint-finalize.sh --sprint E.17
+```
+
+Replace `E.17` with the active sprint ID. In the method checkout, use
+`bin/sprint-finalize.sh` as the script path. To target a project from another
+directory, pass `--project-dir DIR` with its project root. Repeat
+`--extra-prompt TEXT` to append sprint-specific instructions. The launcher
+keeps those instructions with the saved run and includes them on retries.
+
+The selected project's rules determine execution mode, approval checkpoints,
+quality gates, evidence, and handover. The CLI declines escalation and consent
+requests during unattended execution. Use the project's approval process when
+a checkpoint or external action requires a decision.
+
+Each invocation makes up to ten attempts. The launcher prints the directory
+containing the prompt, chat state, and separate assistant and diagnostic logs.
+Exit zero requires both a successful CLI invocation and a marked final answer
+ending in `Sprint status: COMPLETE`. A final `Sprint retry: STOP` with
+`Sprint status: INCOMPLETE` ends retries so an operator can act.
+
+After resolving the blocker, use the printed resume command or run:
+
+```bash
+bash RUPStrikesBack/bin/sprint-finalize.sh --sprint E.17 --continue
+```
+
+The pointer under `.codex-cli/sprint-finalize/` selects the last saved run
+for that sprint in this checkout. `--continue RUN_DIR` selects a particular
+run. Keep the printed run directory until completion and exclude local broker
+state and logs from version control. The runner verifies the saved sprint and
+checkout before continuing. A busy broker returns immediately with exit 75.
+When the saved thread has a pending turn, the runner attempts to interrupt
+that turn once and resubmit to the same thread. Use `--interrupt-pending` with
+`--continue` to request that interruption on the first attempt. If the broker
+reports that a saved thread is unavailable, the launcher preserves the state
+and exits.
+
+Teams adopting the launcher alongside an existing local runner can keep
+their sprint-specific requirements in local policy or pass them through
+`--extra-prompt`. The shared launcher stores a checkout record with new runs.
+Older APEX CI/CD run directories should be resumed with their original launcher.
+
+Run the focused checks from the method checkout with
+`python3 tests/test_sprint_finalize.py`. They use a mock client and leave real
+sprints untouched.

@@ -21,6 +21,20 @@ for local refinements and upstream proposals.
 Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.4.0/bootstrap/BOOTSTRAP_PROMPT.md
 ```
 
+## Run a sprint with the custom Codex CLI
+
+Install the custom [codex-cli](https://github.com/rstyczynski/codex-cli)
+broker launcher and make it available on `PATH`. From your project root,
+run the launcher from your pinned RUP Strikes Back submodule:
+
+```bash
+bash RUPStrikesBack/bin/sprint-finalize.sh --sprint E.17
+```
+
+Use an active sprint ID from your project plan. In the method checkout, use
+`bin/sprint-finalize.sh` as the script path. See the
+[sprint runner guide](codex-sprint-runner.md) for retries, logs, and approvals.
+
 # Overview
 
 The Agentic Programming Cooperation Model represents a collaborative

@@ -1,0 +1,53 @@
+# Execute Sprint ${sprint}
+
+Run the RUP Strikes Back sprint workflow for Sprint ${sprint} in this
+checkout. Start with AGENTS.md. Read the applicable project plan, backlog,
+progress records, local policy and Product Owner preferences. Use the
+project's installed rup-strikes-back skill when available and follow the
+canonical manager and rules at the project's pinned method revision. In the
+method repository, follow its own instructions and use its method backlog
+and plan for method work.
+
+Verify that Sprint ${sprint} is the active sprint before beginning work.
+If it is already closed, verify its recorded outcome and report it. If the
+requested sprint needs activation, apply the project's sprint-start procedure
+only with the required authorization. Honor the recorded execution mode,
+iteration profile, test and regression settings. Preserve Product Owner
+approvals, including managed-mode checkpoints. The runner invocation
+authorizes execution of the selected sprint within its approved scope. It
+does not grant authority to change scope, mode, or publication settings.
+
+Resume from verified work. Map the assigned backlog items and their acceptance
+criteria to implementation, tests, and retained evidence. Execute the stages,
+quality checks, documentation, demonstration and handover the project
+requires. Use its artifact locations and evidence rules. Record the observed
+outcomes, applicable run logs, material decisions, and verification limits.
+Capture UI evidence or archive session history when the applicable policy or
+authorized instructions require it. Keep sensitive data out of shared artifacts.
+
+Fix recoverable failures and continue independent work while blocked elsewhere.
+When stopping, identify outstanding criteria, what you tried, the observed
+result, and the specific decision, access or external change needed to resume.
+Preserve resumable work and accurate sprint status. Follow the project's
+procedures for local commits, approvals and closure. Obtain the applicable
+authorization before any remote write, repository creation, deployment, or
+publication.
+
+Communicate interim progress in plain text. Reserve the following markers for
+the final answer. Begin it with this exact standalone line:
+
+Sprint result:
+
+Summarize the outcome, evidence and any remaining work. If the next useful
+step requires a Product Owner decision, external access, or another operator
+action, include this exact standalone line before the status:
+
+Sprint retry: STOP
+
+End with exactly one of these standalone lines:
+
+Sprint status: COMPLETE
+Sprint status: INCOMPLETE
+
+Use COMPLETE only when all required outcomes are verified and the applicable
+sprint closure is recorded. Use INCOMPLETE in every other case.

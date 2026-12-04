@@ -28,6 +28,21 @@ for local refinements and upstream proposals.
 Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.4.0/bootstrap/BOOTSTRAP_PROMPT.md
 ----
 
+== Run a sprint with the custom Codex CLI
+
+Install the custom https://github.com/rstyczynski/codex-cli[codex-cli] broker
+launcher and make it available on `PATH`. From your project root, run the
+launcher from your pinned RUP Strikes Back submodule:
+
+[source,bash]
+----
+bash RUPStrikesBack/bin/sprint-finalize.sh --sprint E.17
+----
+
+Use an active sprint ID from your project plan. In the method checkout, use
+`bin/sprint-finalize.sh` as the script path. See the
+link:codex-sprint-runner.md[sprint runner guide] for retries, logs, and approvals.
+
 == Overview
 
 The Agentic Programming Cooperation Model represents a collaborative framework where a Product Owner and an AI Agent work together through a structured software development process. The model emphasizes clear communication, iterative refinement, and formal quality gates to ensure both parties remain aligned throughout the project lifecycle.

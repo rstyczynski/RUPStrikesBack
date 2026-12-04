@@ -446,6 +446,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
 <li><a href="#_bootstrap_a_project">Bootstrap a project</a></li>
+<li><a href="#_run_a_sprint_with_the_custom_codex_cli">Run a sprint with the custom Codex CLI</a></li>
 <li><a href="#_overview">Overview</a>
 <ul class="sectlevel2">
 <li><a href="#_project_organization">Project Organization</a></li>
@@ -513,6 +514,26 @@ for local refinements and upstream proposals.</p>
 <div class="content">
 <pre class="highlight"><code class="language-text" data-lang="text">Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.4.0/bootstrap/BOOTSTRAP_PROMPT.md</code></pre>
 </div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_run_a_sprint_with_the_custom_codex_cli">Run a sprint with the custom Codex CLI</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Install the custom <a href="https://github.com/rstyczynski/codex-cli">codex-cli</a> broker
+launcher and make it available on <code>PATH</code>. From your project root, run the
+launcher from your pinned RUP Strikes Back submodule:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">bash RUPStrikesBack/bin/sprint-finalize.sh --sprint E.17</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Use an active sprint ID from your project plan. In the method checkout, use
+<code>bin/sprint-finalize.sh</code> as the script path. See the
+<a href="codex-sprint-runner.md">sprint runner guide</a> for retries, logs, and approvals.</p>
 </div>
 </div>
 </div>
@@ -905,7 +926,7 @@ The rigor once reserved for safety-critical systems now becomes necessary for ev
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-04 16:42:28 +0100
+Last updated 2026-12-04 17:17:13 +0100
 </div>
 </div>
 </body>

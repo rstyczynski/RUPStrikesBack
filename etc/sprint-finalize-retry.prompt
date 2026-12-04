@@ -1,0 +1,11 @@
+Continue and finalize Sprint ${sprint} in this same chat when available.
+The preceding attempt did not establish completion (process exit ${rc}).
+
+Check the current project state, available chat history and retained evidence.
+Resume from verified progress and resolve outstanding work within the original
+scope and authority. If session-history archiving is required, refresh it
+according to the applicable project rules. Retain the final-answer markers
+and report any operator action that is still needed.
+
+Original task and any operator updates:
+${prompt}
