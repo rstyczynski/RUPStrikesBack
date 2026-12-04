@@ -2,8 +2,8 @@ RUP 2.5.0 regression grouping verification, 2026-12-04
 Approved branch point: d1b5fcb961426bb02c595ac9d6877a4f6c316cb8
 APEX revision: 308e9bac28b7ba0093d2873a67eec1f02373df0c
 Default path: all three suite commands match the project default registry.
-E.24: A=5, B=4, component=9, zero overlap and no empty required gates.
-E.25: A=4, B=3, component=7, zero overlap and no empty required gates.
+Downstream component 1: A=5, B=4, component=9, zero overlap and no empty required gates.
+Downstream component 2: A=4, B=3, component=7, zero overlap and no empty required gates.
 Legacy command examples, gate order, and added procedure links checked.
 Bootstrap and 2.4.0 adapter reconciliation rehearsal preserved custom adapter text, local policy, selectors, profile, and PLAN.
 Read-only checks and a local fixture. No APEX hosted gates or live downstream sprint.

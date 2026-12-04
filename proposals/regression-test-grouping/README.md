@@ -5,7 +5,7 @@
 APEX CI/CD introduced the regression audit and P15 in commit
 `41b4d587f3ff0fe34cc9a416ceeb09b35388b7c8`. Scope includes P15,
 the validation-design adapter and test profile, and the Phase A/B grouping
-demonstrated by the E.24 and E.25 manifest changes
+demonstrated by two downstream manifest changes
 (`2b4e0df786b49648d53d9af07ae6386a21dedcc2` and `dcdbf621`).
 The originating method pin was
 `a875404e4452f77d3c16e08e3e1ab8c0afe5be38`. The
@@ -37,7 +37,7 @@ when the maintainer selects the integration branch.
 | ID | Source and disposition | Acceptance |
 | --- | --- | --- |
 | RTG-01 | P15 and validation-design adapter. Include an optional group audit for focused testing, with requirements, dependencies, cost, prerequisites, repeat triggers and freshness. APEX requires this audit for every code-bearing sprint. The shared candidate applies it when choosing focused or partitioned validation. | An accepted design explains the included and excluded groups, ties the choices to the sprint plan, and identifies the groups to rerun after an affected dependency changes. |
-| RTG-02 | E.24/E.25 manifests and P15. Add an opt-in way to divide approved checks between Phase A and Phase B with exact selectors. Preserve the existing PLAN syntax, full-suite and component paths, ordered gates and timestamped logs. Depends on RTG-01 and an exact selection mechanism in the project toolchain. | Review a focused sprint with overlapping groups. The planned selectors run each approved check once, leave no gaps or empty required gates, and record each Phase B selector with its log. Review a stock sprint and a component-only sprint to confirm both still select their existing regression suites. |
+| RTG-02 | Downstream manifests and P15. Add an opt-in way to divide approved checks between Phase A and Phase B with exact selectors. Preserve the existing PLAN syntax, full-suite and component paths, ordered gates and timestamped logs. Depends on RTG-01 and an exact selection mechanism in the project toolchain. | Review a focused sprint with overlapping groups. The planned selectors run each approved check once, leave no gaps or empty required gates, and record each Phase B selector with its log. Review a stock sprint and a component-only sprint to confirm both still select their existing regression suites. |
 | RTG-03 | APEX's runner changes, concrete component manifests, measurement scripts, fixtures and native qualification. Retain these in the downstream project. The upstream profile describes the selector contract and allows equivalent tooling. | The candidate requires no APEX commands, hosted environment, new runner flags or project-specific files. |
 
 RTG-01 and RTG-02 together add backward-compatible behavior, classified
@@ -54,9 +54,9 @@ the [release plan](../releases/2.5.0.md) for combined scope and verification.
 
 ## Verification
 
-- APEX's read-only runner listings confirmed E.24 selects 5 Phase A and 4
-  Phase B entries for all 9 component entries. E.25 selects 4 Phase A and
-  3 Phase B entries for all 7. Both have zero overlap.
+- Read-only runner listings confirmed complete coverage for two downstream
+  components. One had 5 Phase A and 4 Phase B entries, and the other had
+  4 Phase A and 3 Phase B entries. Both had zero overlap.
 - The candidate was prepared against the verified 2.4.0 methodology tip.
   Patch applicability, whitespace, and added procedure links were checked.
 - See the [release checks](../releases/2.5.0.md#candidate-verification)
