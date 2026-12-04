@@ -94,3 +94,33 @@ Test: HUMANS.md lists all management commands and sprint configuration options.
 Main methodology documentation (docs/README.adoc) must be updated with Version 2.0 references, management commands, and sprint configuration fields (Test, Regression).
 
 Test: README.adoc Quick Start references 2.0, includes management commands, and documents sprint fields.
+
+
+## Version 2.3.0 - Wrapper compatibility and handover
+
+### RSB-16. Align sprint handover with the accepted plan
+
+Require a live handover by default and honor an explicit waiver in the
+accepted sprint description. A document-only sprint can use the Markdown
+walkthrough and handover record without a PowerPoint deck. Keep the existing
+managed approval, quality and closure procedures.
+
+Test: Apply the documented rules to an executable sprint, a document-only sprint and an explicitly waived sprint.
+
+### RSB-17. Clarify wrapper planning, identity and evidence rules
+
+Tie quality readiness and plan refinement to accepted iterations. Add the
+optional Lifecycle Objectives coverage review. Clarify evidence resolution,
+child-PBI tracking, audit applicability and local preferences.
+
+Test: Apply the acceptance criteria linked from the [2.3.0 release plan](proposals/releases/2.3.0.md).
+
+## Version 2.4.0 - Project-owned patches
+
+### RSB-18. Make RUPStrikesBack.patch project-owned
+
+Keep only a usage README in the published patch directory. Ship shared
+adoption knowledge with the method and keep existing projects' local
+policies, preferences and sprint records through upgrades.
+
+Test: Bootstrap a clean project and rehearse an upgrade with local customizations using a candidate whose patch directory contains only the README.

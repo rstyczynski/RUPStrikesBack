@@ -80,6 +80,10 @@ MANAGED: Human-supervised at each phase.
 
 ---
 
+When the project wrapper applies, resolve the sprint ID and evidence location
+under its P0.3 before writing artifacts. Use that location and its established
+filenames in place of the stock numeric examples below.
+
 ## Phase 1: Execute Setup (Contracting + Inception)
 
 Read `.claude/commands/agents/agent-contractor.md` and `.claude/commands/agents/agent-analyst.md` — skip Step 0 (mode detection) in both; mode is already set in the Step 0 banner.
@@ -233,14 +237,17 @@ Register bugs in `progress/sprint_N/sprint_N_bugs.md`.
 
 ## Phase 5: Execute Wrap-up
 
+When the wrapper applies, follow P9 before documentation acceptance or
+closure. Use any explicit waiver in the accepted sprint description.
+
 Read `.claude/commands/agents/agent-documentor.md` and execute with these focuses:
 
 1. **Update `README.md`** — Add `### Sprint N — [title]` to Recent Updates section
 2. **Create backlog traceability symlinks** in `progress/backlog/[ITEM-ID]/`
 3. **Inline compliance check** (verify before committing):
-   - All sprint artifacts exist: `setup.md`, `design.md`, `implementation.md`, `tests.md`, log files
+   - All applicable sprint artifacts exist, including the accepted review or experiment evidence for wrapper non-code work
    - No `exit` commands in copy-paste blocks
-   - All log file paths listed in `tests.md ## Artifacts`
+   - Any test logs are listed under `## Artifacts` in the test record
 4. **Verify PROGRESS_BOARD.md** final state is correct
 
 **Commit:** `docs(sprint-N): update README and backlog traceability` · Push.

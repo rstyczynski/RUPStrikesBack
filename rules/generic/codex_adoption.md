@@ -1,0 +1,575 @@
+# Codex adoption and iteration rules
+
+These rules carry forward the Codex workflow previously distributed in the
+2.3.0 adoption bundle. Use them with the canonical sprint, backlog and quality
+procedures. Apply project-owned refinements where the project explicitly
+defines them.
+
+## P0. Include RUP Strikes Back as a controlled project method
+
+The project adopts RUP Strikes Back through the `RUPStrikesBack` Git submodule, tracked on the selected method branch and pinned by this repository’s Git submodule revision. The submodule is the source for the generic manager, phase-agent procedures, sprint/backlog formats, and generic rules.
+
+The project root contains the local adoption layer:
+
+1. `.gitmodules` registers the RUP Strikes Back submodule and selected branch.
+2. `AGENTS.md` tells Codex where the method is and when to use it.
+3. An optional `RUPStrikesBack.patch/RUP_patch.md` records project-specific refinements and overrides. An existing root `RUP_patch.md` can still serve as its compatibility entry point or hold local policy directly.
+4. `.agents/skills/rup-strikes-back/` is the Codex cycle entry point, while `rup-backlog`, `rup-sprint`, and `rup-progress` are mandatory artifact adapters. Their references map to the canonical manager, command, and phase procedures in the submodule.
+5. `BACKLOG.md` holds Product Owner priorities and backlog-item acceptance signals.
+6. `PLAN.md` holds RUP Strikes Back sprint definitions, statuses, modes, and quality expectations.
+
+Do not copy the submodule’s `AGENTS.md`, `HUMANS.md`, `RUP_patch.md`, or Claude command files into the project root. The local `AGENTS.md`, installed Codex skill and any project-owned rules provide the project integration layer. The submodule remains the canonical generic agentic method; Codex adapters provide host-specific invocation and apply local refinements.
+
+Update the submodule only through an explicit Product Owner request. Before adopting an update, review the changed method rules, confirm that any local patch and the installed Codex adapters still apply, and commit the resulting submodule revision together with any required local changes. Do not update the method during an active sprint unless the Product Owner explicitly treats it as a process change.
+
+## P0.phase. Use stable phase-based sprint IDs
+
+Use the identifier convention adopted in the project's `PLAN.md` and local
+policy. The stock plan uses sequential numeric IDs. Where the project has
+adopted phase IDs, preserve each stable ID and validate the adopted phase
+sequence. Phase-ID ordinals advance within their
+phase prefix. Inserting a sprint in another phase preserves existing IDs.
+`I.n` and `E.n` are supported for Inception and Elaboration. Reserve `C.n`
+for work classified as Construction. Preserve any project-specific phase
+labels already recorded in the plan. Follow P0.3 to locate historical evidence.
+
+## P0.0. Establish the Git baseline during bootstrap
+
+An explicit Product Owner instruction to keep the project local overrides the
+remote-creation and push steps below. In that case, create the local baseline
+commit, do not create a remote repository or add an origin, and do not push.
+Preserve any existing origin URL without using it. Installing the public method
+submodule is a read operation and does not publish project content.
+
+Bootstrap validates that the project is a Git repository and has an `origin` remote. If Git is absent, bootstrap initializes the repository and uses `main` as its default branch. If `origin` is absent, bootstrap creates a private repository on GitHub.com using the authenticated GitHub account, names it after the project directory, and configures it as `origin`. An existing origin is preserved; bootstrap does not rewrite it or force-push.
+
+After installing only the method and generic-bootstrap artifacts, bootstrap creates one semantic baseline commit and pushes the current branch to `origin`. This authorization applies to the bootstrap flow itself. Subsequent remote repositories, remote changes, and pushes still require an explicit Product Owner request.
+
+## P0.1. Initialize process artifacts when needed
+
+`BACKLOG.md` and `PLAN.md` are created before the first sprint. Progress artifacts, including `PROGRESS_BOARD.md` and sprint-specific records under `progress/`, are created and maintained by the RUP Strikes Back cycle when a sprint starts; do not create placeholder progress files in advance unless the Product Owner explicitly requests a pre-sprint artifact. Such a file does not start the sprint.
+
+Before the first code-bearing sprint, define the project’s test profile in a project rule or in its local patch. The project uses `docs/test-profile.md` for this purpose. It must map the generic test and regression fields to the actual project’s build, smoke-test, unit-test, integration-test, and applicable operational-validation commands. Do not claim that the submodule’s sample shell-test commands apply to the project. Use the accepted plan to identify the first code-bearing iteration and honor any earlier approved checkpoint. Replace pending command fields with the actual commands for the applicable checks. A placeholder profile is incomplete. In the stock plan, the existing Inception baseline and Elaboration readiness criteria still apply.
+
+## P0.2. Generic artifacts bootstrap Sprint 0
+
+The pinned method supplies the operator prompt at
+`bootstrap/BOOTSTRAP_PROMPT.md` and the reusable roadmap, backlog, plan,
+test profile, agent instructions and Codex adapters at `bootstrap/project/`.
+Overlay the contents of `bootstrap/project/` into the project root, including
+hidden directories. Review conflicts before overwriting existing project files.
+A project-owned patch is optional. Bootstrap preserves it when present.
+
+These artifacts are inputs to Sprint 0. Bootstrap preselects it with
+`Status: Progress`. The Product Owner supplies product intent and explicitly
+requests execution. PBI-001 creates and accepts the project `README.md` as
+the product vision. Sprint 0 derives the initial roadmap and proposes the
+next sprint. Later stock sprint entries are initial hypotheses that may be
+refined or replaced. After Sprint 0, the root project artifacts govern scope
+and delivery.
+
+The generic bootstrap is deliberately tailored over its first three iterations. Sprint 0 proposes an initial lifecycle and iteration plan from the vision. Sprint 1 tests and refines that plan against business context, requirements, scope, risks, and an initial architecture. Sprint 2 refines it again from technical-validation evidence and the Lifecycle Architecture assessment. In each of these iterations, the agent must propose additions, removals, mergers, splits, reordered work, or a simpler path when the project’s size, uncertainty, existing assets, constraints, or risk profile justify it. In managed mode, the Product Owner accepts each material plan change. The plan must record the decision and rationale; generic tasks are defaults, never mandatory ceremony.
+
+## P0.3. Place project artifacts by lifecycle role
+
+The root `README.md` holds the accepted product vision and project orientation. `docs/` holds durable shared project deliverables created and accepted during sprints, such as requirements, architecture, decisions, and operating documentation.
+
+Resolve the sprint from its entry in `PLAN.md`. Use the evidence directory
+and filename convention already adopted for that sprint. The stock numeric
+layout uses `progress/sprint_N/` and the stem `sprint_N`. An adopted phase-ID
+layout uses `progress/<phase-ID>/`; retain existing filenames or use the
+project's documented stem for new files. When a newly adopted phase-ID
+layout has no separate stem convention, use the phase ID as the stem. Use
+any maintained mapping from former numeric labels and follow current links
+to locate historical evidence. Preserve the contents and original execution-time paths
+inside historical records. If the matching directory or filename convention
+remains ambiguous, resolve it with the Product Owner before writing evidence.
+
+Use that same resolution for test records, audits, handover, external review,
+close and archive. Numeric paths shown in generic procedures are stock
+examples. Do not silently renumber, relocate or duplicate a sprint's evidence.
+
+`tmp/` holds provisional material retained only for reference; it is not a source of truth and must be recreated in `docs/` or another approved location when a sprint formally delivers it.
+
+## P0.4. Anchor progress-board items to an assigned sprint
+
+`PROGRESS_BOARD.md` follows the canonical four-column form and tracks both a
+sprint's real-time status and the real-time statuses of backlog items assigned
+to that sprint. Every backlog-item row must name the Sprint that contains the
+item in `PLAN.md`. A sprint-scoped child authorized under P6 uses its
+parent's active sprint assignment and must trace to the accepted design
+record. An unscheduled backlog item has no standalone progress board row.
+
+A Product Owner may promote an accepted review or feedback proposal into the
+root backlog with `Status: Proposed`. It remains there, without a progress
+board row, until the Product Owner prioritizes and assigns it to a named Sprint
+in `PLAN.md`. The sprint procedure then creates its board row. This refines the
+canonical `/backlog add` instruction only for unscheduled proposals.
+
+## P1. Apply the RUP Strikes Back cycle proportionately
+
+The Codex RUP Strikes Back manager's complete contracting, analysis/design, construction, quality-validation, and wrap-up pipeline is primarily a code-bearing Construction-iteration workflow. It should run fully when a sprint creates or materially changes production code.
+
+Sprint 0 and Inception iterations use the same collaboration discipline, but produce vision, requirements, plans, risk evidence, and reviews rather than forcing implementation. An Elaboration iteration may construct a prototype and run technical tests when that is needed to retire risk, but it need not produce a production feature. In non-code-bearing iterations, construction and automated-test gates may be not applicable; the plan and sprint evidence must state the reason and define the appropriate review or experiment instead.
+
+This is not a waterfall handoff. Every iteration consciously considers the relevant RUP disciplines, at a depth proportional to its purpose, risk, and lifecycle phase. The RUP Strikes Back workflow inside an iteration does not itself advance the product from one project-level RUP phase to the next.
+
+## P1.1. Use progressive plan refinement as a first-class outcome
+
+Sprint 0 establishes the initial project plan. Inception refines the plan
+against agreed requirements, backlog and risks and evaluates Lifecycle
+Objectives. Elaboration uses validation evidence to refine the remaining plan,
+including Construction, and assess Lifecycle Architecture. Continue refining
+scope, risks, order, quality expectations and release plans as evidence changes.
+Map these outcomes to the accepted iterations, whether the project follows the
+stock sequence or has multiple iterations in a phase.
+
+At Lifecycle Objectives, the Product Owner may request a read-only coverage
+review of approved in-scope backlog items against named sprint assignments.
+Report approved items with neither a sprint assignment nor a recorded
+Product Owner deferral as gaps. List recorded deferrals with reasons and
+exclude unapproved proposals. Preserve
+the backlog, plan and board during the review. Route any subsequent scope or
+priority decisions through the backlog procedure and scheduling decisions
+through the sprint procedure.
+
+## P1.2. Materialize durable Inception requirements and architecture artifacts
+
+When an Inception iteration establishes the initial requirements, PBI-005
+materializes `docs/srs.md` as the Software Requirements Specification (SRS).
+It records the accepted system boundary, stakeholders, use cases and success
+criteria, functional and non-functional requirements, initial release scope,
+constraints, assumptions, and risks needed to guide the next iteration.
+
+PBI-009 materializes `docs/architecture.md` as the accepted candidate
+architecture. It explains how the proposed architecture supports the SRS,
+identifies the assumptions requiring Elaboration validation, and defines the
+project's concrete test-profile commands before a code-bearing iteration
+starts. An accepted candidate architecture is an accepted direction for
+validation, not evidence that its technical risks have been retired.
+
+These artifacts are created from the accepted project vision during Inception;
+they are not blank bootstrap templates. Later iterations refine them when
+validation evidence or product decisions change their content. The Inception
+review evaluates them together with the Product Backlog and test profile.
+
+### Keep materialized documents connected
+
+Every new or materially revised project document must identify its related authoritative documents with descriptive, actionable links. Add a reciprocal reference in the related maintained document so humans and agents can navigate from either side. State the relationship and which document owns requirements, design, operating steps or evidence; avoid duplicating specifications that can drift. Use section links where useful.
+
+When a source decision, interface, path or status changes, review the connected documents and update affected descriptions, links and backlinks in the same increment. Preserve historical sprint evidence rather than rewriting it; link to its successor/current interpretation from maintained guidance. Validate link targets and relevant anchors during P8, and explicitly label drafts, planned behavior and remaining gaps. For backlog definitions, retain the canonical concise item format: link from the elaboration/delivery guide to the item and place reciprocal navigation in the maintained project orientation, rather than embedding implementation paths in the backlog. Keep edits within the authorized sprint and shared product documents it affects.
+
+## P1.3. Adopt RUP analysis and use-case modeling explicitly
+
+RUP Strikes Back is an agentic adaptation of the Rational Unified Process (RUP). Apply RUP's use-case-driven, architecture-centric, iterative and risk-driven approach throughout delivery. The implementor is responsible for performing the analysis and explaining technical recommendations; the Product Owner supplies product intent, priorities and acceptance decisions.
+
+Identify the system boundary and external interactions before designing the solution. The SRS must contain a separate **Actors** chapter that explicitly enumerates human roles and relevant external-system actors, gives each a stable identifier, and describes its responsibilities and goals. Distinguish actors from stakeholders, internal system components and individual people occupying the same role. Do not substitute scattered references to participants for an actor model.
+
+Define actor-goal use cases covering the representative end-to-end journeys. Each use case must identify its primary actor, supporting actors where applicable, observable outcome and success criterion. Describe triggers/preconditions, the main flow, material alternative/failure flows and postconditions for architecturally significant or high-risk cases. Identify the remaining cases at a proportionate level during Inception and refine them from evidence during Elaboration. Include onboarding, environment preparation, ordinary work, integration, operation and recovery when they are part of the accepted system boundary; technical pipeline steps alone do not describe a complete actor journey.
+
+Keep requirements focused on externally observable behavior. Put implementation mechanisms and technical recommendations in the architecture/design and trace them to actor goals, requirements, risks and validation evidence. Review actor coverage and complete journeys before presenting the Inception baseline for acceptance; missing actors or unexplained gaps must be corrected. Scale detail to the project's size and phase under P1; use diagrams when they improve understanding and avoid duplicating the same specification across artifacts.
+
+General RUP supplies the analysis discipline; the canonical RUP Strikes Back procedures and applicable project policy govern artifact routing, approvals and sprint transitions. References: [IBM Rational RUP best practices](https://public.dhe.ibm.com/software/rational/web/whitepapers/2003/rup_bestpractices.pdf), [actors in modeling](https://www.ibm.com/docs/en/dma?topic=diagrams-actors), and [use-case specification outline](https://www.ibm.com/docs/en/engineering-lifecycle-management-suite/doors-next/7.2.0?topic=cases-use-case-specification-outline).
+
+## P1.4. Use core technologies in their native areas
+
+In every sprint, use selected core technologies for their native responsibilities.
+Do not replace their existing capabilities with custom orchestration,
+frameworks or competing control planes. External logic and scripts may supply
+small checks, adapters and glue; they support the core technology and never
+replace it. Do not overengineer or reinvent the wheel.
+
+Design and review must identify which native technology owns each operation,
+justify any helper by the narrow gap it fills, and remove duplicate lifecycle
+logic. The P8 audit verifies that implementation follows those boundaries.
+If the selected core technology cannot satisfy an accepted requirement, stop
+implementation and report the mismatch, exact evidence and alternatives to
+the Product Owner. A Product Owner decision is required before substituting
+technology or building a custom replacement, including in YOLO mode. Do not
+silently weaken the requirement or conceal a technology mismatch in a script.
+
+Record the selected technologies and their responsibilities in the project
+architecture or equivalent maintained design.
+
+## P2. Project lifecycle phases set emphasis; they do not prohibit refinement
+
+The project lifecycle remains Inception, Elaboration, Construction, and Transition. These phases establish the dominant emphasis of the work:
+
+- Inception emphasizes business context, vision, requirements, scope, and major risks.
+- Elaboration emphasizes architecture, risk retirement, design, and validation.
+- Construction emphasizes implementation and testing.
+- Transition emphasizes deployment, stabilization, and user feedback.
+
+All disciplines remain open to refinement in later iterations. In particular, business modeling and requirements are mostly established early, but evidence from design, implementation, testing, or use may require them to be revisited.
+
+## P3. Sprint wrap-up is not necessarily project Transition
+
+The RUP Strikes Back wrap-up phase completes and documents a sprint. It does not by itself mean that the product has entered the project-level Transition phase or is ready for release. Project-level Transition occurs when the project plan declares release, deployment, and adoption activities to be the dominant focus.
+
+## P4. A sprint may deliver multiple coherent outcomes
+
+A sprint may contain multiple independently coherent backlog items when they share a common iteration objective, have manageable dependencies, and can be reviewed together. This is particularly appropriate for Inception and Elaboration, where one iteration can establish several connected artifacts such as requirements, risks, scope, and an architecture baseline.
+
+Each backlog item must retain its own value statement and acceptance signal. The sprint design and wrap-up must identify the evidence for each item, so grouping does not hide incomplete work or weaken traceability. Split items into separate sprints when their dependencies, risk, approval needs, or validation methods would make a single review unclear.
+
+## P5. Process entry point and local method adoption
+
+The project root `BACKLOG.md` is the source of Product Owner priorities. The project root `PLAN.md` is the source of sprint selection and status. The project may use a root `RUP_patch.md` entry point, a project-owned `RUPStrikesBack.patch/RUP_patch.md`, or both. Local policy refines the shared method for that project.
+
+Sprint 0 is marked `Progress` by the bootstrap plan. To execute it, the Product Owner explicitly invokes the Codex `rup-strikes-back` skill in the declared mode. For a later planned sprint, the Product Owner first changes that sprint’s status in the root `PLAN.md` from `Planned` to `Progress`, then explicitly invokes the skill. The agent reads its manager and selected phase procedures from `.agents/skills/rup-strikes-back/references/`, then applies the shared rules and any applicable local policy before executing the sprint.
+
+`rup-strikes-back` is the Codex method entry point. The submodule's `/rup-manager` is a Claude compatibility command, not a native Codex command. Managed mode remains the default: the agent pauses for Product Owner approval at the defined decision points.
+
+## P6. Refine prototype work into hierarchical sub-PBIs
+
+When an accepted Inception architecture identifies a prototype PBI that spans
+several independently reviewable pieces of work, the following Elaboration
+iteration must refine that parent PBI before prototype construction. This is a
+required planning checkpoint, not permission to invent the work during
+Inception.
+
+Use hierarchical identifiers in the form `PBI-XX.YY`, where `PBI-XX` is the
+accepted parent PBI and `YY` is a sequential child number. For example,
+`PBI-011.1`, `PBI-011.2`, and `PBI-011.3` are child work items of `PBI-011`.
+
+Create the child items during the Elaboration sprint's setup/design phase, in
+the active sprint's design record. Each child item must state its parent, its
+bounded outcome, its acceptance evidence, and its dependency on other child
+items. Record the same identifiers on the four-column progress board under
+their parent's active sprint assignment. Cite the accepted design record in
+the board row so the child can be traced to the scheduled parent.
+
+Child sub-PBIs are sprint-scoped refinements of their parent, not new
+Product-Owner backlog items. Keep the parent PBI in the root `BACKLOG.md` and
+`PLAN.md`; promote a child to a new root backlog item only when it gains
+independent product value, priority, or deferral authority. In managed mode,
+the Product Owner approves the proposed decomposition before prototype
+construction starts.
+
+## P7. Read the separate Product Owner preferences file
+
+`RUPStrikesBack.patch/USER_PREFERENCES.md` is an optional project-owned Markdown
+customization file for durable preferences explicitly stated by the Product
+Owner. Read it when present before drafting new or revised
+project-authored narrative artifacts or a sprint review. The Product Owner
+may amend it through an explicit request; do not infer durable preferences
+from incidental conversation. A preference does not change a mandatory
+method-defined artifact structure unless the Product Owner explicitly asks
+for that process change.
+
+## P8. Reconcile documentation and verify before each commit
+
+Work may use multiple edits while completing one increment. An increment is
+an assigned PBI or a sprint-tracked child PBI with its own completion
+evidence. Do not commit after each file change or merely because a phase has
+advanced. After each increment is complete, reconcile its code, tests, and
+documentation as one unit. Before committing it, create or update the active
+sprint's documentation audit in the evidence directory resolved under P0.3.
+Check the applicable SRS, architecture, test profile, setup, design and test
+specification, implementation and functional test records, README and progress
+board against the latest Product Owner decisions and delivered behavior.
+For Sprint 0, document-only work and handover revisions, explain which
+materials or checks are inapplicable or are due at a later lifecycle checkpoint.
+Identify any missing applicable check as pending or blocked. For reused
+evidence, record its source, revision, date and the claim it supports. Record each checked artifact, the evidence inspected,
+corrections made, and any unresolved approval or implementation dependency.
+Check copy-paste commands and expected output against real execution before
+calling them working examples. Label proposed commands and unrun tests as
+pending. Keep the required progress-board table, but follow
+the project’s preferences, when present, for narrative documents.
+
+Run the applicable build, tests, experiments, syntax or link checks, and
+`git diff --check` before the commit. Record the exact checks and their
+results in the sprint evidence. A failed check or unresolved material design
+approval blocks that PBI's completion commit. Stage and commit the completed
+increment's implementation, tests, documentation, and audit evidence
+together. Its Git commit is the durable completion marker; identify that
+commit in the next audit or sprint wrap-up. Work shared by multiple PBIs
+must be attributed in the audit and included with the first completed
+increment that depends on it, without claiming later PBIs are complete.
+This commit rule does not authorize a remote push.
+
+The audit is a pre-commit and pre-advance control, not the canonical Phase 5
+documentation wrap-up. A failed or incomplete audit blocks the affected next
+step; it does not change a sprint or backlog-item status by itself. In
+managed mode, a material design change still requires Product Owner approval
+before its code or test skeletons are implemented. Record the approval and
+re-run the audit after that change. Do not mark the documentation audit
+complete merely because files exist or their headings match.
+
+## P9. Demonstrate each sprint increment at handover
+
+### Purpose
+
+Every sprint needs a handover unless its accepted description in `PLAN.md`
+explicitly waives it. For example, the description can state `The Product Owner waives handover
+for this sprint.` Apply the waiver only to the named sprint. Reference the
+waiver in the sprint's wrap-up record and continue the applicable quality,
+documentation and closure procedures. Sprint mode, the absence of a deck or
+a blocked live demonstration does not establish a waiver.
+
+For a required handover, the developer leads a live review before sprint
+documentation acceptance or closure. Operate the actual product or inspect
+the actual delivered artifact with the Product Owner. In a document-only
+sprint, inspect the delivered document and demonstrate its use or the
+decision it supports. Slides, recordings and test logs can support the live
+review. In managed mode, record the Product Owner's explicit handover decision
+before Phase 5 approval proceeds.
+
+Apply the walkthrough, evidence and quality rules to the increment being
+delivered. Product-specific examples apply where they describe delivered
+behavior. Editors, terminology and slide preferences remain under P7, and
+mandatory artifact formats still apply.
+
+This practice follows the [Scrum Guide's Sprint Review purpose](https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf):
+inspect the sprint outcome together and determine future adaptations in a
+working session.
+
+Demo day should leave the Product Owner confident and satisfied that the
+time and money invested produced an understandable, useful result. The
+Product Owner should be able to answer: what was promised, what was
+delivered, how does it work, what can a user accomplish now, what remains
+uncertain, and what should happen next? Earn that confidence through direct
+inspection and honest discussion. Record the Product Owner's actual reaction;
+the developer cannot declare the Product Owner satisfied on their behalf.
+
+### Prepare the demonstration
+
+The developer owns and presents the handover. Prepare one coherent user
+journey tied to the sprint goal and assigned PBIs. Identify local
+prerequisites, exact actions, expected visible results, and one relevant
+failure or limitation to show. Run a preflight and rehearsal on the intended
+environment before inviting the Product Owner. State benefits only when the
+demonstration or evidence supports them; do not invent a return on investment.
+
+### Run demo day
+
+1. Set the context in product language: the user problem, sprint goal, and
+   specific outcome promised for this sprint.
+2. Start with a known product or artifact state and real input. Perform the
+   user actions in order. Show intermediate results and the final output so
+   the Product Owner can follow the complete path from input to useful
+   outcome. For model-backed behavior, use actual model inference when
+   claiming model capability; label synthetic or injected data as a contract
+   check.
+3. Let the Product Owner inspect the result, try a step where practical,
+   ask questions, and request a repeat or alternative input. Explain what
+   can now be done with the increment and what still requires work.
+4. After the journey, show the relevant failure or limitation and the
+   supporting test or benchmark evidence. Explain which parts were delivered
+   this sprint, what the investment established, and which questions remain
+   for later decisions.
+5. Discuss feedback and what to change next. In managed mode, ask for the
+   Product Owner's explicit handover decision through the existing process.
+
+If the live journey cannot run, record the blocker and arrange a corrected
+demonstration. Do not treat slides or earlier test evidence as a completed
+live demo.
+
+### Prepare the handover material
+
+<a id="one-presentation-pair-and-its-supporting-records"></a>
+
+#### Walkthrough, presentation and supporting records
+
+For a required handover, keep the current Markdown walkthrough
+`<sprint-stem>_increment_demo.md` in the sprint evidence directory resolved
+under P0.3. For document-only sprints a PowerPoint deck is optional. For other
+sprints with a required handover, keep the matching
+`<sprint-stem>_increment_demo.pptx` next to the walkthrough. When a deck is used,
+align it with the walkthrough and include slide references. A document-only
+walkthrough without a deck uses section references. Link the walkthrough from
+the project README, sprint manual and handover record.
+
+Keep the operating reference in the same directory as `user_manual.md`. State
+supported tasks, prerequisites, recovery and known limits, and link to the
+walkthrough. A release-ready copy may be promoted to `docs/` after review with
+its scope and links reconciled. Record the demonstration and, in managed mode,
+the Product Owner decision in `<sprint-stem>_handover.md`. Keep rehearsal logs,
+captures, saved outputs and validation receipts in the sprint's `tests/`
+directory.
+
+When a deck is used, revise it at its established path. Remove superseded
+working decks from the user-facing delivery set when authorized and preserve
+history in Git and retained evidence. Keep user session data and private
+slide-build intermediates outside the delivery procedure.
+
+#### The Markdown end-to-end walkthrough
+
+Start with the sprint goal, what the user will accomplish, and the real
+starting state. List the supported variations the sprint promised to exercise,
+such as languages, backends, input types, optional stages or configuration
+profiles. Include their actual paths through the demonstration. For each
+numbered stage, provide the action or copyable command, its required inputs,
+the expected visible result, how the reader checks it, its relevant requirement
+and PBI, and the matching slide or section. Show intermediate outputs as well
+as the final result. Include inspection commands or product screens that make
+saved output understandable to a person; a UUID or file path alone is
+insufficient.
+
+For a CLI product, provide a complete manual sequence in execution order.
+Establish the working directory, settings, dependencies, data and result store
+before first use. Use staged, verified inputs; do not publish nonexistent
+example paths as working commands. When an input needs staging, include the
+actual acquisition/preparation steps or a verified linked procedure. Record
+fixture characteristics and provenance needed to establish the behavior on
+display. Keep test-only reference injection in test documentation and use
+the actual product inputs and models for the product demonstration.
+
+Keep dependent commands in one named shell session, or print complete commands
+for another Terminal with actual IDs and paths. Explain prompts, required
+operator input and the visible saved change. Do not rely on undefined shell
+variables, an unverified personal identity or invented corrections. For a GUI
+stage, describe the controls to use, what to listen to or inspect, how to save,
+undo or restore, and when an external CLI change requires a refresh or restart.
+Show relevant playback, selection and correction controls where delivered.
+Label optional steps, the effects of skipping them, and retained neutral or
+unknown values. Explain failure/recovery branches and any invalidation of
+derived results after a correction or configuration change.
+
+When a guided demo runner is provided, expose one documented entry point with
+preflight, live and unattended-rehearsal modes. The live mode must pause for
+inspection and genuine operator input; rehearsal must identify skipped human
+checks. Match its stages and outputs to the manual sequence and any slide
+map. Preflight checks actual data, settings, model/tool dependencies and
+required retained evidence. A runner's successful exit records completion of
+the walkthrough; report each capability's outcome separately. Failed model
+validation may be a demonstrated experiment result, and must remain visible.
+Use the project's working language for instructions and status messages;
+retain the source language of recordings and transcripts.
+
+For a non-executable iteration, use the same walkthrough structure to open,
+inspect and assess the delivered documents, decisions or experiment results.
+State which operating steps do not apply and why.
+
+#### PPTX structure and readability
+
+When supplying a deck, use a readable, consistent layout with clear titles,
+adequate type size and contrast, sufficient spacing and short text blocks.
+Add an agenda near the beginning and titled dividers between major sections.
+Keep the following content in this order, grouping sections proportionately
+to the sprint:
+
+1. Sprint goal, user problem, promised outcomes and accepted scope.
+2. High-level architecture and processing pipeline, before the walkthrough.
+3. The complete user journey, with inputs, actual commands or controls,
+   intermediate results and final output.
+4. Experiments, material failures, attempted improvements and comparative
+   measurements, with their implications and limits.
+5. Delivered and unfinished backlog items, conclusions, priorities and the
+   Product Owner decision sought. End with conclusions and next decisions.
+
+The deck must allocate enough slides for the user journey to be understood
+without narration. An agenda, a single list of steps or a technical parameter
+dump does not satisfy that requirement. Show the actual command on a CLI
+slide, including how its inputs are obtained; directions such as "enter the
+name at stage 4" alone are insufficient. Use real product screens or readable
+output to explain the action and result. A slide showing an error must explain
+what the user attempted, the effect on saved data, recovery and remaining work.
+
+Architecture slides must identify each component's responsibility, technology
+and model, its inputs and outputs, and whether it is optional. Distinguish
+model inference, library processing, application logic and operator decisions.
+For model-based processing, show prompts or representative interactions,
+response validation, bounded repair and final rejection/retention behavior.
+Link the complete prompt/interaction ledger in the implementation record.
+Show the actual adapter inputs and settings, requests to external models or
+services, and the configuration options the adapter uses. Do not invent interactions or imply that syntax validation
+proves semantic correctness. Explain grouping/correction rules and
+show which parameters users can configure, their defaults, and any remaining
+constants or unsupported checks.
+
+Explain before/after examples with representative inputs and visible results. Keep internal IDs and hashes in evidence or notes unless they help
+the user perform the demonstrated task. Expand technical metric names and
+explain what their values mean, their evaluation data and limitations. Follow the project’s recorded terminology and presentation preferences. Preserve editable charts and their underlying data when revising
+slides; verify that presentation edits have not changed the measurements.
+
+#### Explain experimental failure and backlog follow-up
+
+Describe each material failed approach in the walkthrough and, when a deck
+is used, give it a dedicated slide or slides. Explain the intended outcome,
+observed failure, supporting evidence, user impact, attempted repair and
+its measured result. Preserve the earlier
+design and failure record so the reader can follow the evolution. Distinguish
+observed causes from hypotheses; do not attribute improvement to a model,
+prompt or algorithm change when the experiment did not isolate that factor.
+
+Provide decision-ready comparisons in the walkthrough or reports and in the
+deck when one is used. Include quality, correctness, coverage, runtime,
+resource use and other measures relevant to the sprint's risks. Give the input/model versions, evaluation basis, denominators,
+before/after results and limits. Distinguish structural validity, source
+coverage, semantic support and usable product quality where relevant.
+Raw logs and saved outputs support these explanations; the Product Owner
+must not have to derive the comparison from them. Clearly label historical
+controlled results separately from the current live execution.
+
+Enumerate completed assigned PBIs and sprint children, then registered work
+still to be done. Give each ID a plain-language outcome, its exact current
+status and a link to its definition, including sprint-design definitions for
+children. Identify items registered during the sprint, earlier proposals and
+already planned later work. Distinguish an unregistered validation direction
+from an actual backlog item. Register new work only through the applicable
+backlog procedure and Product Owner authority; proposals have no implied
+sprint assignment.
+
+Assess completion against each item's accepted criterion. A reproducible
+architectural experiment can deliver evidence of a technology's failure;
+explain that outcome and the remaining product requirement separately. Do not
+silently add production quality to a prototype criterion, weaken a product
+criterion, or change board statuses while preparing slides. Any correction
+requires the applicable managed-artifact procedure and a recorded explanation
+of the previous interpretation, evidence and resulting status. Keep prototype
+completion, product readiness, documentation review and handover acceptance
+explicit throughout the presentation pair.
+
+### Check quality and record the decision
+
+The developer owns the runnable demonstration and its evidence. The RUP
+Documentor owns validation of the handover materials' completeness, usability,
+factual accuracy and consistency. Codex may perform both responsibilities;
+parallel agents are not required. The Product Owner must be able to reproduce
+the journey and understand its outcomes from the delivered documents. Checking
+file existence or headings alone does not satisfy this quality gate.
+
+Before the meeting, check every factual claim against the current build,
+accepted scope, and sprint evidence. Execute each command
+presented as copyable on the stated environment; show actual prerequisites
+and expected output, and label paths or commands that require local staging.
+Distinguish synthetic or reference-injected contract tests from real-model or
+real-user behavior. Perform the manual interface or output-quality checks needed for any
+claimed user-visible behavior, or expose them as pending. When a deck is
+used, render every final slide and inspect readability, clipping, overlap,
+diagrams and command text. Recheck changed slides and the ending after
+revisions. Verify the presentation package and preservation of editable
+charts and data using the applicable presentation tooling. Record what was actually inspected; structural checks alone do not
+prove user-visible behavior.
+
+Recheck local links, anchors, any slide numbers, current filenames and the
+consistency of the applicable walkthrough, manual, deck, runner, README,
+requirements, architecture, accepted design, implementation, tests, benchmark,
+backlog, plan and progress board. Label previous snapshots as historical so
+their obsolete slide numbers/statuses cannot be mistaken for current guidance.
+Apply P8 before each completed handover-material increment is committed:
+reconcile documents, run applicable checks, record the audit and commit the
+scoped changes together. Reused evidence must name its version, date and
+applicability; do not invent a fresh run or repeat inference solely to support
+an unchanged factual claim. A changed product behavior still requires its
+applicable tests. A local commit does not authorize a remote push.
+
+Record preflight and rehearsal results, live steps performed, observed results,
+Product Owner questions, and remaining demonstration limits in
+the handover record resolved under P0.3. A broken example, unsupported claim,
+missing material limitation, unreadable slide in a supplied deck, or
+live-demo blocker prevents handover acceptance until corrected. A known product failure may be shown if
+its effect and follow-up are made explicit.
+
+In managed mode, inspect the outcome together with the Product Owner and
+discuss what should change next. Capture questions, reactions to the user
+journey, and feedback in the handover record, then request an explicit
+review decision. The Product Owner may accept the handover, request
+corrections, or direct new scope through the existing backlog and sprint
+procedures. Do not infer acceptance from silence or from passing automated
+tests. Continue the canonical Phase 5 documentation approval and sprint
+status procedure only after the demonstration decision is recorded and the
+handover is accepted. A request for corrections leaves acceptance pending.
+Sprint completion and remote publication follow their respective approval procedures.

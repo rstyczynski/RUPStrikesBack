@@ -18,7 +18,7 @@ Manage sprints in `PLAN.md`.
 Create a new sprint entry in `PLAN.md`.
 
 **Steps:**
-1. Read `PLAN.md` to find next sprint number (or use provided N)
+1. Read `PLAN.md` to find the next sprint ID under the adopted convention (or use the provided ID).
 2. Read `BACKLOG.md` to validate item IDs
 3. Ask user for:
    - Title (short description of sprint goal)
@@ -53,10 +53,16 @@ Start a sprint (transition from Planned to Progress).
 Complete a sprint.
 
 **Steps:**
-1. Verify all quality gates passed (check `progress/sprint_N/sprint_N_tests.md`)
-2. Update sprint status to "Done" in `PLAN.md`
-3. Update `PROGRESS_BOARD.md` — move items to "Done"
-4. Optionally prompt for retrospective notes
+1. Verify the applicable quality gates in the sprint's evidence directory
+   (stock path `progress/sprint_N/sprint_N_tests.md`). When the wrapper applies,
+   resolve paths under P0.3 and use the accepted review or experiment evidence
+   for non-code work under P1.
+2. When P9 applies, verify the live handover record, including the managed
+   Product Owner's recorded acceptance, or the explicit waiver in the accepted sprint
+   description. Reference a waiver in the wrap-up record.
+3. Update sprint status to "Done" in `PLAN.md`.
+4. Update `PROGRESS_BOARD.md` and move the applicable items to "Done".
+5. Optionally prompt for retrospective notes.
 
 ---
 
@@ -94,7 +100,7 @@ Before saving, verify:
 
 | Check | Rule |
 |-------|------|
-| Sprint N | Sequential, no gaps |
+| Sprint N | Sequential, no gaps in the stock convention. Apply the project's documented phase-ID convention where adopted. |
 | Status | Valid value |
 | Mode | Valid value |
 | Test | Required, valid values |
