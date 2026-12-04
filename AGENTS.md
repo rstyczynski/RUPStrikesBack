@@ -7,6 +7,12 @@ Welcome! This document is your starting point after checking out this project.
 > - `@rup-manager.md` → `@RUPStrikesBack/.claude/commands/rup-manager.md`
 > - `.claude/commands/` → `RUPStrikesBack/.claude/commands/`
 
+## Develop the shared method
+
+For upstream method work, read [CONTRIBUTING.md](CONTRIBUTING.md) to identify
+the active methodology branch and the intake and review procedure. Use
+`RSB_BACKLOG.md` and `RSB_PLAN.md` for the method's own work.
+
 ## Quick Start
 
 To execute a complete development cycle automatically:

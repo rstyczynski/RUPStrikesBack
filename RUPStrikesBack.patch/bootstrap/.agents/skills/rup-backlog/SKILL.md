@@ -22,6 +22,10 @@ proposal, adding a PBI, reprioritizing items, and changing a PBI's status.
 
 ## Promotion boundary
 
+For a proposal to change the shared method, use the [upstream contribution
+route](../rup-strikes-back/SKILL.md#upstream-method-contributions). The method
+Product Owner triages it for `RSB_BACKLOG.md` in the upstream repository.
+
 An accepted feedback proposal may become a root PBI with `Status: Proposed`.
 Do not add an unscheduled PBI to `PLAN.md` or `PROGRESS_BOARD.md`; those belong
 to `rup-sprint` and `rup-progress` after the Product Owner assigns the PBI to

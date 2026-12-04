@@ -42,6 +42,13 @@ Bootstrap establishes a generic portfolio only. It does not define a product
 or execute a sprint. It preselects Sprint 0 with `Status: Progress`, ready for
 an explicit Product Owner request.
 
+## Propose a local improvement upstream
+
+If a local patch would help other projects, use [the upstream contribution
+guide](https://github.com/rstyczynski/RUPStrikesBack/blob/feature/version-2.1-patch-bootstrap/CONTRIBUTING.md)
+to submit it for review. In Codex, ask `rup-strikes-back` to prepare an
+upstream proposal and identify the local patch section you want to share.
+
 ## Start Sprint 0
 
 Sprint 0 is already marked `Status: Progress` by the bootstrap plan. Ask

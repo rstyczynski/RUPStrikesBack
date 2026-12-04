@@ -1,13 +1,30 @@
 ---
 name: rup-strikes-back
-description: Run the RUP Strikes Back planning or sprint workflow in Codex when the Product Owner explicitly requests it.
+description: Run the RUP Strikes Back planning or sprint workflow, or help contribute a local method patch upstream, on explicit request.
 ---
 
 # RUP Strikes Back for Codex
 
-Use this skill only for an explicit request to plan, start, inspect, or manage a RUP Strikes Back sprint.
+Use this skill for an explicit RUP planning or sprint request or a request to contribute to the shared method.
+
+## Upstream method contributions
+
+When asked to propose, review, or implement a downstream patch upstream, read
+the upstream `CONTRIBUTING.md`. From a downstream project, use the link in the
+local patch README and follow any successor branch it identifies. Confirm the
+designated branch and its current tip upstream before preparing an
+implementation. Use the downstream pin to identify the proposal's source
+revision.
+
+Follow the contribution guide for intake, RSB backlog routing, and review.
+Work on the contribution in a separate method checkout or worktree. This route
+does not start a downstream sprint, update its pin, or authorize posting an
+issue, pushing a branch, or opening a pull request.
 
 ## Sources of truth
+
+Use these sources for downstream planning and sprint work at the project's
+pinned method revision.
 
 - `BACKLOG.md` defines Product Owner priorities and backlog-item acceptance signals.
 - `PLAN.md` defines sprint selection, status, mode, and test/regression expectations.
