@@ -2,23 +2,58 @@
 
 Welcome! This document is your starting point after checking out this project.
 
+> **Submodule Usage:** If RUPStrikesBack is added as a submodule, prefix all paths with `RUPStrikesBack/`. For example:
+> - `rules/generic/` → `RUPStrikesBack/rules/generic/`
+> - `@rup-manager.md` → `@RUPStrikesBack/.claude/commands/rup-manager.md`
+> - `.claude/commands/` → `RUPStrikesBack/.claude/commands/`
+
+## Develop the shared method
+
+For upstream method work, read [CONTRIBUTING.md](CONTRIBUTING.md) to identify
+the active methodology branch and the intake and review procedure. Use
+`RSB_BACKLOG.md` and `RSB_PLAN.md` for the method's own work.
+
 ## Quick Start
 
 To execute a complete development cycle automatically:
 
 ```
-@rup-manager.md
+/rup-manager
 ```
+
+## Management Commands (Version 2.0)
+
+```
+/backlog add <title>              # Add new backlog item
+/backlog list [--status <status>] # List items (filtered)
+/backlog prioritize               # Reorder items
+
+/sprint create [<N>]              # Create new sprint
+/sprint start [<N>]               # Start sprint (Planned → Progress)
+/sprint status [<N>]              # Show sprint status
+/sprint close [<N>]               # Close sprint after gates pass
+
+/bug report <title>               # Report bug during sprint
+/bug triage [<BUG-ID>]            # Evaluate for promotion
+/bug list [--sprint <N>]          # List bugs
+
+/archive-sprint <N>               # Archive completed sprint
+```
+
+## Phase Agents
 
 To execute individual phases:
 
 ```
-@agent-contractor.md   # Phase 1: Contracting
-@agent-analyst.md      # Phase 2: Inception
-@agent-designer.md     # Phase 3: Elaboration
-@agent-constructor.md  # Phase 4: Construction
-@agent-documentor.md   # Phase 5: Documentation
+@agent-contractor.md   # Phase 1: Setup (Contracting)
+@agent-analyst.md      # Phase 1: Setup (Inception) — merged with contractor
+@agent-designer.md     # Phase 2: Design + Test Specification
+@agent-constructor.md  # Phase 3: Construction (fills test skeletons, no new tests)
+                       # Phase 4: Quality Gates (executed via rup-manager.md)
+@agent-documentor.md   # Phase 5: Wrap-up
 ```
+
+**Note:** Phase 4 (Quality Gates) is orchestrated by `rup-manager.md` using procedures from `rules/generic/test_procedures.md`. It runs quality gates (A1-A3 new-code, B1-B3 regression) and handles the fix-and-retry loop with the Constructor.
 
 ## Execution Modes
 
@@ -64,25 +99,38 @@ All YOLO mode decisions are logged in phase documents with:
 **Audit Trail:**
 The Mode field in PLAN.md creates a permanent git record showing which sprints were autonomous vs supervised.
 
-**How to Detect Mode:**
+**How to Detect Mode and Test Parameters:**
 Read the active Sprint section in PLAN.md:
 ```markdown
 ## Sprint 20
 
 Status: Progress
-Mode: YOLO          ← Autonomous mode active
+Mode: YOLO
+Test: unit, integration
+Regression: unit
 
 Backlog Items:
 * GH-27. Feature implementation
 ```
 
-If no Mode field or `Mode: managed` → Interactive mode (default)
+**Required fields:**
+- `Mode:` — `YOLO` or `managed` (default: managed)
+- `Test:` — `smoke`, `unit`, `integration`, `none` (default: unit, integration)
+- `Regression:` — `smoke`, `unit`, `integration`, `none` (default: unit, integration)
+
+See `rules/generic/sprint_definition.md` for full specification.
 
 ## Rules (MUST READ)
 
 Before starting any work, you MUST read and understand all rules in `rules/generic` directory.
 
 **IMPORTANT**: You MUST comply with all rules without exceptions. If anything is unclear or conflicts, ask immediately. 
+
+## Local RUP patches (MUST READ)
+
+This repository includes local clarifications to the upstream RUP rules:
+
+- `RUP_patch.md`
 
 ## Summary
 
