@@ -11,4 +11,4 @@ Progress board is a table showing sprint and backlog items state for RUP Strikes
 | RSB Sprint 2 | done | RSB-5. Progress directory contains backlog subdirectory that has symbolic links to sprint documents | tested |
 | RSB Sprint 3 | done | RSB-2. Agents are technology agnostic | tested |
 | RSB Sprint 4 | progress | RSB-3. YOLO mode - agent process full life cycle in autonomous mode | implemented |
-
+| RSB Sprint 6 | tested | RSB-18. Make RUPStrikesBack.patch project-owned | tested |

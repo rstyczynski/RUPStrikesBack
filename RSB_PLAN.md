@@ -74,3 +74,17 @@ Backlog Items:
 * RSB-13. AGENTS.md documents all management commands
 * RSB-14. HUMANS.md documents all management commands
 * RSB-15. docs/README.adoc reflects Version 2.0
+
+## RSB Sprint 6 - Project-owned patches
+
+Status: Progress
+Mode: managed
+Test: none
+Regression: none
+
+Verify the 2.4.0 release layout, bootstrap and upgrade with the scenarios in
+the [release plan](proposals/releases/2.4.0.md).
+
+Backlog Items:
+
+* RSB-18. Make RUPStrikesBack.patch project-owned

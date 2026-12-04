@@ -9,7 +9,9 @@ Use this skill for every mutation of `PROGRESS_BOARD.md`.
 
 ## Mandatory procedure
 
-1. Read `RUP_patch.md`, then `RUPStrikesBack.patch/RUP_patch.md`.
+1. Read `RUPStrikesBack/rules/generic/codex_adoption.md` and any project
+   policy in the root `RUP_patch.md` or `RUPStrikesBack.patch/RUP_patch.md`.
+   Treat absent local files as optional.
 2. Read the Progress Tracking section in
    `RUPStrikesBack/rules/generic/GENERAL_RULES.md` and the canonical procedure
    for the phase or sprint operation causing the update.

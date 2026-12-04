@@ -35,7 +35,7 @@ fixed label is brittle when an iteration plan is tailored. The proposed
 wording references the applicable planned iteration and preserves the existing
 readiness gate, earlier checkpoints, and artifact formats.
 [Sanitized input](files/test-profile-deadline.md) ·
-[Bundled wrapper P0.1](../../RUPStrikesBack.patch/RUP_patch.md#p01-initialize-process-artifacts-when-needed)
+[Bundled wrapper P0.1](https://github.com/rstyczynski/RUPStrikesBack/blob/2.2.0/RUPStrikesBack.patch/RUP_patch.md#p01-initialize-process-artifacts-when-needed)
 
 **Dependencies.** Existing sprint plan, test profile, and bootstrap acceptance
 criteria. No dependency on BPC-01.
@@ -45,7 +45,7 @@ with a differently named or ordered first code-bearing iteration. The guidance
 identifies the intended iteration in each, respects a separately approved
 earlier checkpoint, and treats a profile containing only placeholders as
 incomplete. The stock template's Elaboration checkpoint retains its effect.
-[Bootstrap backlog](../../RUPStrikesBack.patch/bootstrap/BACKLOG.md)
+[Bootstrap backlog](https://github.com/rstyczynski/RUPStrikesBack/blob/2.2.0/RUPStrikesBack.patch/bootstrap/BACKLOG.md)
 
 ## BPC-01 · Offer an optional Lifecycle Objectives coverage review
 
@@ -79,7 +79,7 @@ requirements and risks, how Elaboration revises the remaining plan using
 validation evidence, and how subsequent iterations continue refining it.
 This addresses the local replacement of fixed sprint references with
 lifecycle milestones. [Sanitized input](files/lifecycle-plan-refinement.md) ·
-[Bundled wrapper P1.1](../../RUPStrikesBack.patch/RUP_patch.md#p11-use-progressive-plan-refinement-as-a-first-class-outcome)
+[Bundled wrapper P1.1](https://github.com/rstyczynski/RUPStrikesBack/blob/2.2.0/RUPStrikesBack.patch/RUP_patch.md#p11-use-progressive-plan-refinement-as-a-first-class-outcome)
 
 **Dependencies.** Existing lifecycle checkpoints and the locally accepted
 iteration plan. No dependency on another proposal item.
@@ -115,7 +115,7 @@ preserves the stock bootstrap flow.
 The local opening applies it to every sprint and drops an upstream example
 tied to a specific sprint ID. Retain the native ownership, escalation, and
 approval rules already in P1.4. [Sanitized input](files/native-technology-sprint-scope.md) ·
-[Bundled wrapper P1.4](../../RUPStrikesBack.patch/RUP_patch.md#p14-use-core-technologies-in-their-native-areas)
+[Bundled wrapper P1.4](https://github.com/rstyczynski/RUPStrikesBack/blob/2.2.0/RUPStrikesBack.patch/RUP_patch.md#p14-use-core-technologies-in-their-native-areas)
 
 **Dependencies.** The current P1.4 policy. Independent of NTT-01.
 

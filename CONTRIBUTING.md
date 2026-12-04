@@ -2,7 +2,7 @@
 
 ## Register a patch from your project
 
-Run this in Codex from the downstream project root after installing the 2.3.0
+Run this in Codex from the downstream project root after installing the 2.4.0
 skills. For an older installation, see [UPGRADE.md](UPGRADE.md).
 
 ```text
@@ -13,7 +13,7 @@ Classify the proposal and keep it local for review.
 
 ## Choose the methodology branch
 
-Start upstream work from the latest designated methodology branch in the [RUPStrikesBack repository](https://github.com/rstyczynski/RUPStrikesBack). The methodology branch for 2.3.0 is `release/2.3.0`. Verify the branch and its exact tip upstream. The methodology branch can carry unreleased work. The release tag identifies the published baseline, and the downstream pin identifies the revision the proposal came from.
+Start upstream work from the latest designated methodology branch in the [RUPStrikesBack repository](https://github.com/rstyczynski/RUPStrikesBack). The methodology branch for 2.4.0 is `release/2.4.0`. Verify the branch and its exact tip upstream. The methodology branch can carry unreleased work. The release tag identifies the published baseline, and the downstream pin identifies the revision the proposal came from.
 
 When maintainers move to a successor branch, update this guide, the patch README, and the bootstrap entry points on the successor. Leave a link to the successor's guide on the previous branch so projects with older copies of the wrapper can find the current target.
 

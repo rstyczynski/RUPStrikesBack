@@ -114,3 +114,13 @@ optional Lifecycle Objectives coverage review. Clarify evidence resolution,
 child-PBI tracking, audit applicability and local preferences.
 
 Test: Apply the acceptance criteria linked from the [2.3.0 release plan](proposals/releases/2.3.0.md).
+
+## Version 2.4.0 - Project-owned patches
+
+### RSB-18. Make RUPStrikesBack.patch project-owned
+
+Keep only a usage README in the published patch directory. Ship shared
+adoption knowledge with the method and keep existing projects' local
+policies, preferences and sprint records through upgrades.
+
+Test: Bootstrap a clean project and rehearse an upgrade with local customizations using a candidate whose patch directory contains only the README.

@@ -1,6 +1,9 @@
-# RUP Patch — Method Adoption and Iteration Semantics
+# Codex adoption and iteration rules
 
-This is an optional local wrapper over the canonical RUP Strikes Back method in the `RUPStrikesBack` submodule. A project may use RUP Strikes Back without this directory. When this wrapper is present, its policies refine or override the generic method only where stated below.
+These rules carry forward the Codex workflow previously distributed in the
+2.3.0 adoption bundle. Use them with the canonical sprint, backlog and quality
+procedures. Apply project-owned refinements where the project explicitly
+defines them.
 
 ## P0. Include RUP Strikes Back as a controlled project method
 
@@ -10,37 +13,25 @@ The project root contains the local adoption layer:
 
 1. `.gitmodules` registers the RUP Strikes Back submodule and selected branch.
 2. `AGENTS.md` tells Codex where the method is and when to use it.
-3. `RUPStrikesBack.patch/RUP_patch.md` records project-specific method refinements and overrides; the root `RUP_patch.md` is its compatibility entry point.
+3. An optional `RUPStrikesBack.patch/RUP_patch.md` records project-specific refinements and overrides. An existing root `RUP_patch.md` can still serve as its compatibility entry point or hold local policy directly.
 4. `.agents/skills/rup-strikes-back/` is the Codex cycle entry point, while `rup-backlog`, `rup-sprint`, and `rup-progress` are mandatory artifact adapters. Their references map to the canonical manager, command, and phase procedures in the submodule.
 5. `BACKLOG.md` holds Product Owner priorities and backlog-item acceptance signals.
 6. `PLAN.md` holds RUP Strikes Back sprint definitions, statuses, modes, and quality expectations.
 
-Do not copy the submodule’s `AGENTS.md`, `HUMANS.md`, `RUP_patch.md`, or Claude command files into the project root. The local `AGENTS.md`, this patch, and the Codex skill provide the project-specific integration layer. The submodule remains the canonical generic agentic method; Codex adapters provide host-specific invocation and apply local refinements.
+Do not copy the submodule’s `AGENTS.md`, `HUMANS.md`, `RUP_patch.md`, or Claude command files into the project root. The local `AGENTS.md`, installed Codex skill and any project-owned rules provide the project integration layer. The submodule remains the canonical generic agentic method; Codex adapters provide host-specific invocation and apply local refinements.
 
-Update the submodule only through an explicit Product Owner request. Before adopting an update, review the changed method rules, confirm that this patch and the Codex wrapper still apply, and commit the resulting submodule revision together with any required local changes. Do not update the method during an active sprint unless the Product Owner explicitly treats it as a process change.
+Update the submodule only through an explicit Product Owner request. Before adopting an update, review the changed method rules, confirm that any local patch and the installed Codex adapters still apply, and commit the resulting submodule revision together with any required local changes. Do not update the method during an active sprint unless the Product Owner explicitly treats it as a process change.
 
 ## P0.phase. Use stable phase-based sprint IDs
 
 Use the identifier convention adopted in the project's `PLAN.md` and local
 policy. The stock plan uses sequential numeric IDs. Where the project has
 adopted phase IDs, preserve each stable ID and validate the adopted phase
-sequence. The following dated decisions illustrate one project's adoption.
-
-By Product Owner direction on 7 October 2026, project sprint scheduling uses
-`I.n` for Inception and `E.n` for Elaboration. The Product Owner
-also designated `ES.1` for the deferred Elaboration baseline. The ordinal advances within its phase prefix; inserting work in
-another phase does not renumber a sprint. The current mapping is recorded in
-`PLAN.md`. In this project, these phase IDs override the generic numeric,
-gap-free sprint-number rule and are the labels in `PLAN.md` and
-`PROGRESS_BOARD.md`.
-
-By Product Owner direction on 9 October 2026, historical evidence directories
-also use phase IDs, with maintained links and scripts updated to those paths.
-Sprint evidence uses the phase ID in its path, for example `progress/E.5/`.
-`PLAN.md` records the former numeric labels. Historical filenames, raw outputs,
-logs and decisions retain their original content; paths recorded inside raw
-evidence describe the location at execution time. `ES` is still Elaboration.
-Reserve `C.n` for work actually classified as Construction.
+sequence. Phase-ID ordinals advance within their
+phase prefix. Inserting a sprint in another phase preserves existing IDs.
+`I.n` and `E.n` are supported for Inception and Elaboration. Reserve `C.n`
+for work classified as Construction. Preserve any project-specific phase
+labels already recorded in the plan. Follow P0.3 to locate historical evidence.
 
 ## P0.0. Establish the Git baseline during bootstrap
 
@@ -58,21 +49,24 @@ After installing only the method and generic-bootstrap artifacts, bootstrap crea
 
 `BACKLOG.md` and `PLAN.md` are created before the first sprint. Progress artifacts, including `PROGRESS_BOARD.md` and sprint-specific records under `progress/`, are created and maintained by the RUP Strikes Back cycle when a sprint starts; do not create placeholder progress files in advance unless the Product Owner explicitly requests a pre-sprint artifact. Such a file does not start the sprint.
 
-Before the first code-bearing sprint, define the project’s test profile in this patch or a referenced project rule. The project uses `docs/test-profile.md` for this purpose. It must map the generic test and regression fields to the actual project’s build, smoke-test, unit-test, integration-test, and applicable operational-validation commands. Do not claim that the submodule’s sample shell-test commands apply to the project. Use the accepted plan to identify the first code-bearing iteration and honor any earlier approved checkpoint. Replace pending command fields with the actual commands for the applicable checks. A placeholder profile is incomplete. In the stock plan, the existing Inception baseline and Elaboration readiness criteria still apply.
+Before the first code-bearing sprint, define the project’s test profile in a project rule or in its local patch. The project uses `docs/test-profile.md` for this purpose. It must map the generic test and regression fields to the actual project’s build, smoke-test, unit-test, integration-test, and applicable operational-validation commands. Do not claim that the submodule’s sample shell-test commands apply to the project. Use the accepted plan to identify the first code-bearing iteration and honor any earlier approved checkpoint. Replace pending command fields with the actual commands for the applicable checks. A placeholder profile is incomplete. In the stock plan, the existing Inception baseline and Elaboration readiness criteria still apply.
 
 ## P0.2. Generic artifacts bootstrap Sprint 0
 
-`RUPStrikesBack.patch/bootstrap/` contains reusable RUP roadmap, backlog, sprint-plan, and test-profile templates, a generic `AGENTS.md`, and Codex skill adapters. `RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md` is the operator-only bootstrap prompt and is deliberately kept outside the overlay. These artifacts are inputs to Sprint 0 only; they are not product requirements or active product backlog items. The bootstrap plan preselects Sprint 0 with `Status: Progress`, but execution still requires an explicit Product Owner request.
+The pinned method supplies the operator prompt at
+`bootstrap/BOOTSTRAP_PROMPT.md` and the reusable roadmap, backlog, plan,
+test profile, agent instructions and Codex adapters at `bootstrap/project/`.
+Overlay the contents of `bootstrap/project/` into the project root, including
+hidden directories. Review conflicts before overwriting existing project files.
+A project-owned patch is optional. Bootstrap preserves it when present.
 
-The method release distributes this wrapper inside the method repository. When a
-project has no local wrapper, bootstrap copies the complete bundled directory
-from its pinned `RUPStrikesBack/RUPStrikesBack.patch/` into the project root
-before applying the overlay. An existing local wrapper is preserved; conflicts
-or missing required files require Product Owner direction. Do not source the
-wrapper from another project's checkout or update the pinned method as an
-incidental bootstrap step.
-
-At project initialization, overlay the complete contents of `RUPStrikesBack.patch/bootstrap/` onto the project root, including hidden directories. Do not copy `RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md` into the project root. The Product Owner explicitly requests execution of the preselected Sprint 0 and supplies the initial product intent through the working conversation. PBI-001 creates and accepts the project `README.md` as the vision product. Sprint 0 then derives this project’s real roadmap and proposes the next sprint from that vision. The generic later-sprint entries are initial hypotheses: Sprint 0 or subsequent iterations may retain, refine, split, reorder, or replace them. After Sprint 0, the root project artifacts—not the generic templates—are the sources of truth for the project’s scope and delivery work.
+These artifacts are inputs to Sprint 0. Bootstrap preselects it with
+`Status: Progress`. The Product Owner supplies product intent and explicitly
+requests execution. PBI-001 creates and accepts the project `README.md` as
+the product vision. Sprint 0 derives the initial roadmap and proposes the
+next sprint. Later stock sprint entries are initial hypotheses that may be
+refined or replaced. After Sprint 0, the root project artifacts govern scope
+and delivery.
 
 The generic bootstrap is deliberately tailored over its first three iterations. Sprint 0 proposes an initial lifecycle and iteration plan from the vision. Sprint 1 tests and refines that plan against business context, requirements, scope, risks, and an initial architecture. Sprint 2 refines it again from technical-validation evidence and the Lifecycle Architecture assessment. In each of these iterations, the agent must propose additions, removals, mergers, splits, reordered work, or a simpler path when the project’s size, uncertainty, existing assets, constraints, or risk profile justify it. In managed mode, the Product Owner accepts each material plan change. The plan must record the decision and rationale; generic tasks are defaults, never mandatory ceremony.
 
@@ -95,7 +89,7 @@ Use that same resolution for test records, audits, handover, external review,
 close and archive. Numeric paths shown in generic procedures are stock
 examples. Do not silently renumber, relocate or duplicate a sprint's evidence.
 
-`tmp/` holds provisional material retained only for reference; it is not a source of truth and must be recreated in `docs/` or another approved location when a sprint formally delivers it. `RUPStrikesBack.patch/bootstrap/` remains the reusable bootstrap input described above.
+`tmp/` holds provisional material retained only for reference; it is not a source of truth and must be recreated in `docs/` or another approved location when a sprint formally delivers it.
 
 ## P0.4. Anchor progress-board items to an assigned sprint
 
@@ -161,13 +155,13 @@ review evaluates them together with the Product Backlog and test profile.
 
 ### Keep materialized documents connected
 
-By Product Owner direction on 2026-10-18, every new or materially revised project document must identify its related authoritative documents with descriptive, actionable links. Add a reciprocal reference in the related maintained document so humans and agents can navigate from either side. State the relationship and which document owns requirements, design, operating steps or evidence; avoid duplicating specifications that can drift. Use section links where useful.
+Every new or materially revised project document must identify its related authoritative documents with descriptive, actionable links. Add a reciprocal reference in the related maintained document so humans and agents can navigate from either side. State the relationship and which document owns requirements, design, operating steps or evidence; avoid duplicating specifications that can drift. Use section links where useful.
 
-When a source decision, interface, path or status changes, review the connected documents and update affected descriptions, links and backlinks in the same increment. Preserve historical sprint evidence rather than rewriting it; link to its successor/current interpretation from maintained guidance. Validate link targets and relevant anchors during P8, and explicitly label drafts, planned behavior and remaining gaps. For backlog definitions, retain the canonical concise item format: link from the elaboration/delivery guide to the item and place reciprocal navigation in the maintained project orientation, rather than embedding implementation paths in the backlog. This is the local materialization rule; it does not authorize changing the canonical method submodule or unrelated sprints.
+When a source decision, interface, path or status changes, review the connected documents and update affected descriptions, links and backlinks in the same increment. Preserve historical sprint evidence rather than rewriting it; link to its successor/current interpretation from maintained guidance. Validate link targets and relevant anchors during P8, and explicitly label drafts, planned behavior and remaining gaps. For backlog definitions, retain the canonical concise item format: link from the elaboration/delivery guide to the item and place reciprocal navigation in the maintained project orientation, rather than embedding implementation paths in the backlog. Keep edits within the authorized sprint and shared product documents it affects.
 
 ## P1.3. Adopt RUP analysis and use-case modeling explicitly
 
-By explicit Product Owner instruction on 2026-10-16, RUP Strikes Back is the project's agentic adaptation of the Rational Unified Process (RUP). Apply RUP's use-case-driven, architecture-centric, iterative and risk-driven approach throughout delivery. The implementor is responsible for performing the analysis and explaining technical recommendations; the Product Owner supplies product intent, priorities and acceptance decisions.
+RUP Strikes Back is an agentic adaptation of the Rational Unified Process (RUP). Apply RUP's use-case-driven, architecture-centric, iterative and risk-driven approach throughout delivery. The implementor is responsible for performing the analysis and explaining technical recommendations; the Product Owner supplies product intent, priorities and acceptance decisions.
 
 Identify the system boundary and external interactions before designing the solution. The SRS must contain a separate **Actors** chapter that explicitly enumerates human roles and relevant external-system actors, gives each a stable identifier, and describes its responsibilities and goals. Distinguish actors from stakeholders, internal system components and individual people occupying the same role. Do not substitute scattered references to participants for an actor model.
 
@@ -175,7 +169,7 @@ Define actor-goal use cases covering the representative end-to-end journeys. Eac
 
 Keep requirements focused on externally observable behavior. Put implementation mechanisms and technical recommendations in the architecture/design and trace them to actor goals, requirements, risks and validation evidence. Review actor coverage and complete journeys before presenting the Inception baseline for acceptance; missing actors or unexplained gaps must be corrected. Scale detail to the project's size and phase under P1; use diagrams when they improve understanding and avoid duplicating the same specification across artifacts.
 
-General RUP supplies the analysis discipline; the canonical RUP Strikes Back procedures and this local patch govern artifact routing, approvals and sprint transitions. References: [IBM Rational RUP best practices](https://public.dhe.ibm.com/software/rational/web/whitepapers/2003/rup_bestpractices.pdf), [actors in modeling](https://www.ibm.com/docs/en/dma?topic=diagrams-actors), and [use-case specification outline](https://www.ibm.com/docs/en/engineering-lifecycle-management-suite/doors-next/7.2.0?topic=cases-use-case-specification-outline).
+General RUP supplies the analysis discipline; the canonical RUP Strikes Back procedures and applicable project policy govern artifact routing, approvals and sprint transitions. References: [IBM Rational RUP best practices](https://public.dhe.ibm.com/software/rational/web/whitepapers/2003/rup_bestpractices.pdf), [actors in modeling](https://www.ibm.com/docs/en/dma?topic=diagrams-actors), and [use-case specification outline](https://www.ibm.com/docs/en/engineering-lifecycle-management-suite/doors-next/7.2.0?topic=cases-use-case-specification-outline).
 
 ## P1.4. Use core technologies in their native areas
 
@@ -194,11 +188,8 @@ the Product Owner. A Product Owner decision is required before substituting
 technology or building a custom replacement, including in YOLO mode. Do not
 silently weaken the requirement or conceal a technology mismatch in a script.
 
-[AGENTS.md](../AGENTS.md#use-core-technologies-for-their-native-responsibilities)
-makes the rule applicable to all project work. The
-[architecture](../docs/architecture.md#native-technology-responsibilities)
-defines the current native responsibility boundaries. This is a local policy;
-it does not change the canonical method submodule.
+Record the selected technologies and their responsibilities in the project
+architecture or equivalent maintained design.
 
 ## P2. Project lifecycle phases set emphasis; they do not prohibit refinement
 
@@ -223,9 +214,9 @@ Each backlog item must retain its own value statement and acceptance signal. The
 
 ## P5. Process entry point and local method adoption
 
-The project root `BACKLOG.md` is the source of Product Owner priorities. The project root `PLAN.md` is the source of sprint selection and status. When installed, the root `RUP_patch.md` points to `RUPStrikesBack.patch/RUP_patch.md`, which defines local policy that supplements or overrides the generic method in the `RUPStrikesBack` submodule.
+The project root `BACKLOG.md` is the source of Product Owner priorities. The project root `PLAN.md` is the source of sprint selection and status. The project may use a root `RUP_patch.md` entry point, a project-owned `RUPStrikesBack.patch/RUP_patch.md`, or both. Local policy refines the shared method for that project.
 
-Sprint 0 is marked `Progress` by the bootstrap plan. To execute it, the Product Owner explicitly invokes the Codex `rup-strikes-back` skill in the declared mode. For a later planned sprint, the Product Owner first changes that sprint’s status in the root `PLAN.md` from `Planned` to `Progress`, then explicitly invokes the skill. The agent reads its manager and selected phase procedures from `.agents/skills/rup-strikes-back/references/`, then applies this local patch before executing the sprint.
+Sprint 0 is marked `Progress` by the bootstrap plan. To execute it, the Product Owner explicitly invokes the Codex `rup-strikes-back` skill in the declared mode. For a later planned sprint, the Product Owner first changes that sprint’s status in the root `PLAN.md` from `Planned` to `Progress`, then explicitly invokes the skill. The agent reads its manager and selected phase procedures from `.agents/skills/rup-strikes-back/references/`, then applies the shared rules and any applicable local policy before executing the sprint.
 
 `rup-strikes-back` is the Codex method entry point. The submodule's `/rup-manager` is a Claude compatibility command, not a native Codex command. Managed mode remains the default: the agent pauses for Product Owner approval at the defined decision points.
 
@@ -257,9 +248,9 @@ construction starts.
 
 ## P7. Read the separate Product Owner preferences file
 
-`RUPStrikesBack.patch/USER_PREFERENCES.md` is this project's plain Markdown
+`RUPStrikesBack.patch/USER_PREFERENCES.md` is an optional project-owned Markdown
 customization file for durable preferences explicitly stated by the Product
-Owner. Read it alongside this patch before drafting new or revised
+Owner. Read it when present before drafting new or revised
 project-authored narrative artifacts or a sprint review. The Product Owner
 may amend it through an explicit request; do not infer durable preferences
 from incidental conversation. A preference does not change a mandatory
@@ -285,7 +276,7 @@ corrections made, and any unresolved approval or implementation dependency.
 Check copy-paste commands and expected output against real execution before
 calling them working examples. Label proposed commands and unrun tests as
 pending. Keep the required progress-board table, but follow
-`USER_PREFERENCES.md` for narrative documents.
+the project’s preferences, when present, for narrative documents.
 
 Run the applicable build, tests, experiments, syntax or link checks, and
 `git diff --check` before the commit. Record the exact checks and their
@@ -296,7 +287,7 @@ together. Its Git commit is the durable completion marker; identify that
 commit in the next audit or sprint wrap-up. Work shared by multiple PBIs
 must be attributed in the audit and included with the first completed
 increment that depends on it, without claiming later PBIs are complete.
-This local commit rule does not authorize a remote push.
+This commit rule does not authorize a remote push.
 
 The audit is a pre-commit and pre-advance control, not the canonical Phase 5
 documentation wrap-up. A failed or incomplete audit blocks the affected next
@@ -330,7 +321,7 @@ delivered. Product-specific examples apply where they describe delivered
 behavior. Editors, terminology and slide preferences remain under P7, and
 mandatory artifact formats still apply.
 
-This local practice follows the [Scrum Guide's Sprint Review purpose](https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf):
+This practice follows the [Scrum Guide's Sprint Review purpose](https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf):
 inspect the sprint outcome together and determine future adaptations in a
 working session.
 
@@ -420,12 +411,10 @@ For a CLI product, provide a complete manual sequence in execution order.
 Establish the working directory, settings, dependencies, data and result store
 before first use. Use staged, verified inputs; do not publish nonexistent
 example paths as working commands. When an input needs staging, include the
-actual acquisition/preparation steps or a verified linked procedure. State
-language, duration and participant characteristics of demo recordings and
-retain source URLs and reference provenance in the fixture/evidence record.
-Speech clips cannot establish a multi-participant meeting capability. Keep
-test-only reference injection in the test documentation; demonstrate product
-behavior with the actual inputs and models.
+actual acquisition/preparation steps or a verified linked procedure. Record
+fixture characteristics and provenance needed to establish the behavior on
+display. Keep test-only reference injection in test documentation and use
+the actual product inputs and models for the product demonstration.
 
 Keep dependent commands in one named shell session, or print complete commands
 for another Terminal with actual IDs and paths. Explain prompts, required
@@ -484,19 +473,15 @@ model inference, library processing, application logic and operator decisions.
 For model-based processing, show prompts or representative interactions,
 response validation, bounded repair and final rejection/retention behavior.
 Link the complete prompt/interaction ledger in the implementation record.
-Show the actual adapter inputs: audio and recognition settings for ASR, and
-transcript/task prompts for a text model, including any prompt option genuinely
-used by an adapter. Do not invent interactions or imply that syntax validation
+Show the actual adapter inputs and settings, requests to external models or
+services, and the configuration options the adapter uses. Do not invent interactions or imply that syntax validation
 proves semantic correctness. Explain grouping/correction rules and
 show which parameters users can configure, their defaults, and any remaining
 constants or unsupported checks.
 
-Explain before/after examples with actual words, speakers, times and visible
-results. Keep internal IDs and hashes in evidence or notes unless they help
+Explain before/after examples with representative inputs and visible results. Keep internal IDs and hashes in evidence or notes unless they help
 the user perform the demonstrated task. Expand technical metric names and
-explain what their values mean, their evaluation data and limitations. Follow
-`USER_PREFERENCES.md`, including full metric names and narrative Markdown
-formatting. Preserve editable charts and their underlying data when revising
+explain what their values mean, their evaluation data and limitations. Follow the project’s recorded terminology and presentation preferences. Preserve editable charts and their underlying data when revising
 slides; verify that presentation edits have not changed the measurements.
 
 #### Explain experimental failure and backlog follow-up
@@ -513,7 +498,7 @@ Provide decision-ready comparisons in the walkthrough or reports and in the
 deck when one is used. Include quality, correctness, coverage, runtime,
 resource use and other measures relevant to the sprint's risks. Give the input/model versions, evaluation basis, denominators,
 before/after results and limits. Distinguish structural validity, source
-coverage, semantic support, speaker accuracy and usable product quality.
+coverage, semantic support and usable product quality where relevant.
 Raw logs and saved outputs support these explanations; the Product Owner
 must not have to derive the comparison from them. Clearly label historical
 controlled results separately from the current live execution.
@@ -551,13 +536,13 @@ accepted scope, and sprint evidence. Execute each command
 presented as copyable on the stated environment; show actual prerequisites
 and expected output, and label paths or commands that require local staging.
 Distinguish synthetic or reference-injected contract tests from real-model or
-real-user behavior. Perform the manual GUI/listening checks needed for any
+real-user behavior. Perform the manual interface or output-quality checks needed for any
 claimed user-visible behavior, or expose them as pending. When a deck is
 used, render every final slide and inspect readability, clipping, overlap,
 diagrams and command text. Recheck changed slides and the ending after
 revisions. Verify the presentation package and preservation of editable
 charts and data using the applicable presentation tooling. Record what was actually inspected; structural checks alone do not
-prove a live application or audible alignment works.
+prove user-visible behavior.
 
 Recheck local links, anchors, any slide numbers, current filenames and the
 consistency of the applicable walkthrough, manual, deck, runner, README,
@@ -587,4 +572,4 @@ procedures. Do not infer acceptance from silence or from passing automated
 tests. Continue the canonical Phase 5 documentation approval and sprint
 status procedure only after the demonstration decision is recorded and the
 handover is accepted. A request for corrections leaves acceptance pending.
-This patch does not itself mark a sprint complete or authorize a remote push.
+Sprint completion and remote publication follow their respective approval procedures.

@@ -1,10 +1,10 @@
-# RUP Strikes Back 2.3
+# RUP Strikes Back 2.4
 
-[Release notes and approval record for 2.3.0](../proposals/releases/2.3.0.md)
+[Release notes and approval record for 2.4.0](../proposals/releases/2.4.0.md)
 
 ## Bootstrap a project
 
-For an existing installation, follow [the 2.3.0 upgrade guide](../UPGRADE.md).
+For an existing installation, follow [the 2.4.0 upgrade guide](../UPGRADE.md).
 
 Open the target project directory in Codex or Claude Code and paste the master
 prompt below. Bootstrap installs the controlled method and generic portfolio;
@@ -12,14 +12,13 @@ it waits for product intent and an explicit Sprint 0 request before running a
 sprint. Add any project constraints, including “keep this repository local;
 do not create a remote or push,” alongside the prompt.
 
-The `release/2.3.0` branch includes the complete [local adoption package](../RUPStrikesBack.patch/README.md),
-including hidden Codex skill adapters. The prompt obtains that package from the
-project's pinned method submodule, so a new project needs no other project's
-checkout. The same prompt is maintained in
-[Bootstrap prompt](../RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md).
+The [bootstrap prompt](../bootstrap/BOOTSTRAP_PROMPT.md) installs the
+templates and hidden Codex skill adapters from the project's pinned method
+revision. See [project-owned patches](../RUPStrikesBack.patch/README.md)
+for local refinements and upstream proposals.
 
 ```text
-Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/release/2.3.0/RUPStrikesBack.patch/BOOTSTRAP_PROMPT.md
+Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.4.0/bootstrap/BOOTSTRAP_PROMPT.md
 ```
 
 # Overview
