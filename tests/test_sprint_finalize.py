@@ -298,6 +298,36 @@ class SprintFinalizeTest(unittest.TestCase):
         retry = retry.replace("${sprint}", "E.18").replace("${rc}", "0").replace("${prompt}", expected)
         self.assertEqual(retry_args[retry_args.index("--prompt") + 1], retry)
 
+    def test_custom_timeout_is_forwarded_to_resumed_attempts(self):
+        run = self.project_root / "previous-run"
+        run.mkdir()
+        for name, value in {"thread.json": "saved state", "sprint.txt": "E.18\n",
+                            "project-root.txt": str(self.project_root),
+                            "prompt.txt": "Original instructions.\n"}.items():
+            (run / name).write_text(value)
+        pointer = self.project_root / ".codex-cli/sprint-finalize/E.18.last-run"
+        pointer.parent.mkdir(parents=True)
+        pointer.write_text(str(run) + "\n")
+        result, calls = self.run_launcher("transient", "--sprint", "E.18",
+                                          "--continue", "--timeout", "85000")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(calls), 2)
+        for call in calls:
+            args = call["args"]
+            self.assertEqual(args[args.index("--timeout") + 1], "85000")
+        stopped, _ = self.run_launcher("interrupt", "--sprint", "E.18",
+                                        "--continue", str(run), "--timeout", "85000")
+        resume_line = next(line for line in stopped.stderr.splitlines() if line.startswith("Resume with:"))
+        self.assertTrue(resume_line.endswith(" --timeout 85000"), resume_line)
+
+    def test_invalid_timeout_is_rejected_before_starting_codex(self):
+        for timeout_args in ((), ("0",), ("86401",), ("-1",), ("1.5",), ("99999999999999999999",)):
+            with self.subTest(timeout_args=timeout_args):
+                result, calls = self.run_launcher("retry", "--sprint", "E.18", "--timeout", *timeout_args)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn("Option --timeout requires", result.stderr)
+                self.assertEqual(calls, [])
+
     def test_incomplete_unmarked_and_failed_process_exhaust_retries(self):
         for mode in ("incomplete", "unmarked", "error"):
             with self.subTest(mode=mode):

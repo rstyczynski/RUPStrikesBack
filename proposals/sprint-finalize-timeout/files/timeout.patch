@@ -1,0 +1,132 @@
+diff --git a/bin/sprint-finalize.sh b/bin/sprint-finalize.sh
+index 6a5ca4e..f9cc8b1 100755
+--- a/bin/sprint-finalize.sh
++++ b/bin/sprint-finalize.sh
+@@ -9,12 +9,14 @@ continue_dir=""
+ continue_run=false
+ interrupt_pending=false
+ # The Codex broker rejects turn timeouts above 24 hours.
+-readonly broker_timeout_seconds=86400
++readonly broker_max_timeout_seconds=86400
++broker_timeout_seconds=$broker_max_timeout_seconds
+ 
+ usage() {
+     cat <<'USAGE'
+ Usage: sprint-finalize.sh --sprint ID [--project-dir DIR] [--continue [RUN_DIR]]
+-                         [--interrupt-pending] [--extra-prompt TEXT]
++                         [--interrupt-pending] [--timeout SECONDS]
++                         [--extra-prompt TEXT]
+ 
+   --sprint ID          YOLO sprint to start or complete (required).
+   --project-dir DIR    Target project root (defaults to the current directory).
+@@ -24,10 +26,10 @@ Usage: sprint-finalize.sh --sprint ID [--project-dir DIR] [--continue [RUN_DIR]]
+                       with --interrupt-pending in the same saved chat.
+   --interrupt-pending With --continue, interrupt the saved chat's active turn
+                       before the first attempt (explicit recovery after Ctrl-C).
++  --timeout SECONDS    Turn timeout per attempt (1–86400, default 86400).
+   --extra-prompt TEXT  Additional instructions for this sprint; may be repeated.
+   -h, --help          Show this help.
+ 
+-Each Codex attempt can run for up to 24 hours (the broker maximum).
+ USAGE
+ }
+ 
+@@ -45,7 +47,7 @@ while [ "$#" -gt 0 ]; do
+                 shift
+             fi
+             ;;
+-        --sprint|--project-dir|--extra-prompt)
++        --sprint|--project-dir|--timeout|--extra-prompt)
+             if [ "$#" -lt 2 ] || [ -z "$2" ]; then
+                 printf 'Option %s requires a nonempty value.\n' "$1" >&2
+                 exit 2
+@@ -53,6 +55,14 @@ while [ "$#" -gt 0 ]; do
+             case "$1" in
+                 --sprint) sprint="$2" ;;
+                 --project-dir) project_dir="$2" ;;
++                --timeout)
++                    if [[ ! "$2" =~ ^[0-9]{1,5}$ ]] || (( 10#$2 < 1 || 10#$2 > broker_max_timeout_seconds )); then
++                        printf 'Option --timeout requires a whole number of seconds from 1 to %s.\n' \
++                            "$broker_max_timeout_seconds" >&2
++                        exit 2
++                    fi
++                    broker_timeout_seconds=$((10#$2))
++                    ;;
+                 --extra-prompt)
+                     if [ -n "$extra_prompt" ]; then
+                         extra_prompt+=$'\n\n'
+@@ -276,8 +286,14 @@ save_resume_pointer() {
+ }
+ 
+ print_resume() {
+-    printf '\nResume with: bash %q --project-dir %q --sprint %q --continue %q\n' \
+-        "$launcher_root/bin/sprint-finalize.sh" "$project_root" "$sprint" "$run_dir" >&2
++    {
++        printf '\nResume with: bash %q --project-dir %q --sprint %q --continue %q' \
++            "$launcher_root/bin/sprint-finalize.sh" "$project_root" "$sprint" "$run_dir"
++        if [ "$broker_timeout_seconds" -ne "$broker_max_timeout_seconds" ]; then
++            printf ' --timeout %s' "$broker_timeout_seconds"
++        fi
++        printf '\n'
++    } >&2
+ }
+ 
+ on_interrupt() {
+diff --git a/docs/codex-sprint-runner.md b/docs/codex-sprint-runner.md
+index 76e2660..b77ab02 100644
+--- a/docs/codex-sprint-runner.md
++++ b/docs/codex-sprint-runner.md
+@@ -24,8 +24,10 @@ the project's quality gates and handover. The CLI declines escalation and
+ consent requests during unattended execution. Project and environment
+ requirements for external actions and live reviews still apply.
+ 
+-Each invocation makes up to ten attempts. Each attempt uses the broker's
+-maximum turn timeout of 24 hours (86,400 seconds). The launcher prints the directory
++Each invocation makes up to ten attempts. Set `--timeout SECONDS` to use a
++turn timeout from 1 to 86,400 seconds per attempt. It defaults to 86,400
++seconds (24 hours), the broker maximum. Pass the flag with `--continue` to
++set the timeout when resuming. The launcher prints the directory
+ containing the prompt, chat state, and separate assistant and diagnostic logs.
+ Exit zero requires both a successful CLI invocation and a marked final answer
+ ending in `Sprint status: COMPLETE`. A final `Sprint retry: STOP` with
+diff --git a/tests/test_sprint_finalize.py b/tests/test_sprint_finalize.py
+index b03c628..bb221c8 100644
+--- a/tests/test_sprint_finalize.py
++++ b/tests/test_sprint_finalize.py
+@@ -298,6 +298,36 @@ class SprintFinalizeTest(unittest.TestCase):
+         retry = retry.replace("${sprint}", "E.18").replace("${rc}", "0").replace("${prompt}", expected)
+         self.assertEqual(retry_args[retry_args.index("--prompt") + 1], retry)
+ 
++    def test_custom_timeout_is_forwarded_to_resumed_attempts(self):
++        run = self.project_root / "previous-run"
++        run.mkdir()
++        for name, value in {"thread.json": "saved state", "sprint.txt": "E.18\n",
++                            "project-root.txt": str(self.project_root),
++                            "prompt.txt": "Original instructions.\n"}.items():
++            (run / name).write_text(value)
++        pointer = self.project_root / ".codex-cli/sprint-finalize/E.18.last-run"
++        pointer.parent.mkdir(parents=True)
++        pointer.write_text(str(run) + "\n")
++        result, calls = self.run_launcher("transient", "--sprint", "E.18",
++                                          "--continue", "--timeout", "85000")
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertEqual(len(calls), 2)
++        for call in calls:
++            args = call["args"]
++            self.assertEqual(args[args.index("--timeout") + 1], "85000")
++        stopped, _ = self.run_launcher("interrupt", "--sprint", "E.18",
++                                        "--continue", str(run), "--timeout", "85000")
++        resume_line = next(line for line in stopped.stderr.splitlines() if line.startswith("Resume with:"))
++        self.assertTrue(resume_line.endswith(" --timeout 85000"), resume_line)
++
++    def test_invalid_timeout_is_rejected_before_starting_codex(self):
++        for timeout_args in ((), ("0",), ("86401",), ("-1",), ("1.5",), ("99999999999999999999",)):
++            with self.subTest(timeout_args=timeout_args):
++                result, calls = self.run_launcher("retry", "--sprint", "E.18", "--timeout", *timeout_args)
++                self.assertEqual(result.returncode, 2, result.stderr)
++                self.assertIn("Option --timeout requires", result.stderr)
++                self.assertEqual(calls, [])
++
+     def test_incomplete_unmarked_and_failed_process_exhaust_retries(self):
+         for mode in ("incomplete", "unmarked", "error"):
+             with self.subTest(mode=mode):

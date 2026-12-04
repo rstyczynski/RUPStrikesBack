@@ -24,8 +24,10 @@ the project's quality gates and handover. The CLI declines escalation and
 consent requests during unattended execution. Project and environment
 requirements for external actions and live reviews still apply.
 
-Each invocation makes up to ten attempts. Each attempt uses the broker's
-maximum turn timeout of 24 hours (86,400 seconds). The launcher prints the directory
+Each invocation makes up to ten attempts. Set `--timeout SECONDS` to use a
+turn timeout from 1 to 86,400 seconds per attempt. It defaults to 86,400
+seconds (24 hours), the broker maximum. Pass the flag with `--continue` to
+set the timeout when resuming. The launcher prints the directory
 containing the prompt, chat state, and separate assistant and diagnostic logs.
 Exit zero requires both a successful CLI invocation and a marked final answer
 ending in `Sprint status: COMPLETE`. A final `Sprint retry: STOP` with
