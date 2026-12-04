@@ -10,18 +10,22 @@ bash RUPStrikesBack/bin/sprint-finalize.sh --help
 bash RUPStrikesBack/bin/sprint-finalize.sh --sprint E.17
 ```
 
-Replace `E.17` with the active sprint ID. In the method checkout, use
+Replace `E.17` with the planned or active YOLO sprint ID. In the method checkout, use
 `bin/sprint-finalize.sh` as the script path. To target a project from another
 directory, pass `--project-dir DIR` with its project root. Repeat
 `--extra-prompt TEXT` to append sprint-specific instructions. The launcher
 keeps those instructions with the saved run and includes them on retries.
 
-The selected project's rules determine execution mode, approval checkpoints,
-quality gates, evidence, and handover. The CLI declines escalation and consent
-requests during unattended execution. Use the project's approval process when
-a checkpoint or external action requires a decision.
+The launcher reads the selected sprint's mode before starting or resuming
+Codex. Managed sprints, including entries without a mode, exit with status 2
+and use the managed workflow. A single invocation authorizes starting a
+planned YOLO sprint when no other sprint is active, then running it through
+the project's quality gates and handover. The CLI declines escalation and
+consent requests during unattended execution. Project and environment
+requirements for external actions and live reviews still apply.
 
-Each invocation makes up to ten attempts. The launcher prints the directory
+Each invocation makes up to ten attempts. Each attempt uses the broker's
+maximum turn timeout of 24 hours (86,400 seconds). The launcher prints the directory
 containing the prompt, chat state, and separate assistant and diagnostic logs.
 Exit zero requires both a successful CLI invocation and a marked final answer
 ending in `Sprint status: COMPLETE`. A final `Sprint retry: STOP` with

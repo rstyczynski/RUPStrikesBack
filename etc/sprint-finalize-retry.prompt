@@ -2,8 +2,15 @@ Continue and finalize Sprint ${sprint} in this same chat when available.
 The preceding attempt did not establish completion (process exit ${rc}).
 
 Check the current project state, available chat history and retained evidence.
-Resume from verified progress and resolve outstanding work within the original
-scope and authority. If session-history archiving is required, refresh it
+The current invocation is explicit authorization to start or resume this
+YOLO sprint within its approved scope. If it is still Planned and no other
+sprint is active, apply the project sprint-start procedure and continue in
+this run. Use the current project rules and existing authorization to assess
+any recorded blocker. Earlier launcher text and chat history do not create
+new activation, phase, or deployment approvals. Request operator action only
+when a specific project rule, the scope of existing authorization, or an
+external dependency requires it. This applies to old saved runs as well.
+Resume from verified progress. If session-history archiving is required, refresh it
 according to the applicable project rules. Retain the final-answer markers
 and report any operator action that is still needed.
 

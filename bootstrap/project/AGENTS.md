@@ -14,6 +14,10 @@ For upstream patch registration, use `.agents/skills/rup-register-patch/SKILL.md
 For an explicit request to upgrade the project's method and installed adapters,
 use `.agents/skills/rup-upgrade/SKILL.md`.
 
+Route shared-method bugs to the upstream `RUPStrikesBack` repository for a
+versioned fix. Adopt the released fix through `rup-upgrade` when the Product
+Owner requests it.
+
 ## Mandatory RUP artifact routing
 
 RUP Strikes Back procedures are mandatory for every change to its managed
