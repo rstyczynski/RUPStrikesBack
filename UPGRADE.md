@@ -1,20 +1,22 @@
-# Upgrade an existing project to RUP Strikes Back 2.5.0
+# Upgrade an existing project to RUP Strikes Back 2.5.1
 
 Run this prompt in Codex from the downstream project root. It works before the
-project has the latest `rup-upgrade` skill. Use the published `2.5.0` tag
-from `rstyczynski/RUPStrikesBack`. The methodology branch is `release/2.5.0`.
+project has the latest `rup-upgrade` skill. Use the published `2.5.1` tag
+from `rstyczynski/RUPStrikesBack`. The methodology branch is `release/2.5.1`.
 
 Bootstrap and skill sources now live under `bootstrap/`. The method's
 `rules/generic/codex_adoption.md` carries the shared iteration rules. Your
-local patch can continue to refine them. See the [release notes](proposals/releases/2.5.0.md).
+local policy can continue to refine them. The published tag pins the method
+revision. The [upgrade skill](bootstrap/project/.agents/skills/rup-upgrade/SKILL.md)
+details both paths. See the [release notes](proposals/releases/2.5.1.md).
 
 ```text
 I am the downstream Product Owner. Upgrade this project to the published
-RUP Strikes Back 2.5.0 release. Keep the work local and show me the diff.
+RUP Strikes Back 2.5.1 release. Keep the work local and show me the diff.
 
 Read this project's AGENTS.md and applicable local RUP policy. Inspect its
 RUPStrikesBack gitlink, checked-out submodule, and installed .agents/skills/.
-Verify refs/tags/2.5.0 in https://github.com/rstyczynski/RUPStrikesBack.git
+Verify refs/tags/2.5.1 in https://github.com/rstyczynski/RUPStrikesBack.git
 and resolve it to an exact commit. Read UPGRADE.md and
 bootstrap/project/.agents/skills/rup-upgrade/SKILL.md at that commit
 without advancing this project's pin. If the tag is unavailable, report it.
@@ -23,19 +25,31 @@ Use the upgrade skill to review the pin, installed adapters and targeted
 AGENTS.md routing together. Match the baseline of any copied adapter to the
 actual source revision. In 2.2.0 and 2.3.0, stock adapter sources are under
 RUPStrikesBack.patch/bootstrap/.agents/skills/ at their published tags.
-In 2.4.0 and 2.5.0 use bootstrap/project/.agents/skills/. Preview and resolve any
-material conflict before changing the pin.
+For 2.4.0 through 2.5.1 use bootstrap/project/.agents/skills/. Preview and
+resolve any material conflict before changing the pin.
 
-Preserve my local patch files, preferences, backlog, plan, progress board and
-sprint history. Use the shared Codex adoption rules along with my explicit
-local refinements. Carried-over stock setup instructions describe the old
-layout. Preserve my local bootstrap copies and flag any local routing that
-still points to those stock instructions. Do not rerun bootstrap or publish
-changes. Ask for my decision on any material conflict or active sprint.
-
-Verify the new pin, installed skill links, local policy routing and diff.
-Report the old and new commits and any remaining decisions.
+Preserve my local policy, preferences, bootstrap copies, backlog, plan,
+progress board and sprint history. Use the pinned shared rules with my local
+refinements. Leave RUPStrikesBack.patch/ in place unless I explicitly
+request legacy patch cleanup. Do not rerun bootstrap or publish changes.
+Report the old and new pins, scoped diff and verification.
 ```
+
+## Optional legacy patch cleanup
+
+To migrate the legacy directory during an upgrade, add this sentence to the
+request. The same opt-in works when the project already uses the target tag.
+
+```text
+Also integrate my legacy patch directory and remove its verified retired copies.
+```
+
+With that request, inventory all entries in `RUPStrikesBack.patch/`. Integrate
+active policy and preferences into root `RUP_patch.md` and
+`USER_PREFERENCES.md`, preserve valuable local content, and update live
+references. Verify the migrated workflow with the old files unavailable in a
+test copy. Clear the legacy directory only after verification, and preserve
+the originals if conflicts or failed checks prevent cleanup.
 
 For projects already grouping regression checks, compare the local policy and
 copied adapters with the

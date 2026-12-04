@@ -1,10 +1,10 @@
 # RUP Strikes Back
 
-[Release plan and notes for 2.5.0](../proposals/releases/2.5.0.md)
+[Release plan and notes for 2.5.1](../proposals/releases/2.5.1.md)
 
 # Bootstrap a project
 
-For an existing installation, follow [the 2.5.0 upgrade
+For an existing installation, follow [the 2.5.1 upgrade
 guide](../UPGRADE.md).
 
 Open the target project directory in Codex or Claude Code and paste the
@@ -21,7 +21,7 @@ patches](../RUPStrikesBack.patch/README.md) for local refinements and
 upstream proposals.
 
 ``` text
-Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.5.0/bootstrap/BOOTSTRAP_PROMPT.md
+Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.5.1/bootstrap/BOOTSTRAP_PROMPT.md
 ```
 
 # Run a sprint with the custom Codex CLI

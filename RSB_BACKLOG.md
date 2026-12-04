@@ -142,3 +142,13 @@ between its new-code and regression gates. Disjoint selections avoid running
 the same checks twice while preserving required coverage and gate evidence.
 
 Test: Verify complete, disjoint selections against the accepted scope and confirm that existing full-suite and component selections still work.
+
+## Version 2.5.1
+
+### RSB-21. Make legacy patch cleanup explicit during an upgrade
+
+Preserve the installed project's legacy directory by default. When its owner
+requests cleanup, integrate active policy and preferences, update live
+references and retire legacy copies after verification.
+
+Test: Rehearse a default upgrade and an opted-in cleanup, including same-pin cleanup and a verification failure that retains the originals.
