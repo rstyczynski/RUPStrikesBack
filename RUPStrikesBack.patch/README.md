@@ -50,6 +50,57 @@ to register it for analysis and release selection. In Codex, ask
 `rup-strikes-back` to prepare an upstream proposal and identify the patch
 files or local section you want to share.
 
+### Existing project proposal intake prompt
+
+Run this in Codex from the root of the downstream project that uses
+RUPStrikesBack. The prompt refreshes that project's installed `rup-strikes-back`
+and `rup-backlog` skills under `.agents/skills/` and leaves its `BACKLOG.md`
+untouched. It registers the proposal in a separate local checkout of the
+RUPStrikesBack methodology repository. Replace the bracketed line with the
+proposed files, diff, or patch sections.
+
+```text
+Use the current directory as the root of the downstream project. Refresh its
+installed RUP Codex skills and prepare a local upstream proposal. Leave the
+downstream BACKLOG.md untouched. Stop for my approval before creating a
+release branch.
+
+Proposed inputs
+[List the patch files, diff, or local patch sections to submit.]
+
+1. Read the project's AGENTS.md and local RUP policy. Record the current
+   RUPStrikesBack submodule pin and inspect the installed skills. Read the
+   contribution guide and follow any successor branch named there.
+   https://github.com/rstyczynski/RUPStrikesBack/blob/feature/version-2.1-patch-bootstrap/CONTRIBUTING.md
+
+2. Verify the designated upstream branch and its exact tip. From its bootstrap
+   package, refresh the installed rup-strikes-back and rup-backlog skills under
+   the downstream project's .agents/skills/ and the contribution routing in
+   its AGENTS.md. Keep the existing submodule pin, sprint state, local policies,
+   and project edits. Flag any incompatibility with the pin or local
+   customizations that needs my decision.
+
+3. Use a separate local checkout of the upstream methodology branch. Collect
+   the proposed inputs and give the submission a stable ID. Register the
+   shareable files under proposals/<id>/files/ and record their source, the
+   originating method commit, intended behavior, and evidence in
+   proposals/<id>/README.md. Use a sanitized copy for private material.
+
+4. Verify the previous release tag and commit, and inspect any unreleased
+   changes already on the methodology branch. Give each selectable change an
+   ID, a MAJOR, MINOR, or PATCH classification with rationale, its dependencies,
+   and an acceptance criterion. Identify project-specific changes. Recommend a
+   selection and provisional version based on the full planned release diff.
+   If the baseline tag or commit is unclear, record what I need to confirm.
+
+5. Verify the refreshed skills and report the proposal path, classified
+   changes, recommended selection, baseline, proposed branch point and version.
+   Ask me which changes to approve, defer, or reject, and ask me to confirm the
+   branch point and version for the selected scope. Leave the proposal local
+   and pending. Do not apply it, create a release branch or tag, commit, push,
+   or open a GitHub issue or pull request in this run.
+```
+
 ## Start Sprint 0
 
 Sprint 0 is already marked `Status: Progress` by the bootstrap plan. Ask
