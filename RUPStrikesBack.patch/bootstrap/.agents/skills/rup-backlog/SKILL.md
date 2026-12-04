@@ -8,6 +8,11 @@ description: Manage, promote, prioritize, or review Product Backlog items in BAC
 Use this skill for every mutation of `BACKLOG.md`, including promotion of a
 proposal, adding a PBI, reprioritizing items, and changing a PBI's status.
 
+For a proposal to change the shared method, use the [upstream contribution
+route](../rup-strikes-back/SKILL.md#upstream-method-contributions). Register it
+in the upstream proposal directory. Link approved shared work from the
+upstream `RSB_BACKLOG.md` after the operator's selection is recorded.
+
 ## Mandatory procedure
 
 1. Read `RUP_patch.md`, then `RUPStrikesBack.patch/RUP_patch.md`.
@@ -21,10 +26,6 @@ proposal, adding a PBI, reprioritizing items, and changing a PBI's status.
    or file paths unless the local patch explicitly refines the rule.
 
 ## Promotion boundary
-
-For a proposal to change the shared method, use the [upstream contribution
-route](../rup-strikes-back/SKILL.md#upstream-method-contributions). The method
-Product Owner triages it for `RSB_BACKLOG.md` in the upstream repository.
 
 An accepted feedback proposal may become a root PBI with `Status: Proposed`.
 Do not add an unscheduled PBI to `PLAN.md` or `PROGRESS_BOARD.md`; those belong

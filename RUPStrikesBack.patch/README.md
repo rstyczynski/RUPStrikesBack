@@ -46,8 +46,9 @@ an explicit Product Owner request.
 
 If a local patch would help other projects, use [the upstream contribution
 guide](https://github.com/rstyczynski/RUPStrikesBack/blob/feature/version-2.1-patch-bootstrap/CONTRIBUTING.md)
-to submit it for review. In Codex, ask `rup-strikes-back` to prepare an
-upstream proposal and identify the local patch section you want to share.
+to register it for analysis and release selection. In Codex, ask
+`rup-strikes-back` to prepare an upstream proposal and identify the patch
+files or local section you want to share.
 
 ## Start Sprint 0
 

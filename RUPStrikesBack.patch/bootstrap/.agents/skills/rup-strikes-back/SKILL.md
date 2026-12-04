@@ -1,25 +1,30 @@
 ---
 name: rup-strikes-back
-description: Run the RUP Strikes Back planning or sprint workflow, or help contribute a local method patch upstream, on explicit request.
+description: Run the RUP Strikes Back planning or sprint workflow, or handle upstream method proposals and releases, on explicit request.
 ---
 
 # RUP Strikes Back for Codex
 
-Use this skill for an explicit RUP planning or sprint request or a request to contribute to the shared method.
+Use this skill for an explicit RUP planning or sprint request, or a request to propose or release changes to the shared method.
 
 ## Upstream method contributions
 
-When asked to propose, review, or implement a downstream patch upstream, read
+When asked to propose, review, implement, or release a shared method change, read
 the upstream `CONTRIBUTING.md`. From a downstream project, use the link in the
 local patch README and follow any successor branch it identifies. Confirm the
 designated branch and its current tip upstream before preparing an
 implementation. Use the downstream pin to identify the proposal's source
 revision.
 
-Follow the contribution guide for intake, RSB backlog routing, and review.
-Work on the contribution in a separate method checkout or worktree. This route
-does not start a downstream sprint, update its pin, or authorize posting an
-issue, pushing a branch, or opening a pull request.
+Work in a separate method checkout or worktree. Follow the guide to register
+the proposed files under `proposals/<id>/`, verify the previous release tag,
+and record each change's compatibility impact and SemVer classification.
+Record the operator's selection and confirm the resulting version and branch
+point before creating a version branch or applying changes. Obtain release
+approval for the verified final commit before tagging it.
+
+A proposal request authorizes intake and analysis. Keep the downstream pin and
+sprint unchanged, and require authorization for any external publication.
 
 ## Sources of truth
 
