@@ -12,10 +12,10 @@ its configured branch. For a version change, use the target release's
 UPGRADE.md with explicit Product Owner authorization. If a preserved pin
 predates 2.4.0, use that revision's bootstrap instructions for its layout.
 
-If the method submodule is absent, verify the published 2.5.0 tag in
+If the method submodule is absent, verify the published 2.5.1 tag in
 https://github.com/rstyczynski/RUPStrikesBack.git and resolve it to an exact
 commit. If the tag is unavailable, stop and report it. Add the RUPStrikesBack
-Git submodule tracking release/2.5.0 and pin it to that commit.
+Git submodule tracking release/2.5.1 and pin it to that commit.
 
 Read the pinned method's rules/generic/codex_adoption.md and inspect any
 existing project policy in the root RUP_patch.md or in RUPStrikesBack.patch/.
@@ -23,9 +23,10 @@ Install the contents of the pinned RUPStrikesBack/bootstrap/project/ directory
 into the project root, including hidden directories such as .agents/.
 Review file conflicts before applying the overlay. If an existing project
 file would be overwritten, report the conflict for Product Owner direction.
-Retain existing local patches and preferences. A fresh project can use the
-method directly and create its own RUPStrikesBack.patch/ when it has local
-method changes. See the released patch README for instructions.
+Retain existing local policy and preferences. A fresh project can use the
+method directly and add root RUP_patch.md and USER_PREFERENCES.md when it has
+local rules or preferences to record. Use the upgrade procedure to integrate
+an existing legacy patch directory when its owner requests cleanup.
 
 Honor the Product Owner's publication instructions. For local-only bootstrap,
 preserve any existing origin URL without using it. For bootstrap with

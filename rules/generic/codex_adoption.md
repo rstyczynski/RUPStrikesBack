@@ -13,7 +13,7 @@ The project root contains the local adoption layer:
 
 1. `.gitmodules` registers the RUP Strikes Back submodule and selected branch.
 2. `AGENTS.md` tells Codex where the method is and when to use it.
-3. An optional `RUPStrikesBack.patch/RUP_patch.md` records project-specific refinements and overrides. An existing root `RUP_patch.md` can still serve as its compatibility entry point or hold local policy directly.
+3. An optional root `RUP_patch.md` records project-specific refinements and overrides. Follow explicit project routing for local policy that still uses the legacy layout.
 4. `.agents/skills/rup-strikes-back/` is the Codex cycle entry point, while `rup-backlog`, `rup-sprint`, and `rup-progress` are mandatory artifact adapters. Their references map to the canonical manager, command, and phase procedures in the submodule.
 5. `BACKLOG.md` holds Product Owner priorities and backlog-item acceptance signals.
 6. `PLAN.md` holds RUP Strikes Back sprint definitions, statuses, modes, and quality expectations.
@@ -214,7 +214,7 @@ Each backlog item must retain its own value statement and acceptance signal. The
 
 ## P5. Process entry point and local method adoption
 
-The project root `BACKLOG.md` is the source of Product Owner priorities. The project root `PLAN.md` is the source of sprint selection and status. The project may use a root `RUP_patch.md` entry point, a project-owned `RUPStrikesBack.patch/RUP_patch.md`, or both. Local policy refines the shared method for that project.
+The project root `BACKLOG.md` is the source of Product Owner priorities. The project root `PLAN.md` is the source of sprint selection and status. Read the root `RUP_patch.md` when present. Follow explicit project routing for any legacy policy until it is integrated through the upgrade procedure. Local policy refines the shared method for that project.
 
 Sprint 0 is marked `Progress` by the bootstrap plan. To execute it, the Product Owner explicitly invokes the Codex `rup-strikes-back` skill in the declared mode. For a later planned sprint, the Product Owner first changes that sprint’s status in the root `PLAN.md` from `Planned` to `Progress`, then explicitly invokes the skill. The agent reads its manager and selected phase procedures from `.agents/skills/rup-strikes-back/references/`, then applies the shared rules and any applicable local policy before executing the sprint.
 
@@ -248,9 +248,10 @@ construction starts.
 
 ## P7. Read the separate Product Owner preferences file
 
-`RUPStrikesBack.patch/USER_PREFERENCES.md` is an optional project-owned Markdown
-customization file for durable preferences explicitly stated by the Product
-Owner. Read it when present before drafting new or revised
+The root `USER_PREFERENCES.md` holds optional, durable preferences explicitly
+stated by the Product Owner. Until migration, use
+`RUPStrikesBack.patch/USER_PREFERENCES.md` if the root file is absent. Read the
+applicable preferences before drafting new or revised
 project-authored narrative artifacts or a sprint review. The Product Owner
 may amend it through an explicit request; do not infer durable preferences
 from incidental conversation. A preference does not change a mandatory

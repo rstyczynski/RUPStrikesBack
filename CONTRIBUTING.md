@@ -2,7 +2,7 @@
 
 ## Register a patch from your project
 
-Run this in Codex from the downstream project root after installing the 2.5.0
+Run this in Codex from the downstream project root after installing the 2.5.1
 skills. For an older installation, see [UPGRADE.md](UPGRADE.md).
 
 ```text
@@ -13,9 +13,9 @@ Classify the proposal and keep it local for review.
 
 ## Choose the methodology branch
 
-Start upstream work from the latest designated methodology branch in the [RUPStrikesBack repository](https://github.com/rstyczynski/RUPStrikesBack). The methodology branch for 2.5.0 is `release/2.5.0`. Verify the branch and its exact tip upstream. The methodology branch can carry unreleased work. The release tag identifies the published baseline, and the downstream pin identifies the revision the proposal came from.
+Use the active methodology branch in the [RUPStrikesBack repository](https://github.com/rstyczynski/RUPStrikesBack) for upstream work and proposal intake. The current intake branch is [`release/2.5.1`](https://github.com/rstyczynski/RUPStrikesBack/tree/release/2.5.1). If you reached this guide from an older tag or an installed skill, check the [latest published release](https://github.com/rstyczynski/RUPStrikesBack/releases/latest) and follow any successor named in the contribution guide on the release branch. Verify the active branch and its exact tip upstream before preparing or reviewing a PR.
 
-When maintainers move to a successor branch, update this guide, the patch README, and the bootstrap entry points on the successor. Leave a link to the successor's guide on the previous branch so projects with older copies of the wrapper can find the current target.
+The methodology branch can carry unreleased work. The published tag identifies the exact release baseline, and the downstream pin identifies the revision the proposal came from. The default branch, `main`, is the public landing branch. Its release-facing documentation is synchronized at publication.
 
 A downstream project continues to run the method at its pinned submodule revision with its own local overrides. Use a separate checkout or worktree for upstream implementation. A contribution does not change the downstream method pin or authorize publication of downstream artifacts.
 
@@ -28,6 +28,12 @@ Collect the proposed patch files or relevant diff. Assign a stable proposal ID a
 After registration, a third-party contributor may keep the proposal local or submit a proposal-only PR. To submit, use a topic branch in your fork based on the designated upstream methodology branch. Commit only `proposals/<id>/` and open the PR from that fork branch against the designated methodology branch in `rstyczynski/RUPStrikesBack`. Review the PR diff for unrelated files and private material before opening it.
 
 A maintainer may accept the PR to register the proposal upstream. Release scope, branch creation, implementation, and tagging require the maintainer approvals below. The proposal PR carries the proposed files and analysis as records for review. Changes to shared rules, skills, commands, or templates belong in the release implementation after approval.
+
+### Review incoming proposals
+
+Inventory each submitted capability before comparing versions. Give it a stable ID and cite its source file or section. Compare against both the originating method commit and the active branch. Preserve IDs and links across follow-ups. Keep overlaps, project-local changes, and already-shipped capabilities visible in the decision list. If behavior has shipped without recorded item-level approval, mark it **already shipped, approval pending** and ask the maintainer whether to retain or revise it.
+
+For each PR, record the base branch and commit, head commit, and full changed-file list. Check that the diff contains only the proposal directory. If the PR targets a superseded branch, coordinate retargeting with the maintainer or contributor. Check the full diff on the active branch again and refresh affected approvals. Use a replacement proposal-only PR linked to the original if changing the base brings unrelated files into the diff. If a proposal is already recorded on the active branch, link the existing record and carry forward any pending decisions.
 
 ## 2. Verify the release baseline
 
@@ -53,8 +59,19 @@ After selection, compute the version bump from the highest-impact change in the 
 
 Create `release/<version>` from the approved methodology commit. Apply the approved changes to the shared rules, commands, or bootstrap package that own the behavior. Link commits or the pull request to the proposal change IDs and the release plan. Prepare release notes and any migration instructions, including how existing downstream overrides and installed skill copies should be handled.
 
-## 6. Verify and tag the release
+Point this guide and the maintained patch and bootstrap entry points at the successor intake branch. Use the candidate's version tag in bootstrap and upgrade links that select a released revision.
 
-Review the full release diff against the previous release tag, or the agreed starting point for the first release. Check the acceptance criteria and applicable regressions, including the upgrade path for projects with an equivalent local override. Record the results and any pending checks in the release plan. Obtain the maintainer's release approval for the exact final commit, then create the annotated version tag there using the repository's tag naming convention. Record the tag and commit in the release plan and link them from the proposal records. Publish branches, tags, issues, or pull requests only with authorization for those actions.
+## 6. Verify and approve the release candidate
+
+Review the full release diff against the previous release tag, or the agreed starting point for the first release. Check the acceptance criteria and applicable regressions, including the upgrade path for projects with an equivalent local override. Keep the README title version-free. Put the full version in the release notes link and version-specific installation or upgrade instructions. Rebuild the Markdown and HTML from the AsciiDoc source and check all three README formats. Record the results and any pending checks in the release plan. Obtain the maintainer's release approval for the exact final commit.
+
+## 7. Publish the release and switch intake
+
+1. Publish the approved version branch and create and publish the annotated version tag at the approved commit. Verify that the remote tag resolves to that commit.
+2. Synchronize `main` through a reviewed merge from the tagged revision. Before merging, inspect changes unique to `main` and resolve conflicts explicitly. Keep the release-facing README, release notes, bootstrap, and upgrade guidance on `main` aligned with the tag. If any resolution is needed in the released method itself, take it through candidate review and release approval.
+3. Switch intake to the published methodology branch. Leave a link to its contribution guide on the previous methodology branch. List the open proposal PRs targeting the previous branch and record whether each will be retargeted, replaced, or linked to an existing record. Keep their review history and decision IDs.
+4. Publish the GitHub release for the verified tag. Check the release page, default-branch README in each format, tag-pinned installation links, and intake links from both current and previous branches. Record the tag and commit, the `main` merge commit, the release URL, the intake branch, and remaining follow-ups in the release plan. If the tag or release is already public and any follow-up is pending, resume the missing steps and preserve the published tag.
+
+Obtain authorization before publishing branches, tags, pull requests, or the GitHub release.
 
 When a downstream Product Owner requests adoption, review the release, update the project's submodule pin, and verify the workflow before removing superseded overrides. Review and refresh installed Codex skill adapters explicitly when they need changes. Updating the submodule does not refresh the copied adapters.

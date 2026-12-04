@@ -1,12 +1,11 @@
 # Project-owned RUP Strikes Back patch
 
-Create `RUPStrikesBack.patch/` in the root of your project, alongside the
-`RUPStrikesBack/` submodule, when you have local method changes to try or
-keep. Record adopted rules in `RUPStrikesBack.patch/RUP_patch.md`. Describe
-which shared rule each change refines and where the change applies. Record
-your durable writing and presentation choices in
-`RUPStrikesBack.patch/USER_PREFERENCES.md`. Existing projects can keep their
-root `RUP_patch.md` entry point.
+Keep adopted local rules in the root `RUP_patch.md` and durable writing and
+presentation choices in the root `USER_PREFERENCES.md`. Describe which shared
+rule each refinement changes and where it applies. Use the
+[upgrade guide](../UPGRADE.md) to integrate policy and preferences from an
+older project-owned `RUPStrikesBack.patch/` directory when you explicitly
+request cleanup. A normal upgrade preserves the directory.
 
 To propose an improvement to the shared method, invoke `$rup-register-patch`
 from the project root and identify the files or sections to submit. You can
