@@ -430,13 +430,13 @@ General template for the file:
 
 Status: Progress
 
-Design details for <Backlog Item A>
+How the delivered components realize the accepted design for <Backlog Item A>
 
 ## <Backlog Item B>
 
 Status: Progress
 
-Design details for <Backlog Item B>
+How the delivered components realize the accepted design for <Backlog Item B>
 ```
 
 ## Management Skills
@@ -527,6 +527,10 @@ another-command
 ### Implementation Documentation Requirements
 
 All implementation documentation in `progress/sprint_${no}/sprint_${no}_implementation.md` MUST include:
+
+For each code-bearing item, use the implementation summary and code-artifact entries to identify the technologies, modules and entry points that realize the accepted design. Explain their responsibilities and dependencies. For significant configuration and interfaces, give the actual names, types, defaults, outputs and consumers as applicable. Include version constraints where they affect compatibility or reproduction.
+
+Trace one representative input through the changed components to its result. Explain a consequential failure or edge case, who owns resulting state or cleanup when applicable, and what the linked sprint evidence establishes. Record significant departures from the accepted design. Scale the detail to the item. A small fix can cover this in a paragraph with source and test links.
 
 **User Documentation Section:**
 

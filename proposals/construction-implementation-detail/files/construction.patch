@@ -1,0 +1,58 @@
+--- a/rules/generic/GENERAL_RULES.md
++++ b/rules/generic/GENERAL_RULES.md
+@@ -430,13 +430,13 @@
+
+ Status: Progress
+
+-Design details for <Backlog Item A>
++How the delivered components realize the accepted design for <Backlog Item A>
+
+ ## <Backlog Item B>
+
+ Status: Progress
+
+-Design details for <Backlog Item B>
++How the delivered components realize the accepted design for <Backlog Item B>
+ ```
+
+ ## Management Skills
+@@ -527,6 +527,10 @@
+ ### Implementation Documentation Requirements
+
+ All implementation documentation in `progress/sprint_${no}/sprint_${no}_implementation.md` MUST include:
++
++For each code-bearing item, use the implementation summary and code-artifact entries to identify the technologies, modules and entry points that realize the accepted design. Explain their responsibilities and dependencies. For significant configuration and interfaces, give the actual names, types, defaults, outputs and consumers as applicable. Include version constraints where they affect compatibility or reproduction.
++
++Trace one representative input through the changed components to its result. Explain a consequential failure or edge case, who owns resulting state or cleanup when applicable, and what the linked sprint evidence establishes. Record significant departures from the accepted design. Scale the detail to the item. A small fix can cover this in a paragraph with source and test links.
+
+ **User Documentation Section:**
+
+--- a/.claude/commands/agents/agent-constructor.md
++++ b/.claude/commands/agents/agent-constructor.md
+@@ -276,7 +276,7 @@
+
+ ### Implementation Summary
+
+-[What was implemented and how]
++[Follow the implementation documentation requirements in rules/generic/GENERAL_RULES.md. Name the technologies and implementing modules. Trace a representative input through their interfaces. For example, when a switch selects a backend, give the switch name and default, the module that reads it, and how the caller handles an unavailable backend.]
+
+ ### Main Features
+
+@@ -285,7 +285,7 @@
+
+ ### Design Compliance
+
+-[Confirmation that implementation follows approved design]
++[Map the accepted design to the delivered components. Explain any deviation and link its decision record.]
+
+ ### Code Artifacts
+
+@@ -392,7 +392,7 @@
+ ### Step 7: Verify Documentation Checklists
+
+ **Implementation Documentation Checklist:**
+-- [x] Implementation details recorded for each Backlog Item
++- [ ] For each code-bearing item, check module paths, entry points and significant configuration against the source. Follow the described path across component boundaries and verify that the linked evidence supports the claimed outcome.
+ - [x] Summary of implementation status and features
+ - [x] Table of code artifacts with status
+ - [x] User-facing documentation included

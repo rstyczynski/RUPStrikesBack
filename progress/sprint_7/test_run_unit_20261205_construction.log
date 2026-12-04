@@ -1,0 +1,26 @@
+test_active_turn_during_automatic_retry_recovers (test_sprint_finalize.SprintFinalizeTest.test_active_turn_during_automatic_retry_recovers) ... ok
+test_active_turn_recovers_automatically_in_same_chat (test_sprint_finalize.SprintFinalizeTest.test_active_turn_recovers_automatically_in_same_chat) ... ok
+test_active_turn_without_saved_state_never_creates_replacement (test_sprint_finalize.SprintFinalizeTest.test_active_turn_without_saved_state_never_creates_replacement) ... ok
+test_busy_broker_preserves_previous_resume_pointer (test_sprint_finalize.SprintFinalizeTest.test_busy_broker_preserves_previous_resume_pointer) ... ok
+test_checkout_mismatch_refuses_saved_state (test_sprint_finalize.SprintFinalizeTest.test_checkout_mismatch_refuses_saved_state) ... ok
+test_continue_after_interruption_preserves_thread_prompt_and_logs (test_sprint_finalize.SprintFinalizeTest.test_continue_after_interruption_preserves_thread_prompt_and_logs) ... ok
+test_custom_timeout_is_forwarded_to_resumed_attempts (test_sprint_finalize.SprintFinalizeTest.test_custom_timeout_is_forwarded_to_resumed_attempts) ... ok
+test_explicit_interruption_is_once_only_and_not_repeated_automatically (test_sprint_finalize.SprintFinalizeTest.test_explicit_interruption_is_once_only_and_not_repeated_automatically) ... ok
+test_help_and_invalid_arguments_never_launch (test_sprint_finalize.SprintFinalizeTest.test_help_and_invalid_arguments_never_launch) ... ok
+test_incomplete_unmarked_and_failed_process_exhaust_retries (test_sprint_finalize.SprintFinalizeTest.test_incomplete_unmarked_and_failed_process_exhaust_retries) ... ok
+test_interruption_is_not_retried (test_sprint_finalize.SprintFinalizeTest.test_interruption_is_not_retried) ... ok
+test_invalid_timeout_is_rejected_before_starting_codex (test_sprint_finalize.SprintFinalizeTest.test_invalid_timeout_is_rejected_before_starting_codex) ... ok
+test_managed_and_unclear_modes_never_start_or_resume_codex (test_sprint_finalize.SprintFinalizeTest.test_managed_and_unclear_modes_never_start_or_resume_codex) ... ok
+test_mode_change_blocks_automatic_retry (test_sprint_finalize.SprintFinalizeTest.test_mode_change_blocks_automatic_retry) ... ok
+test_operator_action_stops_without_retrying (test_sprint_finalize.SprintFinalizeTest.test_operator_action_stops_without_retrying) ... ok
+test_persistent_active_turn_stops_after_one_recovery (test_sprint_finalize.SprintFinalizeTest.test_persistent_active_turn_stops_after_one_recovery) ... ok
+test_planned_yolo_launch_authorizes_activation_and_execution (test_sprint_finalize.SprintFinalizeTest.test_planned_yolo_launch_authorizes_activation_and_execution) ... ok
+test_retry_resumes_checkout_and_preserves_literal_instructions (test_sprint_finalize.SprintFinalizeTest.test_retry_resumes_checkout_and_preserves_literal_instructions) ... ok
+test_transient_failure_and_assistant_diagnostic_text_still_retry (test_sprint_finalize.SprintFinalizeTest.test_transient_failure_and_assistant_diagnostic_text_still_retry) ... ok
+test_unavailable_chat_during_automatic_retry_stops (test_sprint_finalize.SprintFinalizeTest.test_unavailable_chat_during_automatic_retry_stops) ... ok
+test_unavailable_saved_chat_stops_and_preserves_recovery_state (test_sprint_finalize.SprintFinalizeTest.test_unavailable_saved_chat_stops_and_preserves_recovery_state) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 27.858s
+
+OK
