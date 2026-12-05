@@ -50,6 +50,9 @@ if mode in ("transient", "missing_stdout", "active_stdout") and not previous:
 state = Path(args[args.index("--state") + 1])
 if not state.exists():
     state.write_text("saved state")
+if mode == "elapsed":
+    import time
+    time.sleep(int(args[args.index("--timeout") + 1]))
 if mode == "signal":
     import signal
     os.kill(os.getppid(), signal.SIGINT)
@@ -319,6 +322,55 @@ class SprintFinalizeTest(unittest.TestCase):
                                         "--continue", str(run), "--timeout", "85000")
         resume_line = next(line for line in stopped.stderr.splitlines() if line.startswith("Resume with:"))
         self.assertTrue(resume_line.endswith(" --timeout 85000"), resume_line)
+
+    def test_yolo_profile_and_plan_limit_are_shown(self):
+        self.plan.write_text(self.plan.read_text().replace(
+            "Mode: YOLO", "Mode: YOLO\nSpeed: DETAILED\nTime limit: 90", 1))
+        result, calls = self.run_launcher("retry", "--sprint", "E.18", "--timeout", "60")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Speed: DETAILED | Time limit: 90", result.stderr)
+        deadlines = []
+        for call in calls:
+            args = call["args"]
+            self.assertEqual(args[args.index("--timeout") + 1], "60")
+            prompt = args[args.index("--prompt") + 1]
+            self.assertIn("Sprint invocation time limit: 90 seconds.", prompt)
+            deadlines.append(next(line for line in prompt.splitlines()
+                                  if line.startswith("Deadline: Unix epoch ")))
+        self.assertEqual(len(deadlines), 2)
+        self.assertEqual(deadlines[0], deadlines[1])
+
+    def test_cli_time_limit_overrides_plan_and_is_reported_for_resume(self):
+        self.plan.write_text(self.plan.read_text().replace(
+            "Mode: YOLO", "Mode: YOLO\nTime limit: 90", 1))
+        result, calls = self.run_launcher("retry", "--sprint", "E.18", "--time-limit", "30")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Speed: NORMAL | Time limit: 30", result.stderr)
+        self.assertIn(" --time-limit 30\n", result.stderr)
+        for call in calls:
+            args = call["args"]
+            self.assertLessEqual(int(args[args.index("--timeout") + 1]), 30)
+
+    def test_elapsed_limit_stops_retries_with_saved_state(self):
+        result, calls = self.run_launcher("elapsed", "--sprint", "E.18", "--time-limit", "2")
+        self.assertEqual(result.returncode, 124, result.stderr)
+        self.assertEqual(len(calls), 1)
+        self.assertIn("reached its elapsed time limit", result.stderr)
+        self.assertIn("thread.json", self.saved_files)
+
+    def test_invalid_profile_or_time_limit_does_not_launch(self):
+        original = self.plan.read_text()
+        for field in ("Speed: TURBO", "Speed: NORMAL\nSpeed: FAST",
+                      "Time limit: 0", "Time limit: 90000", "Time limit: 1.5"):
+            with self.subTest(field=field):
+                self.plan.write_text(original.replace("Mode: YOLO", f"Mode: YOLO\n{field}", 1))
+                result, calls = self.run_launcher("retry", "--sprint", "E.18")
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(calls, [])
+        self.plan.write_text(original)
+        result, calls = self.run_launcher("retry", "--sprint", "E.18", "--time-limit", "0")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(calls, [])
 
     def test_invalid_timeout_is_rejected_before_starting_codex(self):
         for timeout_args in ((), ("0",), ("86401",), ("-1",), ("1.5",), ("99999999999999999999",)):

@@ -29,6 +29,8 @@ Backlog Items:
 |-------|----------|--------|-------------|
 | Status | Yes | `Planned`, `Progress`, `Done` | Current state of the sprint |
 | Mode | Yes | `managed`, `YOLO` | `managed` = full RUP gates; `YOLO` = autonomous, minimal ceremony |
+| Speed | Yes for new YOLO sprints | `FAST`, `NORMAL`, `DETAILED` | YOLO execution profile |
+| Time limit | Optional, YOLO only | 1–86400 whole seconds or `none` | Elapsed limit per invocation |
 | Test | Yes | Comma-separated list | Which test levels to run for new code |
 | Regression | Yes | Comma-separated list | Which existing tests to re-run after new-code gates pass |
 
@@ -41,7 +43,7 @@ Backlog Items:
 | `integration` | Integration tests in `tests/integration/`. End-to-end scenarios. |
 | `none` | No new tests. For documentation-only or review-only sprints. |
 
-**Defaults if omitted:** `Test: unit, integration`
+See the profile defaults below.
 
 ### Regression Parameter Values
 
@@ -50,9 +52,32 @@ Backlog Items:
 | `smoke` | Re-run smoke tests only. Fastest regression. |
 | `unit` | Re-run all unit tests (old + new). Good balance. |
 | `integration` | Re-run all integration tests. Slowest but most thorough. |
-| `none` | Skip regression. Only for experimental/throwaway sprints. |
+| `none` | Skip regression. Required for new FAST and NORMAL YOLO sprints. |
 
-**Defaults if omitted:** `Regression: unit, integration`
+### YOLO Speed and Time Limit
+
+| Mode and speed | Documentation | Default Test | Default Regression |
+|----------------|---------------|--------------|--------------------|
+| Managed | Standard | `unit, integration` | `unit, integration` |
+| YOLO FAST | Brief bullets and essential evidence | `unit` | `none` |
+| YOLO NORMAL | Standard | `unit` | `none` |
+| YOLO DETAILED | Comprehensive | `unit, integration` | `unit, integration` |
+
+Always write Speed for a new YOLO sprint. If no speed was selected, write
+`Speed: NORMAL`. For existing entries, an absent Speed resolves to NORMAL.
+
+For new FAST and NORMAL code sprints use `Test: unit` or
+`Test: unit, integration` when needed, and `Regression: none`.
+Select DETAILED when regression is required. For non-code work use the
+adopted iteration profile. Keep the explicit Test and Regression commitments
+of existing sprints when reading or resuming them. A speed change alone does
+not change accepted coverage.
+
+`Time limit: none` is the default at every speed. A finite setting budgets
+elapsed execution time for one invocation, including retries. The launcher
+accepts `--time-limit SECONDS` to override the plan value for that invocation.
+A deliberate resume starts a fresh budget from the latest checkpoint. See the
+[manager deadline procedure](../../.claude/commands/rup-manager.md#yolo-speed-and-time-budget).
 
 ### Optional: Regression Scope
 
@@ -105,8 +130,9 @@ Planned → Progress → Done
 
 Status: Planned
 Mode: YOLO
+Speed: NORMAL
 Test: unit
-Regression: unit
+Regression: none
 
 Backlog Items:
 
@@ -148,8 +174,9 @@ Backlog Items:
 
 Status: Planned
 Mode: YOLO
+Speed: NORMAL
 Test: none
-Regression: smoke
+Regression: none
 
 Backlog Items:
 
@@ -158,7 +185,7 @@ Backlog Items:
 
 **Why it's good:**
 - `Test: none` is appropriate — no code changes
-- `Regression: smoke` provides quick sanity check
+- `Regression: none` follows the NORMAL profile
 - YOLO mode for documentation work
 
 ### Bad Example — Missing Test and Regression

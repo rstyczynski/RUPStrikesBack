@@ -37,7 +37,7 @@ Use these commands to manage your project lifecycle:
 /backlog list [--status <status>] # List items (filtered)
 /backlog prioritize               # Reorder items
 
-/sprint create [<N>]              # Create new sprint
+/sprint create [<N>] [--mode YOLO] [--speed NORMAL] [--time-limit none]
 /sprint start [<N>]               # Start sprint (Planned → Progress)
 /sprint status [<N>]              # Show sprint status
 /sprint close [<N>]               # Close sprint after gates pass

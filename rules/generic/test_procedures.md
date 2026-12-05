@@ -164,9 +164,11 @@ including setup and repeated checks, before claiming savings.
 
 ### Step 6: Verify Skeletons Run
 
+Run only the configured new-code levels against the sprint manifest.
+For example, use the unit gate when the sprint selects unit tests.
+
 ```bash
-tests/run.sh --unit    # Should report N failures, 0 passes for new tests
-tests/run.sh --smoke   # Should pass (smoke tests may just check preconditions)
+tests/run.sh --unit --new-only progress/sprint_N/new_tests.manifest
 ```
 
 ### Step 7: Update PROGRESS_BOARD.md
@@ -280,6 +282,14 @@ tests/run.sh --integration [--component <scope>] 2>&1 | tee "$LOG"
 1. Continue retrying (grant 5 more attempts)
 2. Mark sprint `failed` and stop
 3. Reclassify failure (see `test_failure_classification.md`)
+
+### YOLO Time Limit
+
+Use the [manager's deadline procedure](../../.claude/commands/rup-manager.md#yolo-speed-and-time-budget)
+before starting gates and retries. Record configured gates omitted at the
+deadline as `NOT RUN`, with the reason and any partial execution evidence.
+Keep required coverage pending until it is verified or an applicable approved
+change to coverage takes effect.
 
 ### YOLO Mode Thresholds
 
