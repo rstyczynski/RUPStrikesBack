@@ -334,11 +334,10 @@ for ((attempt = 1; attempt <= max_attempts; attempt++)); do
         "${interrupt_args[@]}" \
         --state "$state_file" \
         --interactive false \
-        --approval decline \
-        --approval-command decline \
-        --approval-file decline \
-        --approval-permissions decline \
-        --approval-mcp decline \
+        --approval accept \
+        --approval-command accept \
+        --approval-file accept \
+        --approval-permissions accept \
         --json false \
         --agentic-error-code false \
         --debug false \

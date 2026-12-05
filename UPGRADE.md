@@ -1,22 +1,26 @@
-# Upgrade an existing project to RUP Strikes Back 2.6.0
+# Upgrade an existing project to RUP Strikes Back 2.6.1
 
 Run this prompt in Codex from the downstream project root. It works before the
-project has the latest `rup-upgrade` skill. Use the published `2.6.0` tag
-from `rstyczynski/RUPStrikesBack`. The methodology branch is `release/2.6.0`.
+project has the latest `rup-upgrade` skill. Use the published `2.6.1` tag
+from `rstyczynski/RUPStrikesBack`. The methodology branch is `release/2.6.1`.
 
 Bootstrap and skill sources now live under `bootstrap/`. The method's
 `rules/generic/codex_adoption.md` carries the shared iteration rules. Your
 local policy can continue to refine them. The published tag pins the method
 revision. The [upgrade skill](bootstrap/project/.agents/skills/rup-upgrade/SKILL.md)
-details both paths. See the [release notes](proposals/releases/2.6.0.md).
+details both paths. See the [release notes](proposals/releases/2.6.1.md).
+
+If the project has its own sprint launcher, compare its approval flags with
+the 2.6.1 [shared launcher](docs/codex-sprint-runner.md) before switching
+entry points. Reconcile any project-specific approval choices with the owner.
 
 ```text
 I am the downstream Product Owner. Upgrade this project to the published
-RUP Strikes Back 2.6.0 release. Keep the work local and show me the diff.
+RUP Strikes Back 2.6.1 release. Keep the work local and show me the diff.
 
 Read this project's AGENTS.md and applicable local RUP policy. Inspect its
 RUPStrikesBack gitlink, checked-out submodule, and installed .agents/skills/.
-Verify refs/tags/2.6.0 in https://github.com/rstyczynski/RUPStrikesBack.git
+Verify refs/tags/2.6.1 in https://github.com/rstyczynski/RUPStrikesBack.git
 and resolve it to an exact commit. Read UPGRADE.md and
 bootstrap/project/.agents/skills/rup-upgrade/SKILL.md at that commit
 without advancing this project's pin. If the tag is unavailable, report it.
@@ -25,7 +29,7 @@ Use the upgrade skill to review the pin, installed adapters and targeted
 AGENTS.md routing together. Match the baseline of any copied adapter to the
 actual source revision. In 2.2.0 and 2.3.0, stock adapter sources are under
 RUPStrikesBack.patch/bootstrap/.agents/skills/ at their published tags.
-For 2.4.0 through 2.6.0 use bootstrap/project/.agents/skills/. Preview and
+For 2.4.0 through 2.6.1 use bootstrap/project/.agents/skills/. Preview and
 resolve any material conflict before changing the pin.
 
 Preserve my local policy, preferences, bootstrap copies, backlog, plan,
