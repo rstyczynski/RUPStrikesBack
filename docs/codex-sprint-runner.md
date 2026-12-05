@@ -26,6 +26,18 @@ launcher settings. MCP approval follows the CLI configuration and its global
 approval fallback. Project and environment requirements for external actions
 and live reviews still apply.
 
+The launcher displays the effective YOLO Speed and Time limit before starting.
+New FAST and NORMAL sprints default to unit tests and no regression. Select
+DETAILED when regression is needed. See the [sprint configuration rules](../rules/generic/sprint_definition.md#yolo-speed-and-time-limit).
+
+Set `Time limit: SECONDS` in the YOLO sprint or pass `--time-limit SECONDS`
+to override it for one invocation. The range is 1–86,400 seconds. With
+neither setting, the sprint has no elapsed limit. The launcher passes the
+deadline to the manager, caps each broker turn by the time remaining, and
+stops on expiry with status 124. Resume explicitly to start a fresh budget.
+The manager checkpoints required validation that could not fit. Cleanup or a
+job already supervised independently may continue after the deadline.
+
 Each invocation makes up to ten attempts. Set `--timeout SECONDS` to use a
 turn timeout from 1 to 86,400 seconds per attempt. It defaults to 86,400
 seconds (24 hours), the broker maximum. Pass the flag with `--continue` to

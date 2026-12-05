@@ -11,11 +11,13 @@ interrupt_pending=false
 # The Codex broker rejects turn timeouts above 24 hours.
 readonly broker_max_timeout_seconds=86400
 broker_timeout_seconds=$broker_max_timeout_seconds
+SECONDS=0
+requested_time_limit=""
 
 usage() {
     cat <<'USAGE'
 Usage: sprint-finalize.sh --sprint ID [--project-dir DIR] [--continue [RUN_DIR]]
-                         [--interrupt-pending] [--timeout SECONDS]
+                         [--interrupt-pending] [--timeout SECONDS] [--time-limit SECONDS]
                          [--extra-prompt TEXT]
 
   --sprint ID          YOLO sprint to start or complete (required).
@@ -27,10 +29,16 @@ Usage: sprint-finalize.sh --sprint ID [--project-dir DIR] [--continue [RUN_DIR]]
   --interrupt-pending With --continue, interrupt the saved chat's active turn
                       before the first attempt (explicit recovery after Ctrl-C).
   --timeout SECONDS    Turn timeout per attempt (1–86400, default 86400).
+  --time-limit SECONDS Total elapsed limit, including retries (1–86400).
+                      Overrides the sprint's Time limit. Default: none.
   --extra-prompt TEXT  Additional instructions for this sprint; may be repeated.
   -h, --help          Show this help.
 
 USAGE
+}
+
+valid_seconds() {
+    [[ "$1" =~ ^[0-9]{1,5}$ ]] && (( 10#$1 >= 1 && 10#$1 <= broker_max_timeout_seconds ))
 }
 
 while [ "$#" -gt 0 ]; do
@@ -47,7 +55,7 @@ while [ "$#" -gt 0 ]; do
                 shift
             fi
             ;;
-        --sprint|--project-dir|--timeout|--extra-prompt)
+        --sprint|--project-dir|--timeout|--time-limit|--extra-prompt)
             if [ "$#" -lt 2 ] || [ -z "$2" ]; then
                 printf 'Option %s requires a nonempty value.\n' "$1" >&2
                 exit 2
@@ -55,13 +63,17 @@ while [ "$#" -gt 0 ]; do
             case "$1" in
                 --sprint) sprint="$2" ;;
                 --project-dir) project_dir="$2" ;;
-                --timeout)
-                    if [[ ! "$2" =~ ^[0-9]{1,5}$ ]] || (( 10#$2 < 1 || 10#$2 > broker_max_timeout_seconds )); then
-                        printf 'Option --timeout requires a whole number of seconds from 1 to %s.\n' \
-                            "$broker_max_timeout_seconds" >&2
+                --timeout|--time-limit)
+                    if ! valid_seconds "$2"; then
+                        printf 'Option %s requires a whole number of seconds from 1 to %s.\n' \
+                            "$1" "$broker_max_timeout_seconds" >&2
                         exit 2
                     fi
-                    broker_timeout_seconds=$((10#$2))
+                    if [ "$1" = --timeout ]; then
+                        broker_timeout_seconds=$((10#$2))
+                    else
+                        requested_time_limit=$((10#$2))
+                    fi
                     ;;
                 --extra-prompt)
                     if [ -n "$extra_prompt" ]; then
@@ -122,8 +134,8 @@ fi
 require_yolo() {
     # Read the selected sprint's metadata, ignoring fenced examples and
     # comparing its ID literally (phase-based IDs contain dots).
-    local mode
-    mode=$(awk -v sprint="$sprint" -v plan="$plan_file" '
+    local metadata mode plan_speed plan_limit
+    metadata=$(awk -v sprint="$sprint" -v plan="$plan_file" '
         { sub(/\r$/, "") }
         /^[ ]?[ ]?[ ]?(```|~~~)/ {
             line = $0
@@ -158,16 +170,50 @@ require_yolo() {
             sub(/[[:blank:]]*$/, "")
             mode = tolower($0)
         }
+        selected && /^[[:blank:]]*(Speed|Time limit)[[:blank:]]*:/ {
+            key = $0
+            sub(/:.*/, "", key)
+            gsub(/^[[:blank:]]+|[[:blank:]]+$/, "", key)
+            sub(/^[^:]*:[[:blank:]]*/, "")
+            sub(/[[:blank:]]*$/, "")
+            count_fields[key]++
+            fields[key] = $0
+        }
         END {
             if (!matches) print "missing"
             else if (matches != 1 || modes > 1) print "ambiguous"
             else if (!modes || mode == "managed") print "managed"
-            else if (mode == "yolo") print "yolo"
+            else if (mode == "yolo") {
+                speed = toupper(fields["Speed"])
+                limit = tolower(fields["Time limit"])
+                if (!count_fields["Speed"]) speed = "NORMAL"
+                if (!count_fields["Time limit"]) limit = "none"
+                if (count_fields["Speed"] > 1 || count_fields["Time limit"] > 1 ||
+                    speed !~ /^(FAST|NORMAL|DETAILED)$/ || limit !~ /^(none|[0-9]+)$/)
+                    print "invalid-profile"
+                else print "yolo", speed, limit
+            }
             else print "invalid"
         }
     ' "$plan_file") || return 2
+    read -r mode plan_speed plan_limit <<< "$metadata"
     case "$mode" in
-        yolo) return 0 ;;
+        yolo)
+            if [ "$plan_limit" != none ]; then
+                if ! valid_seconds "$plan_limit"; then
+                    printf 'Sprint %s Time limit must be none or whole seconds from 1 to %s.\n' \
+                        "$sprint" "$broker_max_timeout_seconds" >&2
+                    return 2
+                fi
+                plan_limit=$((10#$plan_limit))
+            fi
+            yolo_speed=$plan_speed
+            time_limit=${requested_time_limit:-$plan_limit}
+            return 0
+            ;;
+        invalid-profile)
+            printf 'Sprint %s has invalid or duplicate Speed or Time limit in %s.\n' "$sprint" "$plan_file" >&2
+            ;;
         managed)
             printf 'Sprint %s is managed in %s. sprint-finalize only runs YOLO sprints. Use the managed workflow.\n' \
                 "$sprint" "$plan_file" >&2
@@ -184,6 +230,13 @@ require_yolo() {
 }
 
 require_yolo || exit $?
+readonly invocation_time_limit=$time_limit
+printf 'Sprint %s | YOLO | Speed: %s | Time limit: %s\n' "$sprint" "$yolo_speed" "$invocation_time_limit" >&2
+deadline=""
+if [ "$invocation_time_limit" != none ]; then
+    now=$(date +%s) || exit 1
+    deadline=$((now + invocation_time_limit - SECONDS))
+fi
 
 # Only a run-directory pointer is stored here; chat state stays with its logs.
 resume_dir="$project_root/.codex-cli/sprint-finalize"
@@ -292,6 +345,9 @@ print_resume() {
         if [ "$broker_timeout_seconds" -ne "$broker_max_timeout_seconds" ]; then
             printf ' --timeout %s' "$broker_timeout_seconds"
         fi
+        if [ -n "$requested_time_limit" ]; then
+            printf ' --time-limit %s' "$requested_time_limit"
+        fi
         printf '\n'
     } >&2
 }
@@ -307,6 +363,12 @@ trap 'on_interrupt 143' TERM
 printf 'Logs: %s\n' "$log_dir" >&2
 print_resume
 
+stop_at_time_limit() {
+    printf '\nSprint %s reached its elapsed time limit. Logs: %s\n' "$sprint" "$log_dir" >&2
+    print_resume
+    exit 124
+}
+
 for ((attempt = 1; attempt <= max_attempts; attempt++)); do
     if [ "$attempt" -gt 1 ]; then
         require_yolo || exit $?
@@ -315,6 +377,20 @@ for ((attempt = 1; attempt <= max_attempts; attempt++)); do
     diagnostic_file="$log_dir/attempt-$attempt-stderr.txt"
     diagnostic_pipe="$log_dir/attempt-$attempt-stderr.pipe"
     answer_file="$log_dir/attempt-$attempt-last-answer.txt"
+
+    attempt_timeout=$broker_timeout_seconds
+    attempt_prompt=$next_prompt
+    if [ -n "$deadline" ]; then
+        remaining=$((invocation_time_limit - SECONDS))
+        if [ "$remaining" -le 0 ]; then stop_at_time_limit; fi
+        if [ "$remaining" -lt "$attempt_timeout" ]; then attempt_timeout=$remaining; fi
+        attempt_prompt+="
+
+Sprint invocation time limit: $invocation_time_limit seconds.
+Deadline: Unix epoch $deadline. This deadline applies across retries.
+Apply the manager time-budget procedure. Reserve time for cleanup and a
+checkpoint, and report unfinished required gates with their evidence."
+    fi
 
     printf '\nAttempt %s/%s\n\n' "$attempt" "$max_attempts" >&2
 
@@ -343,8 +419,8 @@ for ((attempt = 1; attempt <= max_attempts; attempt++)); do
         --debug false \
         --interim true \
         --progress true \
-        --timeout "$broker_timeout_seconds" \
-        --prompt "$next_prompt" 2> "$diagnostic_pipe" |
+        --timeout "$attempt_timeout" \
+        --prompt "$attempt_prompt" 2> "$diagnostic_pipe" |
         tee "$output_file"
     then
         statuses=("${PIPESTATUS[@]}")
@@ -468,6 +544,10 @@ for ((attempt = 1; attempt <= max_attempts; attempt++)); do
             exit "$rc"
             ;;
     esac
+
+    if [ -n "$deadline" ] && [ "$SECONDS" -ge "$invocation_time_limit" ]; then
+        stop_at_time_limit
+    fi
 
     if [ "$attempt" -ge "$max_attempts" ]; then
         break

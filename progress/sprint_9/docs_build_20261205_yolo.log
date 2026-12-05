@@ -1,0 +1,3 @@
+PASS: Published README formats match the candidate AsciiDoc and its generated outputs.
+PASS: git diff --check
+PASS: No retired profile or blanket YOLO time limit in active method entry points.

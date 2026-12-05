@@ -91,8 +91,8 @@ Sprints require explicit test parameters:
 
 | Parameter | Values | Default |
 |-----------|--------|---------|
-| `Test:` | `smoke`, `unit`, `integration`, `none` | `unit, integration` |
-| `Regression:` | `smoke`, `unit`, `integration`, `none` | `unit, integration` |
+| `Test:` | `smoke`, `unit`, `integration`, `none` | By mode and speed |
+| `Regression:` | `smoke`, `unit`, `integration`, `none` | By mode and speed |
 | `Regression scope:` | component name | (full suite) |
 
 Related rule files:
@@ -171,15 +171,10 @@ If no Mode field or `Mode: managed` → Interactive mode (default)
 
 ### YOLO Mode Speed Rules
 
-When in YOLO mode, optimize for speed as directed in Sprint label `Speed`.
-
-**Speed Levels:**
-
-- `FAST`: minimal docs (bullets only)
-- `NORMAL`: standard docs
-- `DETAILED`: comprehensive docs
-
-Regular speed is `NORMAL`, and is applied when no label is detected.
+Use the [sprint definition](sprint_definition.md#yolo-speed-and-time-limit)
+for the FAST, NORMAL, and DETAILED profiles, test defaults, and the optional
+time limit. Apply the selected documentation depth while retaining required
+design, decisions, and test evidence.
 
 ## Progress Tracking
 

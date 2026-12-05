@@ -111,8 +111,9 @@ Read the active Sprint section in PLAN.md:
 
 Status: Progress
 Mode: YOLO
-Test: unit, integration
-Regression: unit
+Speed: NORMAL
+Test: unit
+Regression: none
 
 Backlog Items:
 * GH-27. Feature implementation
@@ -120,8 +121,8 @@ Backlog Items:
 
 **Required fields:**
 - `Mode:` — `YOLO` or `managed` (default: managed)
-- `Test:` — `smoke`, `unit`, `integration`, `none` (default: unit, integration)
-- `Regression:` — `smoke`, `unit`, `integration`, `none` (default: unit, integration)
+- `Test:` — `smoke`, `unit`, `integration`, `none` (defaults by mode and speed)
+- `Regression:` — `smoke`, `unit`, `integration`, `none` (defaults by mode and speed)
 
 See `rules/generic/sprint_definition.md` for full specification.
 

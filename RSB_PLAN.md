@@ -117,3 +117,16 @@ Review selection and upgrade evidence for the approved
 Backlog Items:
 
 * RSB-20. Group regression checks by approved coverage
+
+## RSB Sprint 9 - YOLO speed and time limit
+
+Status: Planned
+Mode: managed
+Test: unit
+Regression: unit
+
+Validate the [approved 2.7.0 scope](proposals/releases/2.7.0.md).
+
+Backlog Items:
+
+* RSB-26. Configure YOLO speed and elapsed time

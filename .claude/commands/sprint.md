@@ -5,7 +5,8 @@ Manage sprints in `PLAN.md`.
 ## Usage
 
 ```
-/sprint create [<N>] [--title <title>] [--items <ID1,ID2,...>]
+/sprint create [<N>] [--title <title>] [--items <ID1,ID2,...>] [--mode <managed|YOLO>]
+                     [--speed <FAST|NORMAL|DETAILED>] [--time-limit <seconds|none>]
 /sprint status [<N>]
 /sprint close [<N>]
 /sprint start [<N>]
@@ -20,13 +21,15 @@ Create a new sprint entry in `PLAN.md`.
 **Steps:**
 1. Read `PLAN.md` to find the next sprint ID under the adopted convention (or use the provided ID).
 2. Read `BACKLOG.md` to validate item IDs
-3. Ask user for:
-   - Title (short description of sprint goal)
-   - Mode: `managed` or `YOLO`
-   - Test levels: `smoke`, `unit`, `integration`, or `none`
-   - Regression levels: `smoke`, `unit`, `integration`, or `none`
-   - Backlog items to include (if not provided via --items)
-4. Validate all required fields present
+3. Resolve title, mode, backlog items and any requested test settings.
+   Ask for missing selections when interactive. For automated configuration,
+   use the applicable defaults without an extra confirmation. In interactive
+   managed mode, ask for new-code and regression levels if unspecified.
+4. For YOLO, show Speed and Time limit as available options and report the
+   effective Speed, Time limit, Test, and Regression. Always write `Speed:`
+   when creating a YOLO sprint or changing a sprint's mode to YOLO,
+   including when NORMAL was defaulted. Validate
+   coverage and time limit against the sprint definition.
 5. Append sprint to `PLAN.md`
 6. Update `PROGRESS_BOARD.md` — add items with status "Planned"
 
@@ -37,7 +40,7 @@ Show sprint status.
 **Steps:**
 1. Read `PLAN.md`
 2. If N provided, show that sprint; otherwise show active sprint (Status: Progress)
-3. Display: status, mode, test/regression requirements, items, progress from PROGRESS_BOARD.md
+3. Display status, mode, effective YOLO speed and time limit, test and regression requirements, items, and progress from PROGRESS_BOARD.md
 
 ### start
 
@@ -75,6 +78,8 @@ See `rules/generic/sprint_definition.md` for full specification.
 
 Status: Planned | Progress | Done
 Mode: managed | YOLO
+Speed: <FAST | NORMAL | DETAILED, YOLO only>
+Time limit: <seconds | none, optional for YOLO>
 Test: <smoke | unit | integration | none>
 Regression: <smoke | unit | integration | none>
 
@@ -91,8 +96,10 @@ Backlog Items:
 |-------|--------|---------|
 | Status | `Planned`, `Progress`, `Done` | `Planned` |
 | Mode | `managed`, `YOLO` | `managed` |
-| Test | `smoke`, `unit`, `integration`, `none` | `unit, integration` |
-| Regression | `smoke`, `unit`, `integration`, `none` | `unit, integration` |
+| Speed (new YOLO entries) | `FAST`, `NORMAL`, `DETAILED` | `NORMAL` |
+| Time limit (optional, YOLO) | 1–86400 seconds, `none` | `none` |
+| Test | `smoke`, `unit`, `integration`, `none` | By mode and speed |
+| Regression | `smoke`, `unit`, `integration`, `none` | By mode and speed |
 
 ## Validation
 
@@ -103,6 +110,7 @@ Before saving, verify:
 | Sprint N | Sequential, no gaps in the stock convention. Apply the project's documented phase-ID convention where adopted. |
 | Status | Valid value |
 | Mode | Valid value |
+| YOLO profile | Speed shown explicitly in new entries. Time limit and coverage valid for the profile. |
 | Test | Required, valid values |
 | Regression | Required, valid values |
 | Items exist | All IDs must exist in BACKLOG.md |

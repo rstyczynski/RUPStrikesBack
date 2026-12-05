@@ -188,3 +188,15 @@ launcher should pass the same interactive and approval flags as the source
 launcher. See the [proposal](proposals/sprint-finalize-apex-approvals/README.md).
 
 Test: Compare the flags against the source commit and capture the broker arguments in the existing launcher regression suite.
+
+## Version 2.7.0
+
+### RSB-26. Configure YOLO speed and elapsed time
+
+Make YOLO speed visible in new sprint configuration. Default to NORMAL
+with unit tests and reserve regression for DETAILED. Allow a per-invocation
+time limit with resumable interruption. See the
+[proposal](proposals/yolo-speed-and-time-limit/README.md).
+
+Test: Verify profile defaults, recorded coverage compatibility, deadline
+propagation, retry bounds, and resumable expiry.

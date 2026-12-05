@@ -20,7 +20,7 @@ Execute all five phases in sequence. Each phase reads and executes its specializ
 
 ---
 
-## Step 0: Detect Mode and Test Parameters (ONCE)
+## Step 0: Resolve Sprint Settings
 
 **Before starting any phases, determine execution parameters:**
 
@@ -31,8 +31,10 @@ Execute all five phases in sequence. Each phase reads and executes its specializ
 | Parameter | Values | Default |
 |-----------|--------|---------|
 | `Mode:` | `managed`, `YOLO` | `managed` |
-| `Test:` | `smoke`, `unit`, `integration`, `none` | `unit, integration` |
-| `Regression:` | `smoke`, `unit`, `integration`, `none` | `unit, integration` |
+| `Speed:` | `FAST`, `NORMAL`, `DETAILED` (YOLO only) | `NORMAL` |
+| `Time limit:` | 1–86400 whole seconds or `none` (YOLO only) | `none` |
+| `Test:` | `smoke`, `unit`, `integration`, `none` | By mode and speed |
+| `Regression:` | `smoke`, `unit`, `integration`, `none` | By mode and speed |
 | `Regression scope:` | component name | (full suite) |
 
 See `rules/generic/sprint_definition.md` for parameter details.
@@ -47,7 +49,7 @@ SPRINT [N] | MODE: [YOLO|managed] | Test: [values] | Regression: [values]
 
 If **YOLO Mode**:
 ```
-YOLO: All outputs self-approved, no waits, 10-min limit.
+YOLO | Speed: [FAST|NORMAL|DETAILED] | Time limit: [seconds|none]
 - Agents make reasonable assumptions
 - All decisions logged in implementation docs
 - Critical failures still stop execution
@@ -65,18 +67,28 @@ MANAGED: Human-supervised at each phase.
 
 ---
 
-## YOLO Mode Speed Directive
+## YOLO Speed and Time Budget
 
-**TIME LIMIT:** Complete all 5 phases in MAX 10 minutes.
+Use the [sprint definition](../../rules/generic/sprint_definition.md#yolo-speed-and-time-limit)
+to resolve the profile, documentation depth, and test defaults. Honor explicitly
+recorded test commitments on existing sprints, including regression.
 
-**Speed Rules:**
-- Write MINIMAL documentation (bullets, not paragraphs)
-- Reference previous Sprints instead of re-explaining
-- Skip verbose examples - write code instead
-- Design: Endpoint list + data structures ONLY
-- Tests: Test table + pass/fail results ONLY
-- Max 3 YOLO decisions per phase (3 lines each)
-- NO redundant text, NO over-explanation
+For a finite budget, establish one deadline at invocation. Reuse the
+launcher's deadline when supplied, including on retries. Check remaining
+time before each phase, gate, and retry. Reserve time for resource cleanup,
+evidence, and a resumable checkpoint. Bound waits and commands where the
+execution tool supports it. Avoid starting work whose safe completion or
+handoff cannot fit.
+
+Prioritize the sprint's essential deliverable and new-code unit tests.
+Trim optional documentation and checks first, then defer regression and
+long integration gates that cannot fit. Record each unexecuted gate as
+`NOT RUN` with its reason and preserve observed results and logs for
+interrupted gates. Follow any applicable project constraints on reducing
+coverage. Keep the sprint open when required work remains and resume from
+the checkpoint on a new invocation. Cleanup or an already admitted detached
+job may continue independently under its existing supervisor. Record its
+status and how to resume observation.
 
 ---
 
@@ -122,7 +134,7 @@ The design document `progress/sprint_N/sprint_N_design.md` **MUST** include a `#
 3. Append test skeletons to existing files in `tests/smoke/`, `tests/unit/`, `tests/integration/` (one file per component/domain, not per sprint)
 4. Register new tests in appropriate `tests/manifests/component_*.manifest`
 5. Write `progress/sprint_N/new_tests.manifest` (format: `suite:script[:function]`). If the design partitions checks across phases, record and validate the [exact selections](../../rules/generic/test_procedures.md#optional-audit-and-partition-validation-groups) before construction.
-6. Verify skeletons run and produce expected failures: `tests/run.sh --unit`
+6. Verify skeletons produce the expected failures using each configured new-code level and `--new-only progress/sprint_N/new_tests.manifest`.
 
 Update `PROGRESS_BOARD.md`: Backlog Items → `designed` → `test_specified`
 
@@ -296,6 +308,7 @@ Sprint: N | Mode: [YOLO|managed] | Status: [implemented|implemented_partially|fa
 
 ## Test Parameters
 
+- YOLO speed and time limit, when applicable: [values]
 - Test: [value]
 - Regression: [value]
 - Regression scope: [component or "full suite"]
