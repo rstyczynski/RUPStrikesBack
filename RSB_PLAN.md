@@ -102,6 +102,7 @@ Backlog Items:
 * RSB-22. Start and run YOLO sprints unattended
 * RSB-23. Configure the sprint finalizer timeout
 * RSB-24. Explain the delivered implementation
+* RSB-25. Restore the original unattended launcher approval settings
 
 ## RSB Sprint 8 - Regression grouping
 

@@ -20,9 +20,11 @@ The launcher reads the selected sprint's mode before starting or resuming
 Codex. Managed sprints, including entries without a mode, exit with status 2
 and use the managed workflow. A single invocation authorizes starting a
 planned YOLO sprint when no other sprint is active, then running it through
-the project's quality gates and handover. The CLI declines escalation and
-consent requests during unattended execution. Project and environment
-requirements for external actions and live reviews still apply.
+the project's quality gates and handover. In unattended mode, `codex-cli`
+automatically accepts approval requests using the original APEX CI/CD
+launcher settings. MCP approval follows the CLI configuration and its global
+approval fallback. Project and environment requirements for external actions
+and live reviews still apply.
 
 Each invocation makes up to ten attempts. Set `--timeout SECONDS` to use a
 turn timeout from 1 to 86,400 seconds per attempt. It defaults to 86,400

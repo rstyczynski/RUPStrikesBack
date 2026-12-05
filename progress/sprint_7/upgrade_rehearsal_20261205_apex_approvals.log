@@ -1,0 +1,2 @@
+PASS: Downstream rehearsal resumed the same 2.6.0 saved run through the candidate launcher.
+PASS: Candidate used the original APEX unattended approval flags and preserved the equivalent local launcher.

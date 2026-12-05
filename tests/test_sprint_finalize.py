@@ -412,9 +412,11 @@ class SprintFinalizeTest(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         args = calls[0]["args"]
         self.assertEqual(args[args.index("--cwd") + 1], str(self.project_root))
+        self.assertEqual(args[args.index("--interactive") + 1], "false")
         for flag in ("--approval", "--approval-command", "--approval-file",
-                     "--approval-permissions", "--approval-mcp"):
-            self.assertEqual(args[args.index(flag) + 1], "decline")
+                     "--approval-permissions"):
+            self.assertEqual(args[args.index(flag) + 1], "accept", flag)
+        self.assertNotIn("--approval-mcp", args)
 
     def test_checkout_mismatch_refuses_saved_state(self):
         run = self.project_root / "previous-run"

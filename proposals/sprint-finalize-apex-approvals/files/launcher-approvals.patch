@@ -1,0 +1,39 @@
+diff --git a/bin/sprint-finalize.sh b/bin/sprint-finalize.sh
+index f9cc8b1..5e151a3 100755
+--- a/bin/sprint-finalize.sh
++++ b/bin/sprint-finalize.sh
+@@ -337,5 +337,4 @@ for ((attempt = 1; attempt <= max_attempts; attempt++)); do
+-        --approval decline \
+-        --approval-command decline \
+-        --approval-file decline \
+-        --approval-permissions decline \
+-        --approval-mcp decline \
++        --approval accept \
++        --approval-command accept \
++        --approval-file accept \
++        --approval-permissions accept \
+diff --git a/docs/codex-sprint-runner.md b/docs/codex-sprint-runner.md
+index b77ab02..e331600 100644
+--- a/docs/codex-sprint-runner.md
++++ b/docs/codex-sprint-runner.md
+@@ -23,3 +23,5 @@ planned YOLO sprint when no other sprint is active, then running it through
+-the project's quality gates and handover. The CLI declines escalation and
+-consent requests during unattended execution. Project and environment
+-requirements for external actions and live reviews still apply.
++the project's quality gates and handover. In unattended mode, `codex-cli`
++automatically accepts approval requests using the original APEX CI/CD
++launcher settings. MCP approval follows the CLI configuration and its global
++approval fallback. Project and environment requirements for external actions
++and live reviews still apply.
+diff --git a/tests/test_sprint_finalize.py b/tests/test_sprint_finalize.py
+index bb221c8..8976631 100644
+--- a/tests/test_sprint_finalize.py
++++ b/tests/test_sprint_finalize.py
+@@ -414,0 +415 @@ class SprintFinalizeTest(unittest.TestCase):
++        self.assertEqual(args[args.index("--interactive") + 1], "false")
+@@ -416,2 +417,3 @@ class SprintFinalizeTest(unittest.TestCase):
+-                     "--approval-permissions", "--approval-mcp"):
+-            self.assertEqual(args[args.index(flag) + 1], "decline")
++                     "--approval-permissions"):
++            self.assertEqual(args[args.index(flag) + 1], "accept", flag)
++        self.assertNotIn("--approval-mcp", args)

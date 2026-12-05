@@ -178,3 +178,13 @@ Test: Verify that the default and an explicit timeout reach the broker client on
 Maintainers need to trace a code-bearing item from its accepted design through the actual modules and interfaces to the observed result. The implementation record should explain significant configuration and failure behavior at a level appropriate to the change.
 
 Test: Follow the Constructor instructions for a configurable component and verify that the implementation summary identifies its entry point, configuration contract, failure path and supporting evidence.
+
+## Version 2.6.1
+
+### RSB-25. Restore the original unattended launcher approval settings
+
+Restore the APEX CI/CD approval settings for unattended sprint runs. The shared
+launcher should pass the same interactive and approval flags as the source
+launcher. See the [proposal](proposals/sprint-finalize-apex-approvals/README.md).
+
+Test: Compare the flags against the source commit and capture the broker arguments in the existing launcher regression suite.
