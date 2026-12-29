@@ -130,3 +130,17 @@ Validate the [approved 2.7.0 scope](proposals/releases/2.7.0.md).
 Backlog Items:
 
 * RSB-26. Configure YOLO speed and elapsed time
+
+## RSB Sprint 10 - Bootstrap sprint IDs
+
+Status: Progress
+Mode: managed
+Test: none
+Regression: none
+
+Review the template, documentation build, and upgrade compatibility for the
+[2.7.1 release candidate](proposals/releases/2.7.1.md).
+
+Backlog Items:
+
+* RSB-27. Use phase-based sprint IDs in new bootstrap plans

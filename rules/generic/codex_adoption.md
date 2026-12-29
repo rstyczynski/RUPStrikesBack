@@ -29,9 +29,9 @@ fix through `rup-upgrade` at the Product Owner's request.
 ## P0.phase. Use stable phase-based sprint IDs
 
 Use the identifier convention adopted in the project's `PLAN.md` and local
-policy. The stock plan uses sequential numeric IDs. Where the project has
-adopted phase IDs, preserve each stable ID and validate the adopted phase
-sequence. Phase-ID ordinals advance within their
+policy. The bootstrap plan starts with `I.0`, `I.1`, and `E.1`. Existing
+projects may use sequential numeric IDs. Preserve each stable ID and
+validate the adopted sequence. Phase-ID ordinals advance within their
 phase prefix. Inserting a sprint in another phase preserves existing IDs.
 `I.n` and `E.n` are supported for Inception and Elaboration. Reserve `C.n`
 for work classified as Construction. Preserve any project-specific phase
@@ -55,7 +55,7 @@ After installing only the method and generic-bootstrap artifacts, bootstrap crea
 
 Before the first code-bearing sprint, define the project’s test profile in a project rule or in its local patch. The project uses `docs/test-profile.md` for this purpose. It must map the generic test and regression fields to the actual project’s build, smoke-test, unit-test, integration-test, and applicable operational-validation commands. Do not claim that the submodule’s sample shell-test commands apply to the project. Use the accepted plan to identify the first code-bearing iteration and honor any earlier approved checkpoint. Replace pending command fields with the actual commands for the applicable checks. A placeholder profile is incomplete. In the stock plan, the existing Inception baseline and Elaboration readiness criteria still apply.
 
-## P0.2. Generic artifacts bootstrap Sprint 0
+## P0.2. Generic artifacts bootstrap Sprint I.0
 
 The pinned method supplies the operator prompt at
 `bootstrap/BOOTSTRAP_PROMPT.md` and the reusable roadmap, backlog, plan,
@@ -64,15 +64,15 @@ Overlay the contents of `bootstrap/project/` into the project root, including
 hidden directories. Review conflicts before overwriting existing project files.
 A project-owned patch is optional. Bootstrap preserves it when present.
 
-These artifacts are inputs to Sprint 0. Bootstrap preselects it with
+These artifacts are inputs to Sprint I.0. Bootstrap preselects it with
 `Status: Progress`. The Product Owner supplies product intent and explicitly
 requests execution. PBI-001 creates and accepts the project `README.md` as
-the product vision. Sprint 0 derives the initial roadmap and proposes the
+the product vision. Sprint I.0 derives the initial roadmap and proposes the
 next sprint. Later stock sprint entries are initial hypotheses that may be
-refined or replaced. After Sprint 0, the root project artifacts govern scope
+refined or replaced. After Sprint I.0, the root project artifacts govern scope
 and delivery.
 
-The generic bootstrap is deliberately tailored over its first three iterations. Sprint 0 proposes an initial lifecycle and iteration plan from the vision. Sprint 1 tests and refines that plan against business context, requirements, scope, risks, and an initial architecture. Sprint 2 refines it again from technical-validation evidence and the Lifecycle Architecture assessment. In each of these iterations, the agent must propose additions, removals, mergers, splits, reordered work, or a simpler path when the project’s size, uncertainty, existing assets, constraints, or risk profile justify it. In managed mode, the Product Owner accepts each material plan change. The plan must record the decision and rationale; generic tasks are defaults, never mandatory ceremony.
+The generic bootstrap is deliberately tailored over its first three iterations. Sprint I.0 proposes an initial lifecycle and iteration plan from the vision. Sprint I.1 tests and refines that plan against business context, requirements, scope, risks, and an initial architecture. Sprint E.1 refines it again from technical-validation evidence and the Lifecycle Architecture assessment. In each of these iterations, the agent must propose additions, removals, mergers, splits, reordered work, or a simpler path when the project’s size, uncertainty, existing assets, constraints, or risk profile justify it. In managed mode, the Product Owner accepts each material plan change. The plan must record the decision and rationale; generic tasks are defaults, never mandatory ceremony.
 
 ## P0.3. Place project artifacts by lifecycle role
 
@@ -114,13 +114,13 @@ canonical `/backlog add` instruction only for unscheduled proposals.
 
 The Codex RUP Strikes Back manager's complete contracting, analysis/design, construction, quality-validation, and wrap-up pipeline is primarily a code-bearing Construction-iteration workflow. It should run fully when a sprint creates or materially changes production code.
 
-Sprint 0 and Inception iterations use the same collaboration discipline, but produce vision, requirements, plans, risk evidence, and reviews rather than forcing implementation. An Elaboration iteration may construct a prototype and run technical tests when that is needed to retire risk, but it need not produce a production feature. In non-code-bearing iterations, construction and automated-test gates may be not applicable; the plan and sprint evidence must state the reason and define the appropriate review or experiment instead.
+Inception iterations use the same collaboration discipline, but produce vision, requirements, plans, risk evidence, and reviews rather than forcing implementation. An Elaboration iteration may construct a prototype and run technical tests when that is needed to retire risk, but it need not produce a production feature. In non-code-bearing iterations, construction and automated-test gates may be not applicable; the plan and sprint evidence must state the reason and define the appropriate review or experiment instead.
 
 This is not a waterfall handoff. Every iteration consciously considers the relevant RUP disciplines, at a depth proportional to its purpose, risk, and lifecycle phase. The RUP Strikes Back workflow inside an iteration does not itself advance the product from one project-level RUP phase to the next.
 
 ## P1.1. Use progressive plan refinement as a first-class outcome
 
-Sprint 0 establishes the initial project plan. Inception refines the plan
+Sprint I.0 establishes the initial project plan. Subsequent Inception iterations refine it
 against agreed requirements, backlog and risks and evaluates Lifecycle
 Objectives. Elaboration uses validation evidence to refine the remaining plan,
 including Construction, and assess Lifecycle Architecture. Continue refining
@@ -220,7 +220,7 @@ Each backlog item must retain its own value statement and acceptance signal. The
 
 The project root `BACKLOG.md` is the source of Product Owner priorities. The project root `PLAN.md` is the source of sprint selection and status. Read the root `RUP_patch.md` when present. Follow explicit project routing for any legacy policy until it is integrated through the upgrade procedure. Local policy refines the shared method for that project.
 
-Sprint 0 is marked `Progress` by the bootstrap plan. To execute it, the Product Owner explicitly invokes the Codex `rup-strikes-back` skill in the declared mode. For a later planned sprint, the Product Owner first changes that sprint’s status in the root `PLAN.md` from `Planned` to `Progress`, then explicitly invokes the skill. The agent reads its manager and selected phase procedures from `.agents/skills/rup-strikes-back/references/`, then applies the shared rules and any applicable local policy before executing the sprint.
+Sprint I.0 is marked `Progress` by the bootstrap plan. To execute it, the Product Owner explicitly invokes the Codex `rup-strikes-back` skill in the declared mode. For a later planned sprint, the Product Owner first changes that sprint’s status in the root `PLAN.md` from `Planned` to `Progress`, then explicitly invokes the skill. The agent reads its manager and selected phase procedures from `.agents/skills/rup-strikes-back/references/`, then applies the shared rules and any applicable local policy before executing the sprint.
 
 `rup-strikes-back` is the Codex method entry point. The submodule's `/rup-manager` is a Claude compatibility command, not a native Codex command. Managed mode remains the default: the agent pauses for Product Owner approval at the defined decision points.
 
@@ -273,7 +273,7 @@ sprint's documentation audit in the evidence directory resolved under P0.3.
 Check the applicable SRS, architecture, test profile, setup, design and test
 specification, implementation and functional test records, README and progress
 board against the latest Product Owner decisions and delivered behavior.
-For Sprint 0, document-only work and handover revisions, explain which
+For Sprint I.0, document-only work and handover revisions, explain which
 materials or checks are inapplicable or are due at a later lifecycle checkpoint.
 Identify any missing applicable check as pending or blocked. For reused
 evidence, record its source, revision, date and the claim it supports. Record each checked artifact, the evidence inspected,

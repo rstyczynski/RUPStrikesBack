@@ -200,3 +200,13 @@ time limit with resumable interruption. See the
 
 Test: Verify profile defaults, recorded coverage compatibility, deadline
 propagation, retry bounds, and resumable expiry.
+
+## Version 2.7.1
+
+### RSB-27. Use phase-based sprint IDs in new bootstrap plans
+
+New bootstrap plans use stable IDs within each RUP phase. The bootstrap
+prompt reports the sprint ID from the installed plan. See the
+[proposal](proposals/bootstrap-sprint-ids/README.md).
+
+Test: Verify that the new plan preselects I.0, preserves all template backlog assignments, and leaves existing project IDs intact during upgrade.

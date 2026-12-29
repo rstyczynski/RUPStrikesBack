@@ -1,16 +1,16 @@
 # RUP Strikes Back
 
-[Release plan and notes for 2.7.0](../proposals/releases/2.7.0.md)
+[Release plan and notes for 2.7.1](../proposals/releases/2.7.1.md)
 
 # Bootstrap a project
 
-For an existing installation, follow [the 2.7.0 upgrade
+For an existing installation, follow [the 2.7.1 upgrade
 guide](../UPGRADE.md).
 
 Open the target project directory in Codex or Claude Code and paste the
 master prompt below. Bootstrap installs the controlled method and
-generic portfolio; it waits for product intent and an explicit Sprint 0
-request before running a sprint. Add any project constraints, including
+generic portfolio; it waits for product intent and an explicit request
+to run the preselected sprint. Add any project constraints, including
 “keep this repository local; do not create a remote or push,” alongside
 the prompt.
 
@@ -18,10 +18,12 @@ The [bootstrap prompt](../bootstrap/BOOTSTRAP_PROMPT.md) installs the
 templates and hidden Codex skill adapters from the project’s pinned
 method revision. See [project-owned
 patches](../RUPStrikesBack.patch/README.md) for local refinements and
-upstream proposals.
+upstream proposals. Use the <a
+href="https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.7.1/bootstrap/BOOTSTRAP_PROMPT.md"
+class="7 1 bootstrap prompt">2</a> to select that release explicitly.
 
 ``` text
-Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.7.0/bootstrap/BOOTSTRAP_PROMPT.md
+Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/main/bootstrap/BOOTSTRAP_PROMPT.md
 ```
 
 # Run a sprint with the custom Codex CLI
