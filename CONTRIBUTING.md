@@ -1,5 +1,7 @@
 # Propose and release changes to RUP Strikes Back
 
+Proposal intake moved to [release/2.7.1](https://github.com/rstyczynski/RUPStrikesBack/blob/release/2.7.1/CONTRIBUTING.md). Use that branch's contribution guide for new proposals.
+
 Fix shared-method bugs in this upstream repository and include the fix in a
 new versioned release. Downstream projects adopt the released version through
 the [upgrade guide](UPGRADE.md).
@@ -17,7 +19,7 @@ Classify the proposal and keep it local for review.
 
 ## Choose the methodology branch
 
-Use the active methodology branch in the [RUPStrikesBack repository](https://github.com/rstyczynski/RUPStrikesBack) for upstream work and proposal intake. The current intake branch is [`release/2.7.0`](https://github.com/rstyczynski/RUPStrikesBack/tree/release/2.7.0). If you reached this guide from an older tag or an installed skill, check the [latest published release](https://github.com/rstyczynski/RUPStrikesBack/releases/latest) and follow any successor named in the contribution guide on the release branch. Verify the active branch and its exact tip upstream before preparing or reviewing a PR.
+Use the active methodology branch in the [RUPStrikesBack repository](https://github.com/rstyczynski/RUPStrikesBack) for upstream work and proposal intake. The current intake branch is [`release/2.7.1`](https://github.com/rstyczynski/RUPStrikesBack/tree/release/2.7.1). If you reached this guide from an older tag or an installed skill, check the [latest published release](https://github.com/rstyczynski/RUPStrikesBack/releases/latest) and follow any successor named in the contribution guide on the release branch. Verify the active branch and its exact tip upstream before preparing or reviewing a PR.
 
 The methodology branch can carry unreleased work. The published tag identifies the exact release baseline, and the downstream pin identifies the revision the proposal came from. The default branch, `main`, is the public landing branch. Its release-facing documentation is synchronized at publication.
 
