@@ -1,0 +1,20 @@
+Building Agentic Programming Cooperation Model documentation...
+
+Converting README.adoc to HTML with Mermaid diagrams...
+✓ HTML build successful: README.html
+Converting README.adoc to Markdown...
+✓ Markdown build successful: README.md
+Fixing image paths in README.md...
+✓ Image paths fixed
+Fixing mermaid diagrams for GitHub...
+✓ Mermaid diagrams fixed
+Fixing image widths and centering...
+✓ Image widths and centering fixed
+
+✓ Build complete!
+  HTML output: README.html
+  Markdown output: README.md
+  Diagrams: images/diag-mermaid-*.svg
+
+Open README.html in your browser to view the document.
+README.md is used by GitHub for repository display.

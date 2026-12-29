@@ -1,0 +1,4 @@
+PASS: Fresh overlay includes hidden adapters and selects I.0. All 16 PBI assignments and test settings match the mapped 2.7.0 plan.
+PASS: Stock adapter refresh preserves the numeric plan, evidence, and local bootstrap override.
+PASS: Stock adapter refresh preserves the phase plan, evidence, and local bootstrap override.
+PASS: All README formats, the bootstrap prompt, and the upgrade guide reference the candidate version. The maintained main URL is included.

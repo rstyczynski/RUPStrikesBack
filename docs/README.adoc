@@ -6,11 +6,11 @@
 :toclevels: 3
 :imagesdir: images
 
-link:../proposals/releases/2.7.0.md[Release plan and notes for 2.7.0]
+link:../proposals/releases/2.7.1.md[Release plan and notes for 2.7.1]
 
 == Bootstrap a project
 
-For an existing installation, follow link:../UPGRADE.md[the 2.7.0 upgrade guide].
+For an existing installation, follow link:../UPGRADE.md[the 2.7.1 upgrade guide].
 
 Open the target project directory in Codex or Claude Code and paste the master
 prompt below. Bootstrap installs the controlled method and generic portfolio;
@@ -22,6 +22,8 @@ The link:../bootstrap/BOOTSTRAP_PROMPT.md[bootstrap prompt] installs the
 templates and hidden Codex skill adapters from the project's pinned method
 revision. See link:../RUPStrikesBack.patch/README.md[project-owned patches]
 for local refinements and upstream proposals.
+Use the link:https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.7.1/bootstrap/BOOTSTRAP_PROMPT.md[2.7.1 bootstrap prompt]
+to select that release explicitly.
 
 [source,text]
 ----

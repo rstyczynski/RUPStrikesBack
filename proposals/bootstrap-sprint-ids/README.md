@@ -19,8 +19,9 @@ proposed changes alongside this record.
   all three README formats agree and that the prompt still selects the
   published revision for new installations.
 
-BSI-1 and BSI-2 can be reviewed independently. Proposed release: 2.7.1,
-pending approval of the scope and branch point.
+On 2026-12-30, maintainer Ryszard Styczynski approved BSI-1 and BSI-2
+for 2.7.1 from the 2.7.0 baseline above. See the
+[release plan](../releases/2.7.1.md).
 
 The README's changed text and bootstrap example can be rendered with
 Asciidoctor and Pandoc. A complete diagram rebuild requires the
