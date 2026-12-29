@@ -36,8 +36,9 @@ Stage only the method and generic bootstrap files and create one semantic
 baseline commit. Push the current branch without force only in the
 publication flow. Report any authentication or remote failure.
 
-Report the files created or preserved and the Git status. Leave Sprint 0
-preselected. Wait for product intent and an explicit Sprint 0 request before
+Report the files created or preserved and the Git status. Read the resulting
+project PLAN.md and report the sprint with Status: Progress using its recorded
+ID. Wait for product intent and an explicit request to run that sprint before
 starting the manager or producing product requirements, design or a board.
 The portfolio and test profile are templates to tailor through the first
 iterations, including the actual quality commands when applicable.
