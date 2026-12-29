@@ -9,8 +9,8 @@ guide](../UPGRADE.md).
 
 Open the target project directory in Codex or Claude Code and paste the
 master prompt below. Bootstrap installs the controlled method and
-generic portfolio; it waits for product intent and an explicit Sprint 0
-request before running a sprint. Add any project constraints, including
+generic portfolio; it waits for product intent and an explicit request
+to run the preselected sprint. Add any project constraints, including
 “keep this repository local; do not create a remote or push,” alongside
 the prompt.
 
@@ -21,7 +21,7 @@ patches](../RUPStrikesBack.patch/README.md) for local refinements and
 upstream proposals.
 
 ``` text
-Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/2.7.0/bootstrap/BOOTSTRAP_PROMPT.md
+Initialise RUPStrikesBack following this procedure: https://raw.githubusercontent.com/rstyczynski/RUPStrikesBack/main/bootstrap/BOOTSTRAP_PROMPT.md
 ```
 
 # Run a sprint with the custom Codex CLI
